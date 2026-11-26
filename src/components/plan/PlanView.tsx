@@ -1,0 +1,149 @@
+"use client";
+
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { Printer, RotateCcw } from "lucide-react";
+import type { PlanDay } from "@/lib/plan";
+import { blockOffsets } from "@/lib/plan-numbers";
+
+const STORAGE_KEY = "zj-plan-checks-v1";
+
+const EVENT = "zj-plan-checks";
+
+function read() {
+  try {
+    return localStorage.getItem(STORAGE_KEY) ?? "{}";
+  } catch {
+    return "{}";
+  }
+}
+
+function write(next: Record<string, boolean>) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {}
+  window.dispatchEvent(new Event(EVENT));
+}
+
+function subscribe(cb: () => void) {
+  window.addEventListener(EVENT, cb);
+  window.addEventListener("storage", cb);
+  return () => {
+    window.removeEventListener(EVENT, cb);
+    window.removeEventListener("storage", cb);
+  };
+}
+
+export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; cardioNote: string; todayKey: string }) {
+  const raw = useSyncExternalStore(subscribe, read, () => "{}");
+  const checks = useMemo<Record<string, boolean>>(() => {
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return {};
+    }
+  }, [raw]);
+  const [active, setActive] = useState(todayKey);
+
+  function toggle(id: string) {
+    write({ ...checks, [id]: !checks[id] });
+  }
+
+  function resetDay(dayKey: string) {
+    write(Object.fromEntries(Object.entries(checks).filter(([k]) => !k.startsWith(`${dayKey}:`))));
+  }
+
+  return (
+    <div>
+      <div className="no-print sticky top-16 z-30 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-ink/95 px-4 py-3 backdrop-blur sm:mx-0 sm:px-0">
+        {plan.map((d) => (
+          <a
+            key={d.key}
+            href={`#tag-${d.key}`}
+            onClick={() => setActive(d.key)}
+            className={`display min-w-12 px-3 py-2 text-center text-2xl transition-colors ${
+              active === d.key ? "bg-blood text-white" : d.rest ? "text-steel hover:text-smoke" : "text-smoke hover:text-chalk"
+            }`}
+          >
+            {d.short}
+          </a>
+        ))}
+        <button type="button" onClick={() => window.print()} className="ml-auto hidden items-center gap-2 px-3 text-sm text-smoke hover:text-chalk sm:flex">
+          <Printer size={16} /> Als PDF speichern
+        </button>
+      </div>
+
+      <div className="mt-8 space-y-6">
+        {plan.map((d) => {
+          const offsets = blockOffsets(d);
+          const ids: string[] = [];
+          d.blocks.forEach((b, bi) => b.exercises.forEach((_, ei) => ids.push(`${d.key}:${bi}:${ei}`)));
+          const done = ids.filter((id) => checks[id]).length;
+          return (
+            <section key={d.key} id={`tag-${d.key}`} className={`card print-plain print-break scroll-mt-36 p-5 sm:p-7 ${d.rest ? "opacity-70" : ""}`}>
+              <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
+                <div>
+                  <h2 className="display text-5xl">{d.day}</h2>
+                  <p className="mt-1 text-sm font-semibold text-smoke">{d.focus}</p>
+                </div>
+                {!d.rest ? (
+                  <div className="no-print flex items-center gap-4">
+                    <span className="text-sm text-smoke tabular-nums">{done}/{ids.length} erledigt</span>
+                    {done ? (
+                      <button type="button" onClick={() => resetDay(d.key)} className="inline-flex items-center gap-1 text-xs text-ash hover:text-chalk">
+                        <RotateCcw size={14} /> zurücksetzen
+                      </button>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+              {d.rest ? (
+                <p className="mt-4 text-smoke">Ruhetag. Erholung gehört zum Plan.</p>
+              ) : (
+                <div className="mt-5 grid gap-6 md:grid-cols-2">
+                  {d.blocks.map((b, bi) => (
+                    <div key={bi}>
+                      <p className="eyebrow mb-2">
+                        {b.title}
+                        {b.note ? <span className="ml-2 tracking-normal text-ash normal-case">({b.note})</span> : null}
+                      </p>
+                      <ul className="space-y-1">
+                        {b.exercises.map((e, ei) => {
+                          const n = offsets[bi] + ei + 1;
+                          const id = `${d.key}:${bi}:${ei}`;
+                          const checked = !!checks[id];
+                          return (
+                            <li key={id}>
+                              <label className={`flex cursor-pointer items-start gap-3 px-2 py-2 transition-colors hover:bg-iron ${checked ? "opacity-55" : ""}`}>
+                                <input
+                                  type="checkbox"
+                                  checked={checked}
+                                  onChange={() => toggle(id)}
+                                  className="mt-0.5 size-5 shrink-0 accent-[#e5141b]"
+                                />
+                                <span className="w-5 shrink-0 text-right text-sm font-bold text-ash tabular-nums">{n}</span>
+                                <span className="text-sm">
+                                  <span className={`font-semibold ${checked ? "line-through" : ""}`}>{e.name}</span>
+                                  {e.en ? <span className="text-smoke"> · {e.en}</span> : null}
+                                  {e.optional ? <span className="text-ash"> (optional)</span> : null}
+                                  {e.note ? <span className="block text-xs text-ash">{e.note}</span> : null}
+                                </span>
+                              </label>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {d.cardio ? <p className="mt-5 border-t border-line pt-4 text-sm text-smoke">{cardioNote}</p> : null}
+            </section>
+          );
+        })}
+      </div>
+      <button type="button" onClick={() => window.print()} className="no-print btn btn-ghost mt-8 w-full sm:hidden">
+        <Printer size={18} /> Als PDF speichern
+      </button>
+    </div>
+  );
+}

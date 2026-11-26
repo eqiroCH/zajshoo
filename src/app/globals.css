@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --color-ink: #0a0a0a;
+  --color-coal: #121212;
+  --color-iron: #1b1b1b;
+  --color-line: #2a2a2a;
+  --color-steel: #3a3a3a;
+  --color-chalk: #f2f2f2;
+  --color-smoke: #a8a8a8;
+  --color-ash: #737373;
+  --color-blood: #e5141b;
+  --color-blood-deep: #b80d13;
+  --color-flare: #ff4040;
+  --color-ok: #3ccf7a;
+  --color-warn: #f5b400;
+
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-ticker: ticker 38s linear infinite;
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-chalk);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ink);
+  font-family: var(--font-sans);
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-blood);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-flare);
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* Plakative, schmale Headline-Schrift */
+  .display {
+    font-stretch: 62%;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: -0.005em;
+  }
+  .condensed {
+    font-stretch: 75%;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-flare);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.35rem;
+    font-weight: 800;
+    font-stretch: 80%;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-blood);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-flare);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-steel);
+    color: var(--color-chalk);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    border-color: var(--color-chalk);
+  }
+  .btn-light {
+    background: var(--color-chalk);
+    color: var(--color-ink);
+  }
+  .btn-light:hover:not(:disabled) {
+    background: #fff;
+  }
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--color-coal);
+    border: 1px solid var(--color-line);
+    color: var(--color-chalk);
+    font-size: 1rem;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-flare);
+  }
+  .field::placeholder {
+    color: var(--color-ash);
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-smoke);
+  }
+  .card {
+    background: var(--color-coal);
+    border: 1px solid var(--color-line);
+  }
+  /* Klebeband-Look für Slogans */
+  .tape {
+    display: inline-block;
+    background: var(--color-blood);
+    color: #fff;
+    padding: 0.35em 0.6em 0.3em;
+    transform: rotate(-2deg);
+  }
+  .prose-legal h2 {
+    margin-top: 2.2rem;
+    margin-bottom: 0.6rem;
+    font-weight: 800;
+    font-size: 1.15rem;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    color: var(--color-smoke);
+    line-height: 1.7;
+  }
+  .prose-legal ul {
+    list-style: disc;
+    padding-left: 1.2rem;
+  }
+  .prose-legal a {
+    color: var(--color-chalk);
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ticker {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-plain {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #bbb !important;
+  }
+  .print-break {
+    break-inside: avoid;
+  }
+}
