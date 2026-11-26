@@ -1,5 +1,6 @@
 import "server-only";
 import { getStore } from "@netlify/blobs";
+import { bufferedFetch } from "./blobs-fetch";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
@@ -24,7 +25,7 @@ interface KV {
 const STORE_NAME = "zajshoo";
 
 function netlifyKV(): KV {
-  const store = getStore({ name: STORE_NAME, consistency: "strong" });
+  const store = getStore({ name: STORE_NAME, consistency: "strong", fetch: bufferedFetch });
   return {
     async getJSON<T>(key: string) {
       return ((await store.get(key, { type: "json" })) as T | null) ?? null;
