@@ -1,7 +1,8 @@
 import "server-only";
 import { createHmac, randomBytes, scrypt as scryptCb, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { cookieDomainFor } from "./sites";
 import { kv } from "./store";
 
 const scrypt = promisify(scryptCb) as (pw: string, salt: Buffer, len: number) => Promise<Buffer>;
@@ -112,6 +113,17 @@ export const cookieOptions = (maxAge: number) => ({
   path: "/",
   maxAge,
 });
+
+/** Setzt ein Login-Cookie – auf der eigenen Domain gültig für alle Subdomains. */
+export async function setAuthCookie(name: string, value: string, maxAge: number) {
+  const domain = cookieDomainFor((await headers()).get("host"));
+  (await cookies()).set(name, value, { ...cookieOptions(maxAge), domain });
+}
+
+export async function clearAuthCookie(name: string) {
+  const domain = cookieDomainFor((await headers()).get("host"));
+  (await cookies()).set(name, "", { ...cookieOptions(0), domain });
+}
 
 export const USER_COOKIE_MAX_AGE = USER_TTL;
 export const ADMIN_COOKIE_MAX_AGE = ADMIN_TTL;

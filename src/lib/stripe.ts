@@ -12,10 +12,3 @@ export function getStripe() {
   client ??= new Stripe(process.env.STRIPE_SECRET_KEY);
   return client;
 }
-
-/** Basis-URL für Redirects: SITE_URL, sonst die Herkunft der Anfrage. */
-export function baseUrl(req: Request) {
-  const fromEnv = process.env.SITE_URL;
-  if (fromEnv && process.env.NODE_ENV === "production") return fromEnv.replace(/\/$/, "");
-  return new URL(req.url).origin;
-}

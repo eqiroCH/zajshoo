@@ -24,7 +24,7 @@ export function AdminApp() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="display text-5xl">Admin</h1>
+        <h1 className="heading text-4xl">Admin</h1>
         <LogoutButton url="/api/admin/logout" to="/admin" />
       </div>
       <nav className="-mx-4 mt-6 flex gap-1 overflow-x-auto border-b border-line px-4 sm:mx-0 sm:px-0" role="tablist">
@@ -34,8 +34,8 @@ export function AdminApp() {
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm font-bold tracking-wide uppercase transition-colors ${
-              tab === t.id ? "border-blood text-chalk" : "border-transparent text-smoke hover:text-chalk"
+            className={`-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm font-semibold transition-colors ${
+              tab === t.id ? "border-fg text-fg" : "border-transparent text-fg-muted hover:text-fg"
             }`}
           >
             <t.icon size={16} /> {t.label}

@@ -9,8 +9,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <>
       <header className="border-b border-line">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <Logo />
-          <Link href="/" className="text-sm text-smoke hover:text-chalk">Zur Website</Link>
+          <Logo href="/admin" area="Admin" />
+          <Link href="/" className="text-sm text-fg-muted hover:text-fg">Zur Website</Link>
         </div>
       </header>
       <main className="flex-1">{children}</main>

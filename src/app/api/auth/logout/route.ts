@@ -1,8 +1,7 @@
-import { cookies } from "next/headers";
-import { USER_COOKIE } from "@/lib/auth";
+import { USER_COOKIE, clearAuthCookie } from "@/lib/auth";
 import { json } from "@/lib/http";
 
 export async function POST() {
-  (await cookies()).delete(USER_COOKIE);
+  await clearAuthCookie(USER_COOKIE);
   return json({ ok: true });
 }

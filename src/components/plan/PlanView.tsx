@@ -54,20 +54,20 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
 
   return (
     <div>
-      <div className="no-print sticky top-16 z-30 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-ink/95 px-4 py-3 backdrop-blur sm:mx-0 sm:px-0">
+      <div className="no-print sticky top-16 z-30 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-bg/95 px-4 py-3 backdrop-blur sm:mx-0 sm:px-0">
         {plan.map((d) => (
           <a
             key={d.key}
             href={`#tag-${d.key}`}
             onClick={() => setActive(d.key)}
-            className={`display min-w-12 px-3 py-2 text-center text-2xl transition-colors ${
-              active === d.key ? "bg-blood text-white" : d.rest ? "text-steel hover:text-smoke" : "text-smoke hover:text-chalk"
+            className={`min-w-11 shrink-0 rounded-full px-3 py-1.5 text-center text-[0.95rem] font-semibold transition-colors ${
+              active === d.key ? "bg-fg text-bg" : d.rest ? "text-fg-faint hover:bg-sand" : "text-fg-muted hover:bg-sand hover:text-fg"
             }`}
           >
             {d.short}
           </a>
         ))}
-        <button type="button" onClick={() => window.print()} className="ml-auto hidden items-center gap-2 px-3 text-sm text-smoke hover:text-chalk sm:flex">
+        <button type="button" onClick={() => window.print()} className="ml-auto hidden items-center gap-2 px-3 text-sm text-fg-muted hover:text-fg sm:flex">
           <Printer size={16} /> Als PDF speichern
         </button>
       </div>
@@ -82,14 +82,14 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
             <section key={d.key} id={`tag-${d.key}`} className={`card print-plain print-break scroll-mt-36 p-5 sm:p-7 ${d.rest ? "opacity-70" : ""}`}>
               <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
                 <div>
-                  <h2 className="display text-5xl">{d.day}</h2>
-                  <p className="mt-1 text-sm font-semibold text-smoke">{d.focus}</p>
+                  <h2 className="heading text-3xl">{d.day}</h2>
+                  <p className="mt-1 text-sm font-semibold text-fg-muted">{d.focus}</p>
                 </div>
                 {!d.rest ? (
                   <div className="no-print flex items-center gap-4">
-                    <span className="text-sm text-smoke tabular-nums">{done}/{ids.length} erledigt</span>
+                    <span className="text-sm text-fg-muted tabular-nums">{done}/{ids.length} erledigt</span>
                     {done ? (
-                      <button type="button" onClick={() => resetDay(d.key)} className="inline-flex items-center gap-1 text-xs text-ash hover:text-chalk">
+                      <button type="button" onClick={() => resetDay(d.key)} className="inline-flex items-center gap-1 text-xs text-fg-dim hover:text-fg">
                         <RotateCcw size={14} /> zurücksetzen
                       </button>
                     ) : null}
@@ -97,14 +97,14 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
                 ) : null}
               </div>
               {d.rest ? (
-                <p className="mt-4 text-smoke">Ruhetag. Erholung gehört zum Plan.</p>
+                <p className="mt-4 text-fg-muted">Ruhetag. Erholung gehört zum Plan.</p>
               ) : (
                 <div className="mt-5 grid gap-6 md:grid-cols-2">
                   {d.blocks.map((b, bi) => (
                     <div key={bi}>
-                      <p className="eyebrow mb-2">
+                      <p className="label mb-2">
                         {b.title}
-                        {b.note ? <span className="ml-2 tracking-normal text-ash normal-case">({b.note})</span> : null}
+                        {b.note ? <span className="ml-2 tracking-normal text-fg-dim normal-case">({b.note})</span> : null}
                       </p>
                       <ul className="space-y-1">
                         {b.exercises.map((e, ei) => {
@@ -113,19 +113,19 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
                           const checked = !!checks[id];
                           return (
                             <li key={id}>
-                              <label className={`flex cursor-pointer items-start gap-3 px-2 py-2 transition-colors hover:bg-iron ${checked ? "opacity-55" : ""}`}>
+                              <label className={`flex cursor-pointer items-start gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-sand ${checked ? "opacity-55" : ""}`}>
                                 <input
                                   type="checkbox"
                                   checked={checked}
                                   onChange={() => toggle(id)}
-                                  className="mt-0.5 size-5 shrink-0 accent-[#e5141b]"
+                                  className="mt-0.5 size-5 shrink-0 accent-[#e1251b]"
                                 />
-                                <span className="w-5 shrink-0 text-right text-sm font-bold text-ash tabular-nums">{n}</span>
+                                <span className="w-5 shrink-0 text-right text-sm font-bold text-fg-dim tabular-nums">{n}</span>
                                 <span className="text-sm">
-                                  <span className={`font-semibold ${checked ? "line-through" : ""}`}>{e.name}</span>
-                                  {e.en ? <span className="text-smoke"> · {e.en}</span> : null}
-                                  {e.optional ? <span className="text-ash"> (optional)</span> : null}
-                                  {e.note ? <span className="block text-xs text-ash">{e.note}</span> : null}
+                                  <span className={`font-medium ${checked ? "line-through" : ""}`}>{e.name}</span>
+                                  {e.en ? <span className="text-fg-muted"> · {e.en}</span> : null}
+                                  {e.optional ? <span className="text-fg-dim"> (optional)</span> : null}
+                                  {e.note ? <span className="block text-xs text-fg-dim">{e.note}</span> : null}
                                 </span>
                               </label>
                             </li>
@@ -136,7 +136,7 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
                   ))}
                 </div>
               )}
-              {d.cardio ? <p className="mt-5 border-t border-line pt-4 text-sm text-smoke">{cardioNote}</p> : null}
+              {d.cardio ? <p className="mt-5 border-t border-line pt-4 text-sm text-fg-muted">{cardioNote}</p> : null}
             </section>
           );
         })}

@@ -23,11 +23,11 @@ export function ResetForm({ token }: { token: string }) {
       }}
     >
       <div>
-        <label className="label" htmlFor="password">Neues Passwort</label>
+        <label className="field-label" htmlFor="password">Neues Passwort</label>
         <input id="password" name="password" type="password" minLength={8} required autoComplete="new-password" className="field" />
-        <p className="mt-1.5 text-xs text-ash">Mindestens 8 Zeichen.</p>
+        <p className="mt-1.5 text-xs text-fg-dim">Mindestens 8 Zeichen.</p>
       </div>
-      {error ? <p role="alert" className="text-sm text-flare">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-accent-ink">{error}</p> : null}
       <button className="btn btn-primary w-full" disabled={busy}>Passwort speichern</button>
     </form>
   );

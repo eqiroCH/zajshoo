@@ -129,14 +129,15 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
                 key={d}
                 type="button"
                 aria-pressed={duration === d}
+                aria-label={`${d} Minuten, ${chfClient(prices[d])}`}
                 onClick={() => pickDuration(d)}
-                className={`flex flex-col items-start border p-5 text-left transition-colors sm:p-6 ${
-                  duration === d ? "border-blood bg-blood/10" : "border-line bg-coal hover:border-steel"
+                className={`flex flex-col items-start rounded-2xl border p-5 text-left transition-colors sm:p-6 ${
+                  duration === d ? "border-accent bg-blush ring-1 ring-accent" : "border-line bg-surface hover:border-line-strong"
                 }`}
               >
-                <span className="display text-5xl sm:text-6xl">{d}</span>
-                <span className="text-sm font-semibold text-smoke">Minuten</span>
-                <span className="mt-4 text-lg font-bold">{chfClient(prices[d])}</span>
+                <span className="heading text-5xl">{d}</span>
+                <span className="text-sm text-fg-muted">Minuten</span>
+                <span className="mt-4 text-lg font-semibold">{chfClient(prices[d])}</span>
               </button>
             ))}
           </div>
@@ -151,19 +152,19 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
                 type="button"
                 onClick={() => setMonth(shiftMonth(month, -1))}
                 disabled={month <= minMonth}
-                className="grid size-10 place-items-center text-smoke hover:text-chalk disabled:opacity-25"
+                className="grid size-10 place-items-center rounded-full text-fg-muted hover:bg-sand hover:text-fg disabled:opacity-25"
                 aria-label="Vorheriger Monat"
               >
                 <ChevronLeft />
               </button>
-              <p className="display text-3xl" aria-live="polite">
+              <p className="text-lg font-semibold" aria-live="polite">
                 {MONTHS[Number(month.slice(5)) - 1]} {month.slice(0, 4)}
               </p>
               <button
                 type="button"
                 onClick={() => setMonth(shiftMonth(month, 1))}
                 disabled={month >= maxMonth}
-                className="grid size-10 place-items-center text-smoke hover:text-chalk disabled:opacity-25"
+                className="grid size-10 place-items-center rounded-full text-fg-muted hover:bg-sand hover:text-fg disabled:opacity-25"
                 aria-label="Nächster Monat"
               >
                 <ChevronRight />
@@ -171,7 +172,7 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
             </div>
             <div className="grid grid-cols-7 gap-1 text-center">
               {WD.map((w) => (
-                <div key={w} className="pb-2 text-xs font-bold tracking-widest text-ash uppercase">{w}</div>
+                <div key={w} className="pb-2 text-xs font-semibold text-fg-dim">{w}</div>
               ))}
               {grid.map((d, i) => {
                 if (!d) return <div key={i} />;
@@ -185,32 +186,32 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
                     onClick={() => pickDate(d)}
                     aria-pressed={selected}
                     aria-label={longDate(d)}
-                    className={`aspect-square text-base font-bold tabular-nums transition-colors sm:text-lg ${
+                    className={`aspect-square rounded-full text-base font-semibold tabular-nums transition-colors ${
                       selected
-                        ? "bg-blood text-white"
+                        ? "bg-accent text-white"
                         : open
-                          ? "bg-iron text-chalk hover:bg-steel"
-                          : "text-steel"
-                    } ${d === today && !selected ? "ring-1 ring-smoke ring-inset" : ""}`}
+                          ? "bg-sand text-fg hover:bg-sand-deep"
+                          : "text-fg-faint"
+                    } ${d === today && !selected ? "ring-1 ring-fg ring-inset" : ""}`}
                   >
                     {Number(d.slice(8))}
                   </button>
                 );
               })}
             </div>
-            {loadingDays ? <p className="mt-3 text-center text-xs text-ash">Lade freie Tage …</p> : null}
+            {loadingDays ? <p className="mt-3 text-center text-xs text-fg-dim">Lade freie Tage …</p> : null}
           </div>
         </section>
 
         {/* 3 – Uhrzeit */}
         <section aria-labelledby="s3" className={`${stepCls} ${date && duration ? "" : "pointer-events-none opacity-40"}`}>
           <StepTitle n={3} id="s3">Welche Uhrzeit?</StepTitle>
-          {date ? <p className="mt-2 text-sm text-smoke">{longDate(date)} · Schweizer Zeit</p> : null}
+          {date ? <p className="mt-2 text-sm text-fg-muted">{longDate(date)} · Schweizer Zeit</p> : null}
           <div className="mt-5">
             {date && slots === null ? (
-              <p className="flex items-center gap-2 text-smoke"><Loader2 size={16} className="animate-spin" /> Lade freie Zeiten …</p>
+              <p className="flex items-center gap-2 text-fg-muted"><Loader2 size={16} className="animate-spin" /> Lade freie Zeiten …</p>
             ) : slots && slots.length === 0 ? (
-              <p className="text-smoke">An diesem Tag ist leider nichts mehr frei. Wähl einen anderen Tag.</p>
+              <p className="text-fg-muted">An diesem Tag ist leider nichts mehr frei. Wähl einen anderen Tag.</p>
             ) : (
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 {(slots ?? []).map((t) => (
@@ -219,8 +220,8 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
                     type="button"
                     onClick={() => setTime(t)}
                     aria-pressed={time === t}
-                    className={`min-h-12 border text-base font-bold tabular-nums transition-colors ${
-                      time === t ? "border-blood bg-blood text-white" : "border-line bg-coal hover:border-steel"
+                    className={`min-h-12 rounded-full border text-base font-semibold tabular-nums transition-colors ${
+                      time === t ? "border-accent bg-accent text-white" : "border-line bg-surface hover:border-line-strong"
                     }`}
                   >
                     {t}
@@ -237,11 +238,11 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
           <div className="mt-5">
             {user ? (
               <div className="space-y-4">
-                <p className="text-sm text-smoke">
-                  Angemeldet als <span className="font-semibold text-chalk">{user.name}</span> ({user.email})
+                <p className="text-sm text-fg-muted">
+                  Angemeldet als <span className="font-semibold text-fg">{user.name}</span> ({user.email})
                 </p>
                 <div>
-                  <label htmlFor="note" className="label">Worum soll es gehen? (optional)</label>
+                  <label htmlFor="note" className="field-label">Worum soll es gehen? (optional)</label>
                   <textarea
                     id="note"
                     value={note}
@@ -255,7 +256,7 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
               </div>
             ) : (
               <div className="max-w-md">
-                <p className="mb-4 text-sm text-smoke">Melde dich an oder erstelle schnell ein Konto, damit wir dir die Bestätigung schicken können.</p>
+                <p className="mb-4 text-sm text-fg-muted">Melde dich an oder erstelle schnell ein Konto, damit wir dir die Bestätigung schicken können.</p>
                 <AuthForm initialMode="register" compact onSuccess={() => undefined} />
               </div>
             )}
@@ -266,7 +267,7 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
       {/* Zusammenfassung */}
       <aside className="lg:sticky lg:top-24">
         <div className="card p-6">
-          <p className="text-sm font-bold tracking-widest text-ash uppercase">Deine Buchung</p>
+          <p className="font-semibold">Deine Buchung</p>
           <dl className="mt-4 space-y-3 text-sm">
             <Row label="Dauer" value={duration ? `${duration} Minuten` : "–"} />
             <Row label="Tag" value={date ? longDate(date) : "–"} />
@@ -274,10 +275,10 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
             <Row label="Format" value="Live per Video-Call" />
           </dl>
           <div className="mt-5 flex items-baseline justify-between border-t border-line pt-5">
-            <span className="text-sm font-semibold text-smoke">Total</span>
-            <span className="display text-4xl">{price ? chfClient(price) : "–"}</span>
+            <span className="text-sm font-semibold text-fg-muted">Total</span>
+            <span className="heading text-4xl">{price ? chfClient(price) : "–"}</span>
           </div>
-          {error ? <p role="alert" className="mt-4 text-sm text-flare">{error}</p> : null}
+          {error ? <p role="alert" className="mt-4 text-sm text-accent-ink">{error}</p> : null}
           <button
             type="button"
             onClick={book}
@@ -288,7 +289,7 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
             {online ? "Weiter zur Zahlung" : "Termin anfragen"}
             {!busy ? <ArrowRight size={18} /> : null}
           </button>
-          <p className="mt-3 text-xs leading-relaxed text-ash">
+          <p className="mt-3 text-xs leading-relaxed text-fg-dim">
             {online
               ? "Bezahlen mit TWINT oder Karte. Der Termin ist für 30 Minuten für dich reserviert."
               : "Dein Termin wird reserviert. Die Zahlungsangaben bekommst du per E-Mail."}
@@ -301,9 +302,9 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
 
 function StepTitle({ n, id, children }: { n: number; id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="flex items-baseline gap-4">
-      <span className="display text-4xl text-blood tabular-nums">0{n}</span>
-      <span className="display text-4xl sm:text-5xl">{children}</span>
+    <h2 id={id} className="flex items-center gap-3">
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-fg text-sm font-bold text-bg">{n}</span>
+      <span className="heading text-2xl sm:text-3xl">{children}</span>
     </h2>
   );
 }
@@ -311,7 +312,7 @@ function StepTitle({ n, id, children }: { n: number; id: string; children: React
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-4">
-      <dt className="text-smoke">{label}</dt>
+      <dt className="text-fg-muted">{label}</dt>
       <dd className="text-right font-semibold">{value}</dd>
     </div>
   );

@@ -59,7 +59,7 @@ export function AuthForm({
   return (
     <div className={compact ? "" : "card p-6 sm:p-8"}>
       {mode !== "forgot" ? (
-        <div role="tablist" className="mb-6 grid grid-cols-2 border border-line">
+        <div role="tablist" className="mb-6 grid grid-cols-2 rounded-full bg-sand p-1">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -70,8 +70,8 @@ export function AuthForm({
                 setMode(t.id);
                 setError("");
               }}
-              className={`min-h-11 text-sm font-bold tracking-wide uppercase transition-colors ${
-                mode === t.id ? "bg-chalk text-ink" : "text-smoke hover:text-chalk"
+              className={`min-h-10 rounded-full text-sm font-semibold transition-colors ${
+                mode === t.id ? "bg-surface text-fg shadow-sm" : "text-fg-muted hover:text-fg"
               }`}
             >
               {t.label}
@@ -83,27 +83,27 @@ export function AuthForm({
       )}
 
       {mode === "forgot" && sent ? (
-        <p className="text-smoke">
+        <p className="text-fg-muted">
           Falls es ein Konto mit dieser E-Mail gibt, ist der Link zum Zurücksetzen unterwegs. Schau auch im Spam-Ordner nach.
         </p>
       ) : (
         <form onSubmit={submit} className="space-y-4" noValidate>
           {mode === "register" ? (
             <div>
-              <label className="label" htmlFor="name">Name</label>
+              <label className="field-label" htmlFor="name">Name</label>
               <input id="name" name="name" className="field" autoComplete="name" required minLength={2} maxLength={100} />
             </div>
           ) : null}
           {mode === "forgot" ? (
-            <p className="text-sm text-smoke">Gib die E-Mail deines Kontos ein. Du bekommst einen Link, um ein neues Passwort zu setzen.</p>
+            <p className="text-sm text-fg-muted">Gib die E-Mail deines Kontos ein. Du bekommst einen Link, um ein neues Passwort zu setzen.</p>
           ) : null}
           <div>
-            <label className="label" htmlFor="email">E-Mail</label>
+            <label className="field-label" htmlFor="email">E-Mail</label>
             <input id="email" name="email" type="email" className="field" autoComplete="email" required />
           </div>
           {mode !== "forgot" ? (
             <div>
-              <label className="label" htmlFor="password">Passwort</label>
+              <label className="field-label" htmlFor="password">Passwort</label>
               <input
                 id="password"
                 name="password"
@@ -113,18 +113,18 @@ export function AuthForm({
                 required
                 minLength={8}
               />
-              {mode === "register" ? <p className="mt-1.5 text-xs text-ash">Mindestens 8 Zeichen.</p> : null}
+              {mode === "register" ? <p className="mt-1.5 text-xs text-fg-dim">Mindestens 8 Zeichen.</p> : null}
             </div>
           ) : null}
           {error ? (
-            <p role="alert" className="text-sm text-flare">{error}</p>
+            <p role="alert" className="text-sm text-accent-ink">{error}</p>
           ) : null}
           <button type="submit" disabled={busy} className="btn btn-primary w-full">
             {busy ? <Loader2 size={18} className="animate-spin" /> : null}
             {mode === "login" ? "Anmelden" : mode === "register" ? "Konto erstellen" : "Link senden"}
           </button>
           {mode === "register" ? (
-            <p className="text-xs leading-relaxed text-ash">
+            <p className="text-xs leading-relaxed text-fg-dim">
               Mit dem Erstellen des Kontos akzeptierst du die <a href="/agb" className="underline">AGB</a> und die{" "}
               <a href="/datenschutz" className="underline">Datenschutzerklärung</a>.
             </p>
@@ -134,11 +134,11 @@ export function AuthForm({
 
       <div className="mt-5 text-center text-sm">
         {mode === "login" ? (
-          <button type="button" className="text-smoke underline hover:text-chalk" onClick={() => { setMode("forgot"); setError(""); }}>
+          <button type="button" className="text-fg-muted underline hover:text-fg" onClick={() => { setMode("forgot"); setError(""); }}>
             Passwort vergessen?
           </button>
         ) : mode === "forgot" ? (
-          <button type="button" className="text-smoke underline hover:text-chalk" onClick={() => { setMode("login"); setSent(false); setError(""); }}>
+          <button type="button" className="text-fg-muted underline hover:text-fg" onClick={() => { setMode("login"); setSent(false); setError(""); }}>
             Zurück zur Anmeldung
           </button>
         ) : null}

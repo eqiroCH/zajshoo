@@ -26,11 +26,11 @@ export default async function SuccessPage(props: PageProps<"/checkout/erfolg">) 
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28">
-      <p className="eyebrow">{result ? "Zahlung erhalten" : "Fast fertig"}</p>
-      <h1 className="display mt-3 text-[clamp(3.4rem,11vw,7rem)]">
+      <p className="label">{result ? "Zahlung erhalten" : "Fast fertig"}</p>
+      <h1 className="heading mt-3 text-[clamp(3.4rem,11vw,7rem)]">
         {result ? "Danke!" : processing ? "Wird verarbeitet." : "Hm."}
       </h1>
-      <div className="mt-6 max-w-xl text-lg text-smoke">
+      <div className="mt-6 max-w-xl text-lg text-fg-muted">
         {result?.kind === "order" ? (
           <p>{result.order.productName} ist jetzt in deinem Kundenbereich freigeschaltet. Eine Bestätigung ist per E-Mail unterwegs.</p>
         ) : result?.kind === "booking" && result.booking.status === "confirmed" ? (
@@ -46,7 +46,7 @@ export default async function SuccessPage(props: PageProps<"/checkout/erfolg">) 
           <p>Wir konnten diese Zahlung nicht zuordnen. Schau in deinem Kundenbereich nach. Wenn etwas fehlt, melde dich bei uns.</p>
         )}
       </div>
-      <Link href={result?.kind === "order" && result.order.slug === "trainingsplan" ? "/konto/plan" : "/konto"} className="btn btn-primary mt-10">
+      <Link href={result?.kind === "order" && result.order.slug === "trainingsplan" ? "/konto/trainingsplan" : "/konto"} className="btn btn-primary mt-10">
         {result?.kind === "order" && result.order.slug === "trainingsplan" ? "Plan öffnen" : "Zum Kundenbereich"} <ArrowRight size={18} />
       </Link>
     </div>

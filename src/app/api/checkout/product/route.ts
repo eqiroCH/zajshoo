@@ -6,7 +6,8 @@ import { productFile } from "@/lib/files";
 import { hasPaid, saveOrder, type Order } from "@/lib/records";
 import { chf, getSettings, PRODUCT_SLUGS, type ProductSlug } from "@/lib/settings";
 import { site } from "@/lib/site";
-import { baseUrl, getStripe } from "@/lib/stripe";
+import { getStripe } from "@/lib/stripe";
+import { absoluteHref, requestOrigin } from "@/lib/site-server";
 
 export async function POST(req: Request) {
   const user = await getCurrentUser();
@@ -35,7 +36,7 @@ export async function POST(req: Request) {
 
   const stripe = getStripe();
   if (stripe) {
-    const base = baseUrl(req);
+    const base = requestOrigin(req);
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       locale: "de",
@@ -52,7 +53,7 @@ export async function POST(req: Request) {
       ],
       metadata: { kind: "order", id: order.id },
       success_url: `${base}/checkout/erfolg?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${base}/shop/${slug}?abgebrochen=1`,
+      cancel_url: absoluteHref(req, "coach", `/plaene/${slug}?abgebrochen=1`),
     });
     order.stripeSessionId = session.id;
     await saveOrder(order, true);

@@ -10,10 +10,11 @@ import { productFile } from "@/lib/files";
 import { hasPaid } from "@/lib/records";
 import { chf, getSettings, PRODUCT_SLUGS, productInfo, type ProductSlug } from "@/lib/settings";
 import { stripeConfigured } from "@/lib/stripe";
+import { href } from "@/lib/site-server";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata(props: PageProps<"/shop/[slug]">): Promise<Metadata> {
+export async function generateMetadata(props: PageProps<"/coach/plaene/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   if (!PRODUCT_SLUGS.includes(slug as ProductSlug)) return {};
   const s = await getSettings();
@@ -21,7 +22,7 @@ export async function generateMetadata(props: PageProps<"/shop/[slug]">): Promis
   return { title: p.name, description: p.tagline };
 }
 
-export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
+export default async function ProductPage(props: PageProps<"/coach/plaene/[slug]">) {
   const { slug: raw } = await props.params;
   const search = await props.searchParams;
   if (!PRODUCT_SLUGS.includes(raw as ProductSlug)) notFound();
@@ -33,28 +34,37 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
   const owned = user ? await hasPaid(user.email, slug) : false;
   const needsFile = slug === "ernaehrungsplan";
   const available = product.active && (!needsFile || !!file);
+  const online = stripeConfigured();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-      <nav aria-label="Pfad" className="text-sm text-ash">
-        <Link href="/" className="hover:text-chalk">Start</Link> <span className="mx-1">/</span> Shop
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <nav aria-label="Pfad" className="text-sm text-fg-dim">
+        <Link href={await href("coach", "/")} className="hover:text-fg">Coach</Link>
+        <span className="mx-1.5">/</span>
+        {slug === "trainingsplan" ? "Trainingsplan" : "Ernährungsplan"}
       </nav>
-      <div className="mt-6 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <div className="mt-8 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
         <div>
-          <p className="eyebrow">{slug === "trainingsplan" ? "Trainingsplan" : "Ernährung"}</p>
-          <h1 className="display mt-3 text-[clamp(3.2rem,9vw,7rem)]">{product.name}</h1>
-          <p className="mt-5 max-w-xl text-lg text-smoke">{product.tagline}</p>
+          <h1 className="heading text-[clamp(2.6rem,6.5vw,4.8rem)]">{product.name}</h1>
+          <p className="lead mt-5 max-w-xl">{product.tagline}</p>
 
-          <h2 className="mt-12 text-sm font-bold tracking-widest text-ash uppercase">Das bekommst du</h2>
+          <h2 className="label mt-12">Das bekommst du</h2>
           <ul className="mt-4 space-y-3">
             {info.includes.map((i) => (
               <li key={i} className="flex gap-3">
-                <Check size={20} className="mt-0.5 shrink-0 text-flare" /> {i}
+                <Check size={20} className="mt-0.5 shrink-0 text-accent" /> {i}
               </li>
             ))}
           </ul>
-          <h2 className="mt-10 text-sm font-bold tracking-widest text-ash uppercase">Lieferung</h2>
-          <p className="mt-3 max-w-xl text-smoke">{info.delivery}</p>
+          <h2 className="label mt-10">Lieferung</h2>
+          <p className="mt-3 max-w-xl text-fg-muted">{info.delivery}</p>
+
+          {slug === "trainingsplan" ? (
+            <div className="mt-12 max-w-xl">
+              <WeekSplit title="So ist die Woche aufgebaut" />
+              <p className="mt-3 text-sm text-fg-dim">Alle Übungen mit Reihenfolge siehst du nach dem Kauf.</p>
+            </div>
+          ) : null}
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
@@ -64,41 +74,34 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
                 <Notice tone="warn">Zahlung abgebrochen, es wurde nichts belastet.</Notice>
               </div>
             ) : null}
-            <p className="text-sm font-semibold text-smoke">Preis</p>
-            <p className="display mt-1 text-6xl">{available ? chf(product.price) : "Bald"}</p>
-            <p className="mt-2 text-xs text-ash">Einmalig, inkl. aller Kosten. Zugriff dauerhaft im Kundenbereich.</p>
+            <p className="text-sm text-fg-dim">Preis</p>
+            <p className="heading mt-2 text-5xl">{available ? chf(product.price) : "Bald"}</p>
+            <p className="mt-2 text-sm text-fg-dim">Einmalig. Dauerhafter Zugriff im Kundenbereich.</p>
             <div className="mt-7">
               {owned ? (
-                <Link href={slug === "trainingsplan" ? "/konto/plan" : "/konto"} className="btn btn-primary w-full">
-                  Schon gekauft: Öffnen
+                <Link href={slug === "trainingsplan" ? "/konto/trainingsplan" : "/konto"} className="btn btn-primary w-full">
+                  Schon gekauft: öffnen
                 </Link>
               ) : available ? (
-                <BuyButton slug={slug} label={stripeConfigured() ? "Jetzt kaufen" : "Jetzt bestellen"} />
+                <BuyButton slug={slug} label={online ? "Jetzt kaufen" : "Jetzt bestellen"} />
               ) : (
-                <p className="text-smoke">
+                <p className="text-fg-muted">
                   Dieser Plan ist bald verfügbar. Bis dahin:{" "}
-                  <Link href="/coaching" className="text-chalk underline">Live-Coaching buchen</Link>.
+                  <Link href={await href("coach", "/buchen")} className="font-medium text-fg underline underline-offset-4">
+                    Live-Coaching buchen
+                  </Link>
+                  .
                 </p>
               )}
             </div>
-            <p className="mt-5 text-xs leading-relaxed text-ash">
-              {stripeConfigured()
+            <p className="mt-5 text-sm leading-relaxed text-fg-dim">
+              {online
                 ? "Bezahlung mit TWINT oder Karte über Stripe. Für den Kauf brauchst du ein kostenloses Kundenkonto."
                 : "Für die Bestellung brauchst du ein kostenloses Kundenkonto. Die Zahlungsangaben bekommst du per E-Mail."}
             </p>
           </div>
         </aside>
       </div>
-
-      {slug === "trainingsplan" ? (
-        <section className="mt-20">
-          <h2 className="display text-5xl">Deine Woche</h2>
-          <p className="mt-3 text-smoke">So ist der Split aufgebaut. Alle Übungen siehst du nach dem Kauf.</p>
-          <div className="mt-8">
-            <WeekSplit />
-          </div>
-        </section>
-      ) : null}
     </div>
   );
 }

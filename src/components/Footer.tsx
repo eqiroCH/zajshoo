@@ -1,52 +1,57 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { href } from "@/lib/site-server";
 import { Logo } from "./Logo";
 
-export function Footer() {
+export async function Footer() {
   const year = new Date().getFullYear();
+  const coach = (p: string) => href("coach", p);
   const socials = [
     { label: "TikTok", href: site.socials.tiktok },
     { label: "Instagram", href: site.socials.instagram },
   ].filter((s) => s.href);
+  const link = "text-fg-muted transition-colors hover:text-fg";
 
   return (
-    <footer className="mt-auto border-t border-line bg-ink">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="mt-auto border-t border-line bg-sand">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
-          <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-smoke">
-            Trainingsplan, Ernährungsplan und Live-Coaching per Video. Bezahlt wird in CHF.
-          </p>
+          <Logo href={await href("hub", "/")} />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-fg-muted">Training, Coaching und bald mehr. Preise in CHF.</p>
         </div>
         <div>
-          <p className="label">Angebot</p>
+          <p className="label mb-3">Coach</p>
           <ul className="space-y-2 text-sm">
-            <li><Link className="text-smoke hover:text-chalk" href="/shop/trainingsplan">Trainingsplan</Link></li>
-            <li><Link className="text-smoke hover:text-chalk" href="/shop/ernaehrungsplan">Ernährungsplan</Link></li>
-            <li><Link className="text-smoke hover:text-chalk" href="/coaching">Live-Coaching</Link></li>
-            <li><Link className="text-smoke hover:text-chalk" href="/konto">Kundenbereich</Link></li>
+            <li><Link className={link} href={await coach("/plaene/trainingsplan")}>Trainingsplan</Link></li>
+            <li><Link className={link} href={await coach("/plaene/ernaehrungsplan")}>Ernährungsplan</Link></li>
+            <li><Link className={link} href={await coach("/buchen")}>Live-Coaching</Link></li>
           </ul>
         </div>
         <div>
-          <p className="label">Kontakt</p>
+          <p className="label mb-3">Konto</p>
           <ul className="space-y-2 text-sm">
-            <li><a className="text-smoke hover:text-chalk" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
+            <li><Link className={link} href="/konto">Kundenbereich</Link></li>
+            <li><Link className={link} href="/konto?modus=registrieren">Konto erstellen</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="label mb-3">Kontakt</p>
+          <ul className="space-y-2 text-sm">
+            <li><a className={link} href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
             {socials.map((s) => (
-              <li key={s.label}>
-                <a className="text-smoke hover:text-chalk" href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
-              </li>
+              <li key={s.label}><a className={link} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
             ))}
           </ul>
         </div>
       </div>
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-ash sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs text-fg-dim sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>© {year} {site.brand}</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
-            <li><Link className="hover:text-chalk" href="/impressum">Impressum</Link></li>
-            <li><Link className="hover:text-chalk" href="/datenschutz">Datenschutz</Link></li>
-            <li><Link className="hover:text-chalk" href="/agb">AGB</Link></li>
-            <li><a className="hover:text-chalk" href={site.eqiro} target="_blank" rel="noopener noreferrer">Website: Eqiro</a></li>
+            <li><Link className="hover:text-fg" href="/impressum">Impressum</Link></li>
+            <li><Link className="hover:text-fg" href="/datenschutz">Datenschutz</Link></li>
+            <li><Link className="hover:text-fg" href="/agb">AGB</Link></li>
+            <li><a className="hover:text-fg" href={site.eqiro} target="_blank" rel="noopener noreferrer">Website: Eqiro</a></li>
           </ul>
         </div>
       </div>

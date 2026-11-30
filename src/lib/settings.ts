@@ -26,8 +26,8 @@ export type Settings = {
 export const DEFAULT_SETTINGS: Settings = {
   products: {
     trainingsplan: {
-      name: "Trainingsplan – 5-Tage-Split",
-      tagline: "Montag bis Freitag, jede Übung in der richtigen Reihenfolge.",
+      name: "Trainingsplan",
+      tagline: "Der 5-Tage-Split: Montag bis Freitag, jede Übung in der richtigen Reihenfolge.",
       price: 29,
       active: true,
     },

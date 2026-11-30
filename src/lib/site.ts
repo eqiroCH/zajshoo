@@ -1,14 +1,25 @@
-// Stammdaten der Website. Felder mit «TODO» vor dem Livegang ausfüllen
+import { ROOT_DOMAIN } from "./sites";
+
+// Stammdaten der Websites. Felder mit «TODO» vor dem Livegang ausfüllen
 // (Impressum ist in der Schweiz für kommerzielle Websites Pflicht).
+const SITE_URL = (process.env.SITE_URL ?? "https://coach-zajshoo.netlify.app").replace(/\/$/, "");
+const HUB_URL = ROOT_DOMAIN ? `https://${ROOT_DOMAIN}` : SITE_URL;
+
 export const site = {
-  brand: "Coach Zajshoo",
-  shortBrand: "Zajshoo",
+  /** Dachmarke (zajshoo.ch) */
+  brand: "Zajshoo",
+  /** Coaching-Bereich (coach.zajshoo.ch) */
+  coachBrand: "Coach Zajshoo",
   claim: "Training & Coaching",
   description:
     "Coach Zajshoo: Trainingsplan, Ernährungsplan und Live-Coaching per Video. Klarer Plan, direkte Betreuung. Bezahlen in CHF.",
-  url: process.env.SITE_URL ?? "https://coach-zajshoo.netlify.app",
+  hubDescription: "Zajshoo – Training, Coaching und bald mehr. Alles an einem Ort.",
+  /** Haupt-URL (Dachseite) – Basis für geteilte Seiten wie /konto in E-Mails */
+  url: HUB_URL,
+  /** Basis-URL des Coaching-Bereichs */
+  coachUrl: ROOT_DOMAIN ? `https://coach.${ROOT_DOMAIN}` : `${SITE_URL}/coach`,
   contact: {
-    email: "TODO@coach-zajshoo.ch",
+    email: "TODO@zajshoo.ch",
   },
   socials: {
     // Profil-Links eintragen, leere Einträge werden nicht angezeigt

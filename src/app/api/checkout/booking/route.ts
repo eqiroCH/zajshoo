@@ -6,7 +6,8 @@ import { newId } from "@/lib/ids";
 import { bookingsOf, saveBooking, type Booking } from "@/lib/records";
 import { chf, coachingPrice, getSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
-import { baseUrl, getStripe } from "@/lib/stripe";
+import { getStripe } from "@/lib/stripe";
+import { requestOrigin } from "@/lib/site-server";
 import { formatDateLong, isDate, isTime, zurichToDate } from "@/lib/time";
 
 // Stripe verlangt mind. 30 Min. bis zum Ablauf der Checkout-Session → etwas Puffer
@@ -61,7 +62,7 @@ export async function POST(req: Request) {
 
   if (stripe) {
     try {
-      const base = baseUrl(req);
+      const base = requestOrigin(req);
       const session = await stripe.checkout.sessions.create({
         mode: "payment",
         locale: "de",

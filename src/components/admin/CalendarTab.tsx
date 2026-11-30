@@ -83,17 +83,17 @@ export function CalendarTab() {
     <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr]">
       <div>
         <div className="mb-4 flex items-center justify-between">
-          <button type="button" onClick={() => goMonth(-1)} className="grid size-10 place-items-center text-smoke hover:text-chalk" aria-label="Vorheriger Monat">
+          <button type="button" onClick={() => goMonth(-1)} className="grid size-10 place-items-center text-fg-muted hover:text-fg" aria-label="Vorheriger Monat">
             <ChevronLeft />
           </button>
-          <p className="display text-4xl">{MONTHS[Number(month.slice(5)) - 1]} {month.slice(0, 4)}</p>
-          <button type="button" onClick={() => goMonth(1)} className="grid size-10 place-items-center text-smoke hover:text-chalk" aria-label="Nächster Monat">
+          <p className="text-xl font-semibold">{MONTHS[Number(month.slice(5)) - 1]} {month.slice(0, 4)}</p>
+          <button type="button" onClick={() => goMonth(1)} className="grid size-10 place-items-center text-fg-muted hover:text-fg" aria-label="Nächster Monat">
             <ChevronRight />
           </button>
         </div>
         <div className="grid grid-cols-7 gap-1">
           {WD.map((w) => (
-            <div key={w} className="pb-1 text-center text-xs font-bold tracking-widest text-ash uppercase">{w}</div>
+            <div key={w} className="pb-1 text-center text-xs font-bold tracking-widest text-fg-dim uppercase">{w}</div>
           ))}
           {grid.map((d, i) => {
             if (!d) return <div key={i} />;
@@ -109,56 +109,56 @@ export function CalendarTab() {
                 type="button"
                 onClick={() => setSelected(d)}
                 aria-pressed={selected === d}
-                className={`relative flex aspect-square flex-col items-start justify-between p-1.5 text-left transition-colors sm:p-2 ${
-                  selected === d ? "ring-2 ring-chalk ring-inset" : ""
-                } ${full ? "bg-blood/25" : closed ? "bg-ink" : "bg-iron hover:bg-steel"} ${past ? "opacity-40" : ""}`}
+                className={`relative flex aspect-square flex-col items-start justify-between rounded-xl p-1.5 text-left transition-colors sm:p-2 ${
+                  selected === d ? "ring-2 ring-fg ring-inset" : ""
+                } ${full ? "bg-accent/25" : closed ? "bg-bg" : "bg-sand hover:bg-sand-deep"} ${past ? "opacity-40" : ""}`}
                 style={full ? { backgroundImage: "repeating-linear-gradient(-45deg, transparent 0 6px, rgba(229,20,27,.25) 6px 8px)" } : undefined}
               >
-                <span className={`text-sm font-bold tabular-nums sm:text-base ${d === today ? "text-flare" : ""}`}>{Number(d.slice(8))}</span>
+                <span className={`text-sm font-bold tabular-nums sm:text-base ${d === today ? "text-accent-ink" : ""}`}>{Number(d.slice(8))}</span>
                 <span className="flex w-full flex-wrap gap-0.5">
-                  {nBooked ? <span className="bg-ok px-1 text-[0.65rem] font-bold text-ink">{nBooked}×</span> : null}
-                  {full ? <span className="text-[0.65rem] font-bold text-flare uppercase">zu</span> : partial ? <span className="size-1.5 rounded-full bg-flare" /> : null}
+                  {nBooked ? <span className="rounded-full bg-ok px-1.5 text-[0.65rem] font-bold text-white">{nBooked}×</span> : null}
+                  {full ? <span className="text-[0.65rem] font-bold text-accent-ink uppercase">zu</span> : partial ? <span className="size-1.5 rounded-full bg-accent" /> : null}
                 </span>
               </button>
             );
           })}
         </div>
-        <ul className="mt-4 flex flex-wrap gap-4 text-xs text-smoke">
-          <li className="flex items-center gap-1.5"><span className="size-3 bg-iron" /> Frei</li>
-          <li className="flex items-center gap-1.5"><span className="size-3 bg-blood/40" /> Gesperrt</li>
-          <li className="flex items-center gap-1.5"><span className="size-3 bg-ok" /> Gebucht</li>
-          <li className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-flare" /> Teilweise gesperrt</li>
-          <li className="flex items-center gap-1.5"><span className="size-3 border border-line bg-ink" /> Geschlossen (Öffnungszeiten)</li>
+        <ul className="mt-4 flex flex-wrap gap-4 text-xs text-fg-muted">
+          <li className="flex items-center gap-1.5"><span className="size-3 rounded-full bg-sand" /> Frei</li>
+          <li className="flex items-center gap-1.5"><span className="size-3 rounded-full bg-accent/40" /> Gesperrt</li>
+          <li className="flex items-center gap-1.5"><span className="size-3 rounded-full bg-ok" /> Gebucht</li>
+          <li className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-accent" /> Teilweise gesperrt</li>
+          <li className="flex items-center gap-1.5"><span className="size-3 rounded-full border border-line-strong bg-bg" /> Geschlossen (Öffnungszeiten)</li>
         </ul>
-        {!data ? <p className="mt-4 flex items-center gap-2 text-sm text-smoke"><Loader2 size={14} className="animate-spin" /> Lade …</p> : null}
+        {!data ? <p className="mt-4 flex items-center gap-2 text-sm text-fg-muted"><Loader2 size={14} className="animate-spin" /> Lade …</p> : null}
       </div>
 
       <div className="card p-5 sm:p-6 lg:sticky lg:top-6 lg:self-start">
-        <p className="text-xs font-bold tracking-widest text-ash uppercase">Ausgewählter Tag</p>
-        <h2 className="display mt-1 text-4xl">{niceDate(selected, { weekday: "long", day: "numeric", month: "long" })}</h2>
+        <p className="text-xs font-bold tracking-widest text-fg-dim uppercase">Ausgewählter Tag</p>
+        <h2 className="heading mt-1 text-3xl">{niceDate(selected, { weekday: "long", day: "numeric", month: "long" })}</h2>
         {!sel ? (
-          <p className="mt-4 text-sm text-smoke">Lade …</p>
+          <p className="mt-4 text-sm text-fg-muted">Lade …</p>
         ) : (
           <>
             {!sel.hours.open ? (
-              <p className="mt-4 text-sm text-smoke">An diesem Wochentag ist laut Öffnungszeiten geschlossen. Ändern unter «Einstellungen».</p>
+              <p className="mt-4 text-sm text-fg-muted">An diesem Wochentag ist laut Öffnungszeiten geschlossen. Ändern unter «Einstellungen».</p>
             ) : (
               <>
-                <label className="mt-5 flex cursor-pointer items-center justify-between gap-4 border border-line p-3">
+                <label className="mt-5 flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-line p-3">
                   <span className="font-semibold">Ganzen Tag sperren</span>
                   <input
                     type="checkbox"
-                    className="size-5 accent-[#e5141b]"
+                    className="size-5 accent-[#e1251b]"
                     checked={sel.block.full}
                     disabled={busy || selectedPast}
                     onChange={(e) => change({ full: e.target.checked })}
                   />
                 </label>
                 <div className="mt-5 flex items-center justify-between">
-                  <p className="text-xs font-bold tracking-widest text-ash uppercase">Zeiten ({sel.hours.from}–{sel.hours.to})</p>
+                  <p className="text-xs font-bold tracking-widest text-fg-dim uppercase">Zeiten ({sel.hours.from}–{sel.hours.to})</p>
                   <div className="flex gap-3 text-xs">
-                    <button type="button" className="text-smoke underline hover:text-chalk" disabled={busy || selectedPast} onClick={() => change({ times: sel.slots, blocked: true })}>alle sperren</button>
-                    <button type="button" className="text-smoke underline hover:text-chalk" disabled={busy || selectedPast} onClick={() => change({ times: sel.slots, blocked: false })}>alle frei</button>
+                    <button type="button" className="text-fg-muted underline hover:text-fg" disabled={busy || selectedPast} onClick={() => change({ times: sel.slots, blocked: true })}>alle sperren</button>
+                    <button type="button" className="text-fg-muted underline hover:text-fg" disabled={busy || selectedPast} onClick={() => change({ times: sel.slots, blocked: false })}>alle frei</button>
                   </div>
                 </div>
                 <div className={`mt-3 grid grid-cols-3 gap-1.5 sm:grid-cols-4 ${sel.block.full ? "opacity-40" : ""}`}>
@@ -167,7 +167,7 @@ export function CalendarTab() {
                     const blocked = sel.block.times.includes(t);
                     if (booking)
                       return (
-                        <div key={t} title={`${booking.name} · ${booking.email}`} className="border border-ok bg-ok/15 px-2 py-1.5 text-center">
+                        <div key={t} title={`${booking.name} · ${booking.email}`} className="rounded-lg border border-ok bg-ok/10 px-2 py-1.5 text-center">
                           <span className="block text-sm font-bold tabular-nums">{t}</span>
                           <span className="block truncate text-[0.65rem] text-ok">{booking.name.split(" ")[0]}</span>
                         </div>
@@ -178,27 +178,27 @@ export function CalendarTab() {
                         type="button"
                         disabled={busy || sel.block.full || selectedPast}
                         onClick={() => change({ time: t, blocked: !blocked })}
-                        className={`border px-2 py-1.5 text-center transition-colors ${
-                          blocked ? "border-blood bg-blood/25 text-chalk" : "border-line bg-ink hover:border-steel"
+                        className={`rounded-lg border px-2 py-1.5 text-center transition-colors ${
+                          blocked ? "border-accent bg-accent/25 text-fg" : "border-line bg-bg hover:border-line-strong"
                         }`}
                       >
                         <span className="block text-sm font-bold tabular-nums">{t}</span>
-                        <span className={`block text-[0.65rem] ${blocked ? "text-flare" : "text-ash"}`}>{blocked ? "gesperrt" : "frei"}</span>
+                        <span className={`block text-[0.65rem] ${blocked ? "text-accent-ink" : "text-fg-dim"}`}>{blocked ? "gesperrt" : "frei"}</span>
                       </button>
                     );
                   })}
                 </div>
-                <p className="mt-3 text-xs text-ash">Tippe auf eine Zeit, um sie zu sperren oder wieder freizugeben. Bestehende Buchungen bleiben bestehen.</p>
+                <p className="mt-3 text-xs text-fg-dim">Tippe auf eine Zeit, um sie zu sperren oder wieder freizugeben. Bestehende Buchungen bleiben bestehen.</p>
               </>
             )}
             {sel.bookings.length ? (
               <div className="mt-6 border-t border-line pt-4">
-                <p className="text-xs font-bold tracking-widest text-ash uppercase">Buchungen</p>
+                <p className="text-xs font-bold tracking-widest text-fg-dim uppercase">Buchungen</p>
                 <ul className="mt-2 space-y-2 text-sm">
                   {sel.bookings.map((b) => (
                     <li key={b.id} className="flex justify-between gap-3">
                       <span><span className="font-bold tabular-nums">{b.time}</span> · {b.name}</span>
-                      <span className="text-smoke">{b.duration} Min. · {b.paid ? "bezahlt" : "offen"}</span>
+                      <span className="text-fg-muted">{b.duration} Min. · {b.paid ? "bezahlt" : "offen"}</span>
                     </li>
                   ))}
                 </ul>
@@ -206,7 +206,7 @@ export function CalendarTab() {
             ) : null}
           </>
         )}
-        {error ? <p role="alert" className="mt-4 text-sm text-flare">{error}</p> : null}
+        {error ? <p role="alert" className="mt-4 text-sm text-accent-ink">{error}</p> : null}
       </div>
     </div>
   );

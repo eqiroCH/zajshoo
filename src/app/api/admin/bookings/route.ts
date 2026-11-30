@@ -41,7 +41,7 @@ export async function PATCH(req: Request) {
           layout("Termin abgesagt", [
             `Hey ${booking.name}, dein Termin am ${formatDateLong(booking.date)} um ${booking.time} Uhr findet leider nicht statt.`,
             `Bei Fragen oder für einen neuen Termin: ${site.contact.email}`,
-          ], { label: "Neuen Termin buchen", href: `${site.url}/coaching` }),
+          ], { label: "Neuen Termin buchen", href: `${site.coachUrl}/buchen` }),
         );
       }
       break;

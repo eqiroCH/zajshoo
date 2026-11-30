@@ -1,5 +1,4 @@
-import { cookies } from "next/headers";
-import { cookieOptions, hashPassword, updateUser, USER_COOKIE, USER_COOKIE_MAX_AGE, userFromResetToken, userSessionToken } from "@/lib/auth";
+import { setAuthCookie, hashPassword, updateUser, USER_COOKIE, USER_COOKIE_MAX_AGE, userFromResetToken, userSessionToken } from "@/lib/auth";
 import { fail, json, readJson } from "@/lib/http";
 
 export async function POST(req: Request) {
@@ -11,6 +10,6 @@ export async function POST(req: Request) {
   if (!user) return fail("Der Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.", 400);
   user.passwordHash = await hashPassword(password);
   await updateUser(user);
-  (await cookies()).set(USER_COOKIE, userSessionToken(user.email), cookieOptions(USER_COOKIE_MAX_AGE));
+  await setAuthCookie(USER_COOKIE, userSessionToken(user.email), USER_COOKIE_MAX_AGE);
   return json({ ok: true });
 }

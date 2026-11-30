@@ -4,9 +4,11 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { api } from "@/lib/client";
+import { useSiteHref } from "@/components/SiteProvider";
 
 export function BuyButton({ slug, label, disabled }: { slug: string; label: string; disabled?: boolean }) {
   const router = useRouter();
+  const siteHref = useSiteHref();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -15,7 +17,7 @@ export function BuyButton({ slug, label, disabled }: { slug: string; label: stri
     setError("");
     const res = await api<{ url?: string; redirect?: string }>("/api/checkout/product", { body: { slug } });
     if (res.status === 401) {
-      router.push(`/konto?weiter=${encodeURIComponent(`/shop/${slug}?kaufen=1`)}`);
+      router.push(`/konto?weiter=${encodeURIComponent(siteHref("coach", `/plaene/${slug}`))}`);
       return;
     }
     if (!res.ok) {
@@ -35,7 +37,7 @@ export function BuyButton({ slug, label, disabled }: { slug: string; label: stri
         {!busy ? <ArrowRight size={18} /> : null}
       </button>
       {error ? (
-        <p role="alert" className="mt-3 text-sm text-flare">
+        <p role="alert" className="mt-3 text-sm text-accent-ink">
           {error}
         </p>
       ) : null}

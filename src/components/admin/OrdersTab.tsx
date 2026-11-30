@@ -30,23 +30,23 @@ export function OrdersTab() {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-smoke">
-          Umsatz Pläne: <span className="font-bold text-chalk">{chf(revenue)}</span>
+        <p className="text-fg-muted">
+          Umsatz Pläne: <span className="font-bold text-fg">{chf(revenue)}</span>
         </p>
-        <label className="flex items-center gap-2 text-sm text-smoke">
-          <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} className="accent-[#e5141b]" />
+        <label className="flex items-center gap-2 text-sm text-fg-muted">
+          <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} className="accent-[#e1251b]" />
           Auch abgebrochene/stornierte zeigen
         </label>
       </div>
-      {error ? <p role="alert" className="mt-4 text-sm text-flare">{error}</p> : null}
+      {error ? <p role="alert" className="mt-4 text-sm text-accent-ink">{error}</p> : null}
       {!orders ? (
-        <p className="mt-6 flex items-center gap-2 text-smoke"><Loader2 size={16} className="animate-spin" /> Lade …</p>
+        <p className="mt-6 flex items-center gap-2 text-fg-muted"><Loader2 size={16} className="animate-spin" /> Lade …</p>
       ) : list.length === 0 ? (
-        <p className="mt-6 text-smoke">Noch keine Bestellungen.</p>
+        <p className="mt-6 text-fg-muted">Noch keine Bestellungen.</p>
       ) : (
         <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[40rem] text-left text-sm">
-            <thead className="border-b border-line text-xs tracking-widest text-ash uppercase">
+            <thead className="border-b border-line text-xs text-fg-dim">
               <tr>
                 <th className="py-2 pr-4 font-bold">Datum</th>
                 <th className="py-2 pr-4 font-bold">Kunde</th>
@@ -59,23 +59,23 @@ export function OrdersTab() {
             <tbody className="divide-y divide-line">
               {list.map((o) => (
                 <tr key={o.id}>
-                  <td className="py-3 pr-4 whitespace-nowrap text-smoke">{new Date(o.createdAt).toLocaleDateString("de-CH")}</td>
+                  <td className="py-3 pr-4 whitespace-nowrap text-fg-muted">{new Date(o.createdAt).toLocaleDateString("de-CH")}</td>
                   <td className="py-3 pr-4">
                     <span className="font-semibold">{o.name}</span>
                     <br />
-                    <a className="text-smoke hover:text-chalk" href={`mailto:${o.email}`}>{o.email}</a>
+                    <a className="text-fg-muted hover:text-fg" href={`mailto:${o.email}`}>{o.email}</a>
                   </td>
                   <td className="py-3 pr-4">{o.productName}</td>
                   <td className="py-3 pr-4 tabular-nums">{chf(o.price)}</td>
-                  <td className={`py-3 pr-4 font-semibold ${o.status === "paid" ? "text-ok" : o.status === "pending" ? "text-warn" : "text-ash"}`}>
+                  <td className={`py-3 pr-4 font-semibold ${o.status === "paid" ? "text-ok" : o.status === "pending" ? "text-warn" : "text-fg-dim"}`}>
                     {o.status === "pending" && o.method === "stripe" ? "Checkout abgebrochen" : LABEL[o.status]}
                   </td>
                   <td className="py-3 text-right whitespace-nowrap">
                     {o.status !== "paid" ? (
-                      <button type="button" className="btn btn-ghost min-h-9 px-3 text-xs" onClick={() => act(o.id, "paid")}>Als bezahlt</button>
+                      <button type="button" className="btn btn-ghost btn-sm" onClick={() => act(o.id, "paid")}>Als bezahlt</button>
                     ) : null}
                     {o.status === "pending" ? (
-                      <button type="button" className="ml-2 text-xs text-smoke underline hover:text-chalk" onClick={() => act(o.id, "cancel")}>stornieren</button>
+                      <button type="button" className="ml-2 text-xs text-fg-muted underline hover:text-fg" onClick={() => act(o.id, "cancel")}>stornieren</button>
                     ) : null}
                   </td>
                 </tr>

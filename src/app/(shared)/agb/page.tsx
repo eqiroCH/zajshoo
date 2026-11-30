@@ -8,8 +8,8 @@ export default function AGB() {
   return (
     <LegalPage title="AGB" updated="November 2026">
       <p>
-        Diese Allgemeinen Geschäftsbedingungen gelten für alle Käufe und Buchungen über {site.url.replace(/^https?:\/\//, "")} bei{" "}
-        {site.brand} ({site.legal.name}).
+        Diese Allgemeinen Geschäftsbedingungen gelten für alle Käufe und Buchungen auf den Websites von {site.brand}{" "}
+        ({site.url.replace(/^https?:\/\//, "")} inklusive Coaching-Bereich). Anbieter ist {site.legal.name}.
       </p>
 
       <h2>1. Angebot</h2>

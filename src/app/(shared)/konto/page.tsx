@@ -9,6 +9,7 @@ import { productFile } from "@/lib/files";
 import { bookingLabel, bookingsOf, ordersOf, splitByTime } from "@/lib/records";
 import { chf, getSettings, PRODUCT_SLUGS } from "@/lib/settings";
 import { formatDateLong } from "@/lib/time";
+import { href } from "@/lib/site-server";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Kundenbereich", robots: { index: false } };
@@ -20,11 +21,11 @@ export default async function KontoPage(props: PageProps<"/konto">) {
   if (!user) {
     const next = safeNext(search.weiter);
     return (
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1fr_28rem]">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-6 sm:py-20 lg:grid-cols-[1fr_28rem] lg:items-start">
         <div>
-          <p className="eyebrow">Kundenbereich</p>
-          <h1 className="display mt-3 text-[clamp(3.2rem,9vw,6.5rem)]">Dein Konto.</h1>
-          <p className="mt-5 max-w-md text-lg text-smoke">
+          <p className="label">Kundenbereich</p>
+          <h1 className="heading mt-4 text-[clamp(2.6rem,6.5vw,4.8rem)]">Dein Konto</h1>
+          <p className="lead mt-5 max-w-md">
             Hier findest du deine gekauften Pläne und deine Coaching-Termine. Ein Konto brauchst du für jeden Kauf und jede Buchung.
           </p>
           {next !== "/konto" ? (
@@ -49,13 +50,15 @@ export default async function KontoPage(props: PageProps<"/konto">) {
   const pending = orders.filter((o) => o.status === "pending" && o.method === "manual");
   const { upcoming, past } = splitByTime(bookings);
   const ownsPlan = paid.some((o) => o.slug === "trainingsplan");
+  const planHref = await href("coach", "/plaene/trainingsplan");
+  const bookHref = await href("coach", "/buchen");
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">Kundenbereich</p>
-          <h1 className="display mt-3 text-[clamp(3rem,8vw,5.5rem)]">Hey {user.name.split(" ")[0]}.</h1>
+          <p className="label">Kundenbereich</p>
+          <h1 className="heading mt-4 text-[clamp(2.6rem,6.5vw,4.4rem)]">Hey {user.name.split(" ")[0]}</h1>
         </div>
         <LogoutButton />
       </div>
@@ -70,35 +73,35 @@ export default async function KontoPage(props: PageProps<"/konto">) {
       </div>
 
       <section className="mt-12">
-        <h2 className="text-sm font-bold tracking-widest text-ash uppercase">Meine Pläne</h2>
+        <h2 className="text-lg font-semibold">Meine Pläne</h2>
         {paid.length === 0 && pending.length === 0 ? (
           <div className="card mt-4 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-smoke">Du hast noch keinen Plan gekauft.</p>
-            <Link href="/shop/trainingsplan" className="btn btn-primary">Trainingsplan ansehen <ArrowRight size={18} /></Link>
+            <p className="text-fg-muted">Du hast noch keinen Plan gekauft.</p>
+            <Link href={planHref} className="btn btn-primary">Trainingsplan ansehen <ArrowRight size={18} /></Link>
           </div>
         ) : (
           <ul className="mt-4 grid gap-4 md:grid-cols-2">
             {paid.map((o) => (
               <li key={o.id} className="card flex flex-col p-6">
-                <p className="text-xs font-bold tracking-widest text-ok uppercase">Freigeschaltet</p>
-                <h3 className="display mt-2 text-3xl">{o.productName}</h3>
+                <span className="chip self-start bg-[#e4f1e9] text-ok">Freigeschaltet</span>
+                <h3 className="heading mt-4 text-2xl">{o.productName}</h3>
                 <div className="mt-6 flex flex-wrap gap-3">
                   {o.slug === "trainingsplan" ? (
-                    <Link href="/konto/plan" className="btn btn-primary">Plan öffnen <ArrowRight size={18} /></Link>
+                    <Link href="/konto/trainingsplan" className="btn btn-primary">Plan öffnen <ArrowRight size={18} /></Link>
                   ) : null}
                   {fileOf[o.slug] ? (
                     <a href={`/api/download/${o.slug}`} className="btn btn-ghost"><Download size={18} /> PDF</a>
                   ) : o.slug !== "trainingsplan" ? (
-                    <p className="text-sm text-smoke">Das PDF wird gerade vorbereitet.</p>
+                    <p className="text-sm text-fg-muted">Das PDF wird gerade vorbereitet.</p>
                   ) : null}
                 </div>
               </li>
             ))}
             {pending.map((o) => (
               <li key={o.id} className="card flex flex-col p-6">
-                <p className="text-xs font-bold tracking-widest text-warn uppercase">Zahlung offen</p>
-                <h3 className="display mt-2 text-3xl">{o.productName}</h3>
-                <p className="mt-3 text-sm text-smoke">{chf(o.price)} · wird nach Zahlungseingang freigeschaltet.</p>
+                <span className="chip self-start bg-[#f8ecd5] text-warn">Zahlung offen</span>
+                <h3 className="heading mt-4 text-2xl">{o.productName}</h3>
+                <p className="mt-3 text-sm text-fg-muted">{chf(o.price)} · wird nach Zahlungseingang freigeschaltet.</p>
               </li>
             ))}
           </ul>
@@ -107,33 +110,33 @@ export default async function KontoPage(props: PageProps<"/konto">) {
 
       <section className="mt-14">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-sm font-bold tracking-widest text-ash uppercase">Meine Termine</h2>
-          <Link href="/coaching" className="text-sm font-semibold text-flare hover:underline">Neuen Termin buchen</Link>
+          <h2 className="text-lg font-semibold">Meine Termine</h2>
+          <Link href={bookHref} className="text-sm font-semibold text-accent-ink hover:underline">Neuen Termin buchen</Link>
         </div>
         {upcoming.length === 0 ? (
           <div className="card mt-4 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-smoke">Keine anstehenden Termine.</p>
-            <Link href="/coaching" className="btn btn-ghost">Coaching buchen</Link>
+            <p className="text-fg-muted">Keine anstehenden Termine.</p>
+            <Link href={bookHref} className="btn btn-ghost">Coaching buchen</Link>
           </div>
         ) : (
           <ul className="mt-4 space-y-3">
             {upcoming.map((b) => (
               <li key={b.id} className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                 <div>
-                  <p className={`text-xs font-bold tracking-widest uppercase ${b.status === "confirmed" ? "text-ok" : "text-warn"}`}>
+                  <span className={`chip ${b.status === "confirmed" ? "bg-[#e4f1e9] text-ok" : "bg-[#f8ecd5] text-warn"}`}>
                     {bookingLabel(b)}
-                  </p>
-                  <p className="mt-1 text-lg font-bold">
+                  </span>
+                  <p className="mt-2 text-lg font-semibold">
                     {formatDateLong(b.date)}, {b.time} Uhr
                   </p>
-                  <p className="text-sm text-smoke">{b.duration} Minuten Live-Coaching · {chf(b.price)}</p>
+                  <p className="text-sm text-fg-muted">{b.duration} Minuten Live-Coaching · {chf(b.price)}</p>
                 </div>
                 {b.status === "confirmed" && b.meetingLink ? (
                   <a href={b.meetingLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                     <Video size={18} /> Zum Video-Call
                   </a>
                 ) : b.status === "confirmed" ? (
-                  <p className="text-sm text-smoke sm:max-w-56 sm:text-right">Den Link zum Video-Call bekommst du vor dem Termin.</p>
+                  <p className="text-sm text-fg-muted sm:max-w-56 sm:text-right">Den Link zum Video-Call bekommst du vor dem Termin.</p>
                 ) : null}
               </li>
             ))}
@@ -141,8 +144,8 @@ export default async function KontoPage(props: PageProps<"/konto">) {
         )}
         {past.length ? (
           <details className="mt-6">
-            <summary className="cursor-pointer text-sm text-smoke hover:text-chalk">Vergangene Termine ({past.length})</summary>
-            <ul className="mt-3 space-y-1 text-sm text-ash">
+            <summary className="cursor-pointer text-sm text-fg-muted hover:text-fg">Vergangene Termine ({past.length})</summary>
+            <ul className="mt-3 space-y-1 text-sm text-fg-dim">
               {past.map((b) => (
                 <li key={b.id}>{formatDateLong(b.date)}, {b.time} Uhr · {b.duration} Min.</li>
               ))}
@@ -152,9 +155,9 @@ export default async function KontoPage(props: PageProps<"/konto">) {
       </section>
 
       {!ownsPlan ? (
-        <section className="mt-14 border border-blood p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <section className="mt-14 rounded-[var(--radius-card)] bg-sand p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
           <p className="text-lg font-semibold">{settings.products.trainingsplan.name} für {chf(settings.products.trainingsplan.price)}</p>
-          <Link href="/shop/trainingsplan" className="btn btn-primary mt-4 sm:mt-0">Ansehen</Link>
+          <Link href={planHref} className="btn btn-dark mt-4 sm:mt-0">Ansehen</Link>
         </section>
       ) : null}
     </div>

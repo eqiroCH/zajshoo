@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { isId } from "@/lib/ids";
 import { cancelBooking, getBooking } from "@/lib/records";
 import { getStripe } from "@/lib/stripe";
+import { absoluteHref } from "@/lib/site-server";
 
 export const dynamic = "force-dynamic";
 
@@ -27,5 +28,5 @@ export async function GET(req: Request) {
       if (fresh && fresh.status === "pending") await cancelBooking(fresh);
     }
   }
-  return NextResponse.redirect(new URL("/coaching?abgebrochen=1", url.origin), 303);
+  return NextResponse.redirect(absoluteHref(req, "coach", "/buchen?abgebrochen=1"), 303);
 }

@@ -12,15 +12,15 @@ export const metadata: Metadata = {
   description: "Live-Coaching mit Coach Zajshoo per Video-Call: 30 oder 60 Minuten, Termin selbst wählen, bezahlen in CHF.",
 };
 
-export default async function CoachingPage(props: PageProps<"/coaching">) {
+export default async function CoachingPage(props: PageProps<"/coach/buchen">) {
   const search = await props.searchParams;
   const [settings, user] = await Promise.all([getSettings(), getCurrentUser()]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-      <p className="eyebrow">Live-Coaching</p>
-      <h1 className="display mt-3 text-[clamp(3.2rem,10vw,7.5rem)]">Termin buchen.</h1>
-      <p className="mt-5 max-w-2xl text-lg text-smoke">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <p className="label">Live-Coaching</p>
+      <h1 className="heading mt-4 text-[clamp(2.6rem,6.5vw,4.8rem)]">Termin buchen</h1>
+      <p className="lead mt-5 max-w-2xl">
         1:1 mit Zajshoo per Video-Call. 30 Minuten für {chf(settings.coaching.price30)} oder 60 Minuten für{" "}
         {chf(settings.coaching.price60)}. Freie Zeiten siehst du direkt im Kalender.
       </p>

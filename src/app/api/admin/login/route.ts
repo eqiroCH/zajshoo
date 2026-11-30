@@ -1,5 +1,4 @@
-import { cookies } from "next/headers";
-import { ADMIN_COOKIE, ADMIN_COOKIE_MAX_AGE, adminConfigured, adminToken, checkAdminPassword, cookieOptions } from "@/lib/auth";
+import { ADMIN_COOKIE, ADMIN_COOKIE_MAX_AGE, adminConfigured, adminToken, checkAdminPassword, setAuthCookie } from "@/lib/auth";
 import { fail, json, readJson, slowDown } from "@/lib/http";
 
 export async function POST(req: Request) {
@@ -10,6 +9,6 @@ export async function POST(req: Request) {
     await slowDown();
     return fail("Falsches Passwort.", 401);
   }
-  (await cookies()).set(ADMIN_COOKIE, adminToken(), cookieOptions(ADMIN_COOKIE_MAX_AGE));
+  await setAuthCookie(ADMIN_COOKIE, adminToken(), ADMIN_COOKIE_MAX_AGE);
   return json({ ok: true });
 }

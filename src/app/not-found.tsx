@@ -1,18 +1,15 @@
 import Link from "next/link";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { SiteShell } from "@/components/SiteShell";
 
 export default function NotFound() {
   return (
-    <>
-      <Header />
-      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-24 sm:px-6">
-        <p className="eyebrow">404</p>
-        <h1 className="display mt-3 text-[clamp(4rem,14vw,10rem)]">Falsche Übung.</h1>
-        <p className="mt-4 text-lg text-smoke">Diese Seite gibt es nicht.</p>
-        <Link href="/" className="btn btn-primary mt-8 self-start">Zur Startseite</Link>
-      </main>
-      <Footer />
-    </>
+    <SiteShell variant="hub">
+      <div className="mx-auto flex w-full max-w-6xl flex-col justify-center px-4 py-28 sm:px-6">
+        <p className="label">Fehler 404</p>
+        <h1 className="heading mt-4 text-[clamp(2.8rem,8vw,5.5rem)]">Diese Seite gibt es nicht.</h1>
+        <p className="lead mt-4">Vielleicht hat sich der Link geändert.</p>
+        <Link href="/" className="btn btn-dark mt-8 self-start">Zur Startseite</Link>
+      </div>
+    </SiteShell>
   );
 }
