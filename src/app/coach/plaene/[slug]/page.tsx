@@ -49,18 +49,18 @@ export default async function ProductPage(props: PageProps<"/coach/plaene/[slug]
           <h1 className="heading mt-6 text-[clamp(2.5rem,6vw,4.4rem)]">{product.name}</h1>
           <p className="lead mt-5 max-w-xl">{product.tagline}</p>
 
-          <h2 className="mt-12 text-xl font-extrabold">Das bekommst du</h2>
+          <h2 className="heading mt-12 text-3xl">Das bekommst du</h2>
           <ul className="mt-4 space-y-3">
             {info.includes.map((i) => (
               <li key={i} className="flex items-start gap-3 font-medium">
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-volt">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded bg-coal text-volt">
                   <Check size={13} strokeWidth={3} />
                 </span>
                 {i}
               </li>
             ))}
           </ul>
-          <h2 className="mt-10 text-xl font-extrabold">Lieferung</h2>
+          <h2 className="heading mt-10 text-3xl">Lieferung</h2>
           <p className="mt-3 max-w-xl text-fg-muted">{info.delivery}</p>
 
           {slug === "trainingsplan" ? (
@@ -78,7 +78,7 @@ export default async function ProductPage(props: PageProps<"/coach/plaene/[slug]
                 <Notice tone="warn">Zahlung abgebrochen, es wurde nichts belastet.</Notice>
               </div>
             ) : null}
-            <span className="chip bg-volt">Einmalig</span>
+            <span className="chip bg-coal text-volt">Einmalig</span>
             <p className="heading mt-4 text-5xl">{available ? chf(product.price) : "Bald"}</p>
             <p className="mt-2 text-sm text-fg-dim">Einmalig. Dauerhafter Zugriff im Kundenbereich.</p>
             <div className="mt-7">

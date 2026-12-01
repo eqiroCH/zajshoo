@@ -1,58 +1,68 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/archivo/wdth-italic.css";
 
-/* Zajshoo – hell, verspielt: Rot als Hauptfarbe, Limette und Flieder als Zweitfarben.
-   Alles Klickbare hat eine «Kante» (Schatten nach unten) und sinkt beim Drücken ein. */
+/* Zajshoo – sportlich und kantig: Rot als Hauptfarbe, Volt (Neon-Gelbgrün) und Stahlgrau dazu,
+   dunkle Akzente nur in kleinen Flächen. Alles Klickbare hat eine «Kante» (Schatten nach unten)
+   und sinkt beim Drücken ein. */
 @theme {
-  --color-bg: #fbf6ee;
+  --color-bg: #f2f0ec;
   --color-surface: #ffffff;
-  --color-sand: #f4ebdd;
-  --color-sand-deep: #e9dcc8;
-  --color-line: #ebe1d1;
-  --color-line-strong: #d8cab4;
-  --color-fg: #1f1a14;
-  --color-fg-muted: #5d554a;
-  --color-fg-dim: #766d61;
-  --color-fg-faint: #b9b0a3;
+  --color-sand: #e7e4de;
+  --color-sand-deep: #d8d4cc;
+  --color-line: #e0dcd4;
+  --color-line-strong: #c6c1b7;
+  --color-fg: #151412;
+  --color-fg-muted: #55514a;
+  --color-fg-dim: #6f6a62;
+  --color-fg-faint: #aeaaa2;
 
-  --color-accent: #ee2a1e;
-  --color-accent-hover: #de2418;
-  --color-accent-deep: #b01a11;
-  --color-accent-ink: #b41c14;
-  --color-blush: #ffe4df;
+  --color-accent: #e5251a;
+  --color-accent-hover: #d22017;
+  --color-accent-deep: #a2170f;
+  --color-accent-ink: #b01b12;
+  --color-blush: #fde4e1;
 
-  --color-volt: #d4f25a;
-  --color-volt-deep: #a3c12e;
-  --color-volt-soft: #f1fbcd;
+  --color-volt: #d2f53c;
+  --color-volt-deep: #9cbb1d;
+  --color-volt-soft: #f0fbc4;
 
-  --color-lilac: #ddd2ff;
-  --color-lilac-deep: #ad9bef;
-  --color-lilac-soft: #f2eeff;
+  --color-steel: #cdd6de;
+  --color-steel-deep: #93a2b0;
+  --color-steel-soft: #edf1f4;
 
-  --color-dark: #1f1a14;
+  --color-coal: #1b1a17;
+  --color-coal-soft: #2a2925;
+  --color-dark: #1b1a17;
   --color-ok: #1d7a45;
   --color-warn: #a35f00;
 
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1.5rem;
+  --radius-card: 0.9rem;
 
   --animate-spin-slow: spin 22s linear infinite;
-  --animate-float: float 5s ease-in-out infinite;
+  --animate-sheet: sheet 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--tilt, 0deg));
+@keyframes sheet {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
   }
-  50% {
-    transform: translateY(-6px) rotate(var(--tilt, 0deg));
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }
 
 :root {
   color-scheme: light;
+}
+
+/* Seite hinter offenem Popup (dialog) nicht scrollen */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 html {
@@ -81,39 +91,44 @@ body {
 }
 
 @layer components {
-  /* Überschriften: breit, kräftig – sportlich */
+  /* Überschriften: schmal, schwer, Grossbuchstaben – wie auf Sport-Plakaten */
   .heading {
-    font-stretch: 112%;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1;
+    font-stretch: 76%;
+    font-weight: 900;
+    letter-spacing: -0.005em;
+    line-height: 0.92;
+    text-transform: uppercase;
     text-wrap: balance;
   }
+  .heading em,
+  .slant {
+    font-style: italic;
+  }
   .wordmark {
-    font-stretch: 110%;
+    font-stretch: 78%;
     font-weight: 900;
-    letter-spacing: -0.045em;
+    font-style: italic;
+    letter-spacing: 0.005em;
     line-height: 0.9;
+    text-transform: uppercase;
   }
   /* Kleine Abschnitts-Überschrift (Pille mit Punkt) */
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    border-radius: 999px;
-    border: 2px solid var(--color-line);
-    background: var(--color-surface);
-    padding: 0.3rem 0.85rem 0.3rem 0.7rem;
-    font-size: 0.82rem;
-    font-weight: 700;
+    gap: 0.55rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     color: var(--color-fg);
   }
   .eyebrow::before {
     content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
+    width: 1.4rem;
+    height: 0.3rem;
     background: var(--color-accent);
+    transform: skewX(-20deg);
   }
   .label {
     display: block;
@@ -130,22 +145,24 @@ body {
   }
   /* Textmarker hinter einem Wort */
   .marker {
-    background: linear-gradient(transparent 55%, var(--color-volt) 55%, var(--color-volt) 92%, transparent 92%);
-    padding: 0 0.06em;
+    background: linear-gradient(transparent 8%, var(--color-volt) 8%, var(--color-volt) 92%, transparent 92%);
+    padding: 0 0.08em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
   /* Aufkleber */
   .sticker {
-    --tilt: -2.5deg;
+    --tilt: -2deg;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    border-radius: 999px;
+    gap: 0.45rem;
+    border-radius: 0.3rem;
     background: var(--color-volt);
-    padding: 0.4rem 0.95rem;
-    font-size: 0.88rem;
-    font-weight: 800;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--color-fg);
     box-shadow: 0 3px 0 var(--color-volt-deep);
     transform: rotate(var(--tilt));
@@ -159,11 +176,13 @@ body {
     justify-content: center;
     gap: 0.5rem;
     min-height: 3.25rem;
-    padding: 0 1.6rem;
-    border-radius: 999px;
+    padding: 0 1.5rem;
+    border-radius: 0.6rem;
     border: 2px solid transparent;
-    font-weight: 750;
-    font-size: 1rem;
+    font-weight: 850;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     white-space: nowrap;
     box-shadow: 0 4px 0 var(--lip);
     transition:
@@ -209,14 +228,9 @@ body {
     background: var(--color-volt);
     color: var(--color-fg);
   }
-  .btn-lilac {
-    --lip: var(--color-lilac-deep);
-    background: var(--color-lilac);
-    color: var(--color-fg);
-  }
   .btn-dark {
     --lip: #000;
-    background: var(--color-fg);
+    background: var(--color-coal);
     color: #fff;
   }
   .btn-ghost {
@@ -236,8 +250,8 @@ body {
   }
   .btn-sm {
     min-height: 2.6rem;
-    padding: 0 1.1rem;
-    font-size: 0.9rem;
+    padding: 0 1rem;
+    font-size: 0.8rem;
     box-shadow: 0 3px 0 var(--lip);
   }
   .btn-sm:hover:not(:disabled) {
@@ -276,7 +290,7 @@ body {
     flex-shrink: 0;
     width: 3rem;
     height: 3rem;
-    border-radius: 999px;
+    border-radius: 0.6rem;
     background: #fff;
     color: var(--color-fg);
     box-shadow: 0 3px 0 rgb(31 26 20 / 0.2);
@@ -289,7 +303,7 @@ body {
   /* Auswahl-Kacheln (Dauer, Uhrzeit …) */
   .tile {
     --lip: var(--color-line-strong);
-    border-radius: 1.1rem;
+    border-radius: 0.7rem;
     border: 2px solid var(--color-line-strong);
     background: var(--color-surface);
     box-shadow: 0 3px 0 var(--lip);
@@ -320,7 +334,7 @@ body {
     padding: 0.75rem 1rem;
     background: var(--color-surface);
     border: 2px solid var(--color-line-strong);
-    border-radius: 1rem;
+    border-radius: 0.6rem;
     color: var(--color-fg);
     font-size: 1rem;
     transition:
@@ -342,7 +356,7 @@ body {
     display: block;
     margin-bottom: 0.4rem;
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--color-fg);
   }
   .card {
@@ -354,10 +368,12 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    border-radius: 999px;
-    padding: 0.25rem 0.7rem;
-    font-size: 0.8rem;
-    font-weight: 700;
+    border-radius: 0.35rem;
+    padding: 0.22rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     background: var(--color-sand);
     color: var(--color-fg);
   }
@@ -378,8 +394,10 @@ body {
   .prose-legal h2 {
     margin-top: 2.2rem;
     margin-bottom: 0.6rem;
-    font-weight: 750;
-    font-size: 1.2rem;
+    font-weight: 900;
+    font-stretch: 80%;
+    font-size: 1.35rem;
+    text-transform: uppercase;
   }
   .prose-legal p,
   .prose-legal li {

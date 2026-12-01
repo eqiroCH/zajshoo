@@ -2,7 +2,7 @@
 
 Eine App für alle Zajshoo-Seiten: Dachseite (`zajshoo.ch`), Coaching (`coach.zajshoo.ch`) mit
 Trainingsplan-/Ernährungsplan-Shop, Live-Coaching-Buchung (30/60 Min.), Kundenbereich und privatem
-Admin-Kalender. Helles, warmes Design mit Rot als Akzent, mobil optimiert, Preise in CHF.
+Admin-Kalender. Sportliches Design (Rot, Volt, Stahlgrau, Grossbuchstaben-Headlines), mobil optimiert, Preise in CHF.
 
 ## Aufbau (Bereiche & Domains)
 
@@ -42,7 +42,7 @@ Stripe Checkout (Karte & TWINT) · Resend (E-Mails). Umsetzung: [Eqiro](https://
 | Dachseite `/` | Überblick Zajshoo, Kacheln zu Coach und (bald) Shop |
 | Coach `/coach` | Hero mit Wochenplan, Vorschau Montag, Angebote, Ablauf Coaching, FAQ |
 | Pläne `/coach/plaene/trainingsplan`, `/coach/plaene/ernaehrungsplan` | Kauf mit Kundenkonto, danach sofort freigeschaltet |
-| Buchen `/coach/buchen` | Dauer → Tag → Uhrzeit → Konto → Zahlung. Freie Zeiten live aus dem Kalender |
+| Buchen `/coach/buchen` | Kalender: freien Tag antippen → Popup mit Dauer (30/60), Uhrzeit, ggf. Login/Konto und Buchen. Freie Zeiten live aus dem Kalender |
 | Kundenbereich `/konto` | Login/Registrierung, gekaufte Pläne, PDF-Download, Termine inkl. Video-Call-Link |
 | Trainingsplan `/konto/trainingsplan` | Interaktiver Plan zum Abhaken (Fortschritt lokal gespeichert), «Als PDF speichern» |
 | Admin `/admin` | Kalender (Tage/Zeiten sperren), Buchungen (bestätigen, bezahlt, Link senden, stornieren), Bestellungen, Preise/Produkte/PDF-Upload, Öffnungszeiten |

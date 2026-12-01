@@ -5,7 +5,6 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-const DOTS = ["bg-volt", "bg-lilac", "bg-blush", "bg-sand"];
 
 export function MobileMenu({ items, cta }: { items: { href: string; label: string }[]; cta?: { href: string; label: string } }) {
   const [open, setOpen] = useState(false);
@@ -42,8 +41,8 @@ export function MobileMenu({ items, cta }: { items: { href: string; label: strin
                     className="card pop group flex items-center justify-between gap-4 px-5 py-4"
                   >
                     <span className="flex items-center gap-3">
-                      <span aria-hidden className={`size-3 rounded-full ${DOTS[i % DOTS.length]}`} />
-                      <span className="heading text-2xl">{item.label}</span>
+                      <span aria-hidden className="w-6 text-sm font-black text-accent tabular-nums">0{i + 1}</span>
+                      <span className="heading text-3xl">{item.label}</span>
                     </span>
                     <ArrowRight size={20} className="text-fg-dim" />
                   </Link>

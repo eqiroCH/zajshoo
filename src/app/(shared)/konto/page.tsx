@@ -58,7 +58,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="eyebrow">Kundenbereich</span>
-          <h1 className="heading mt-5 text-[clamp(2.5rem,6vw,4.2rem)]">Hey {user.name.split(" ")[0]} 👋</h1>
+          <h1 className="heading mt-5 text-[clamp(2.5rem,6vw,4.2rem)]">Hey <em className="text-accent">{user.name.split(" ")[0]}.</em></h1>
         </div>
         <LogoutButton />
       </div>
@@ -73,7 +73,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
       </div>
 
       <section className="mt-12">
-        <h2 className="text-xl font-extrabold">Meine Pläne</h2>
+        <h2 className="heading text-3xl">Meine Pläne</h2>
         {paid.length === 0 && pending.length === 0 ? (
           <div className="card mt-4 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-fg-muted">Du hast noch keinen Plan gekauft.</p>
@@ -110,7 +110,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
 
       <section className="mt-14">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-xl font-extrabold">Meine Termine</h2>
+          <h2 className="heading text-3xl">Meine Termine</h2>
           <Link href={bookHref} className="btn btn-ghost btn-sm">+ Neuer Termin</Link>
         </div>
         {upcoming.length === 0 ? (

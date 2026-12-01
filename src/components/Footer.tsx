@@ -10,10 +10,10 @@ export async function Footer() {
     { label: "TikTok", href: site.socials.tiktok },
     { label: "Instagram", href: site.socials.instagram },
   ].filter((s) => s.href);
-  const link = "-mx-2 rounded-full px-2 py-0.5 font-medium text-fg-muted transition-colors hover:bg-volt hover:text-fg";
+  const link = "-mx-2 rounded px-2 py-0.5 font-semibold text-fg-muted transition-colors hover:bg-volt hover:text-fg";
 
   return (
-    <footer className="mt-auto rounded-t-[2rem] bg-sand">
+    <footer className="mt-auto rounded-t-[1.25rem] bg-sand">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <Logo href={await href("hub", "/")} />

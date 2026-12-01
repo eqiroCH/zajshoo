@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
 import { AuthForm } from "@/components/auth/AuthForm";
 import { api, chfClient } from "@/lib/client";
 
@@ -36,14 +36,16 @@ function longDate(date: string) {
   );
 }
 
+/** Kalender: Tag anklicken → Popup mit Dauer, Uhrzeit, (Login) und Buchen. */
 export function BookingFlow({ prices, user, online, today, horizonDays }: Props) {
   const router = useRouter();
-  const [duration, setDuration] = useState<30 | 60 | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const [month, setMonth] = useState(monthOf(today));
   const [loadedDays, setLoadedDays] = useState<{ month: string; days: Record<string, "open" | "closed"> } | null>(null);
   const loadingDays = loadedDays?.month !== month;
   const days = loadedDays?.month === month ? loadedDays.days : {};
   const [date, setDate] = useState<string | null>(null);
+  const [duration, setDuration] = useState<30 | 60>(30);
   const [slots, setSlots] = useState<string[] | null>(null);
   const [time, setTime] = useState<string | null>(null);
   const [note, setNote] = useState("");
@@ -74,13 +76,23 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
       if (req === slotRequest.current) setSlots(res.ok ? res.data.slots : []);
     });
   }
+
+  function openDay(d: string) {
+    setDate(d);
+    setError("");
+    loadSlots(d, duration);
+    dialog.current?.showModal();
+  }
+  function closeDay() {
+    dialog.current?.close();
+  }
+  function onClosed() {
+    setTime(null);
+    setError("");
+  }
   function pickDuration(d: 30 | 60) {
     setDuration(d);
     if (date) loadSlots(date, d);
-  }
-  function pickDate(d: string) {
-    setDate(d);
-    if (duration) loadSlots(d, duration);
   }
 
   const grid = useMemo(() => {
@@ -95,7 +107,7 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
   }, [month]);
 
   async function book() {
-    if (!duration || !date || !time) return;
+    if (!date || !time) return;
     setBusy(true);
     setError("");
     const res = await api<{ url?: string; redirect?: string }>("/api/checkout/booking", {
@@ -114,204 +126,207 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
     }
   }
 
-  const stepCls = "border-t border-line pt-8";
-  const price = duration ? prices[duration] : null;
+  const price = prices[duration];
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_22rem] lg:items-start">
-      <div className="space-y-10">
-        {/* 1 – Dauer */}
-        <section aria-labelledby="s1">
-          <StepTitle n={1} id="s1">Wie lange?</StepTitle>
-          <div className="mt-5 grid grid-cols-2 gap-3">
-            {([30, 60] as const).map((d) => (
+    <>
+      {/* KALENDER */}
+      <div className="card p-4 shadow-[0_24px_50px_-30px_rgb(21_20_18/0.35)] sm:p-7">
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => setMonth(shiftMonth(month, -1))}
+            disabled={month <= minMonth}
+            className="btn btn-ghost btn-sm btn-icon disabled:opacity-25"
+            aria-label="Vorheriger Monat"
+          >
+            <ChevronLeft size={20} strokeWidth={2.5} />
+          </button>
+          <p className="heading text-[1.7rem] whitespace-nowrap sm:text-4xl" aria-live="polite">
+            {MONTHS[Number(month.slice(5)) - 1]} <span className="text-fg-faint">{month.slice(0, 4)}</span>
+          </p>
+          <button
+            type="button"
+            onClick={() => setMonth(shiftMonth(month, 1))}
+            disabled={month >= maxMonth}
+            className="btn btn-ghost btn-sm btn-icon disabled:opacity-25"
+            aria-label="Nächster Monat"
+          >
+            <ChevronRight size={20} strokeWidth={2.5} />
+          </button>
+        </div>
+        <div className="grid grid-cols-7 gap-1.5 text-center sm:gap-2.5">
+          {WD.map((w) => (
+            <div key={w} className="pb-1 text-[0.7rem] font-black tracking-[0.1em] text-fg-dim uppercase">
+              {w}
+            </div>
+          ))}
+          {grid.map((d, i) => {
+            if (!d) return <div key={i} />;
+            const open = days[d] === "open";
+            const selected = d === date;
+            return (
               <button
                 key={d}
                 type="button"
-                aria-pressed={duration === d}
-                aria-label={`${d} Minuten, ${chfClient(prices[d])}`}
-                onClick={() => pickDuration(d)}
-                className="tile flex flex-col items-start p-5 text-left sm:p-6"
+                disabled={!open || loadingDays}
+                onClick={() => openDay(d)}
+                aria-label={`${longDate(d)}${open ? ", freie Zeiten ansehen" : ", nicht buchbar"}`}
+                className={`h-12 rounded-lg text-lg font-black tabular-nums transition-all sm:h-16 sm:text-xl ${
+                  selected
+                    ? "bg-accent text-white shadow-[0_3px_0_var(--color-accent-deep)]"
+                    : open
+                      ? "cursor-pointer bg-volt text-fg shadow-[0_3px_0_var(--color-volt-deep)] hover:-translate-y-0.5 hover:shadow-[0_5px_0_var(--color-volt-deep)] active:translate-y-0.5 active:shadow-none"
+                      : "text-fg-faint line-through decoration-2"
+                } ${d === today && !selected ? "ring-2 ring-coal ring-offset-2 ring-offset-surface" : ""}`}
               >
-                <span className="heading text-5xl">{d}</span>
-                <span className="text-sm font-semibold text-fg-muted">Minuten</span>
-                <span className={`mt-4 rounded-full px-3 py-1 text-base font-extrabold ${duration === d ? "bg-accent text-white" : "bg-volt"}`}>
-                  {chfClient(prices[d])}
-                </span>
+                {Number(d.slice(8))}
               </button>
-            ))}
-          </div>
-        </section>
-
-        {/* 2 – Tag */}
-        <section aria-labelledby="s2" className={`${stepCls} ${duration ? "" : "pointer-events-none opacity-40"}`}>
-          <StepTitle n={2} id="s2">Welcher Tag?</StepTitle>
-          <div className="mt-5 card p-4 sm:p-6">
-            <div className="mb-4 flex items-center justify-between">
-              <button
-                type="button"
-                onClick={() => setMonth(shiftMonth(month, -1))}
-                disabled={month <= minMonth}
-                className="btn btn-ghost btn-sm btn-icon disabled:opacity-25"
-                aria-label="Vorheriger Monat"
-              >
-                <ChevronLeft />
-              </button>
-              <p className="text-lg font-extrabold" aria-live="polite">
-                {MONTHS[Number(month.slice(5)) - 1]} {month.slice(0, 4)}
-              </p>
-              <button
-                type="button"
-                onClick={() => setMonth(shiftMonth(month, 1))}
-                disabled={month >= maxMonth}
-                className="btn btn-ghost btn-sm btn-icon disabled:opacity-25"
-                aria-label="Nächster Monat"
-              >
-                <ChevronRight />
-              </button>
-            </div>
-            <div className="grid grid-cols-7 gap-1.5 text-center sm:gap-2">
-              {WD.map((w) => (
-                <div key={w} className="pb-2 text-xs font-semibold text-fg-dim">{w}</div>
-              ))}
-              {grid.map((d, i) => {
-                if (!d) return <div key={i} />;
-                const open = days[d] === "open";
-                const selected = d === date;
-                return (
-                  <button
-                    key={d}
-                    type="button"
-                    disabled={!open || loadingDays}
-                    onClick={() => pickDate(d)}
-                    aria-pressed={selected}
-                    aria-label={longDate(d)}
-                    className={`h-11 rounded-xl text-base font-bold sm:h-12 tabular-nums transition-all ${
-                      selected
-                        ? "bg-accent text-white shadow-[0_3px_0_var(--color-accent-deep)]"
-                        : open
-                          ? "bg-volt-soft text-fg shadow-[0_3px_0_var(--color-volt-deep)] hover:-translate-y-0.5 hover:bg-volt active:translate-y-0.5 active:shadow-none"
-                          : "text-fg-faint"
-                    } ${d === today && !selected ? "ring-2 ring-fg/70 ring-inset" : ""}`}
-                  >
-                    {Number(d.slice(8))}
-                  </button>
-                );
-              })}
-            </div>
-            {loadingDays ? <p className="mt-3 text-center text-xs text-fg-dim">Lade freie Tage …</p> : null}
-          </div>
-        </section>
-
-        {/* 3 – Uhrzeit */}
-        <section aria-labelledby="s3" className={`${stepCls} ${date && duration ? "" : "pointer-events-none opacity-40"}`}>
-          <StepTitle n={3} id="s3">Welche Uhrzeit?</StepTitle>
-          {date ? <p className="mt-2 text-sm text-fg-muted">{longDate(date)} · Schweizer Zeit</p> : null}
-          <div className="mt-5">
-            {date && slots === null ? (
-              <p className="flex items-center gap-2 text-fg-muted"><Loader2 size={16} className="animate-spin" /> Lade freie Zeiten …</p>
-            ) : slots && slots.length === 0 ? (
-              <p className="text-fg-muted">An diesem Tag ist leider nichts mehr frei. Wähl einen anderen Tag.</p>
-            ) : (
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
-                {(slots ?? []).map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setTime(t)}
-                    aria-pressed={time === t}
-                    className="tile min-h-12 rounded-full text-base font-bold tabular-nums"
-                  >
-                    {t}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* 4 – Abschliessen */}
-        <section aria-labelledby="s4" className={`${stepCls} ${time ? "" : "pointer-events-none opacity-40"}`}>
-          <StepTitle n={4} id="s4">{user ? "Fast geschafft" : "Wer bist du?"}</StepTitle>
-          <div className="mt-5">
-            {user ? (
-              <div className="space-y-4">
-                <p className="text-sm text-fg-muted">
-                  Angemeldet als <span className="font-semibold text-fg">{user.name}</span> ({user.email})
-                </p>
-                <div>
-                  <label htmlFor="note" className="field-label">Worum soll es gehen? (optional)</label>
-                  <textarea
-                    id="note"
-                    value={note}
-                    onChange={(e) => setNote(e.target.value)}
-                    maxLength={1000}
-                    rows={3}
-                    className="field"
-                    placeholder="z. B. Technik beim Schrägbankdrücken, Fragen zum Plan …"
-                  />
-                </div>
-              </div>
-            ) : (
-              <div className="max-w-md">
-                <p className="mb-4 text-sm text-fg-muted">Melde dich an oder erstelle schnell ein Konto, damit wir dir die Bestätigung schicken können.</p>
-                <AuthForm initialMode="register" compact onSuccess={() => undefined} />
-              </div>
-            )}
-          </div>
-        </section>
+            );
+          })}
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-fg-muted">
+          {loadingDays ? (
+            <span className="flex items-center gap-2">
+              <Loader2 size={14} className="animate-spin" /> Lade freie Tage …
+            </span>
+          ) : (
+            <>
+              <span className="flex items-center gap-2">
+                <span className="size-3.5 rounded-sm bg-volt shadow-[0_2px_0_var(--color-volt-deep)]" /> Frei, antippen
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="text-fg-faint line-through decoration-2">12</span> Nicht buchbar
+              </span>
+            </>
+          )}
+        </div>
       </div>
 
-      {/* Zusammenfassung */}
-      <aside className="lg:sticky lg:top-24">
-        <div className="card p-6 shadow-[0_24px_50px_-30px_rgb(31_26_20/0.35)]">
-          <p className="text-lg font-extrabold">Deine Buchung</p>
-          <dl className="mt-4 space-y-3 text-sm">
-            <Row label="Dauer" value={duration ? `${duration} Minuten` : "–"} />
-            <Row label="Tag" value={date ? longDate(date) : "–"} />
-            <Row label="Uhrzeit" value={time ? `${time} Uhr` : "–"} />
-            <Row label="Format" value="Live per Video-Call" />
-          </dl>
-          <div className="mt-5 flex items-baseline justify-between border-t border-line pt-5">
-            <span className="text-sm font-semibold text-fg-muted">Total</span>
-            <span className="heading text-4xl">{price ? chfClient(price) : "–"}</span>
+      {/* POPUP */}
+      <dialog
+        ref={dialog}
+        onClose={onClosed}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) closeDay();
+        }}
+        aria-labelledby="slot-title"
+        className="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-[1.25rem] bg-surface p-0 text-fg backdrop:bg-coal/60 backdrop:backdrop-blur-sm open:animate-sheet sm:m-auto sm:max-w-lg sm:rounded-[1.25rem]"
+      >
+        <div className="flex max-h-[92dvh] flex-col">
+          <div className="flex items-start justify-between gap-4 border-b-2 border-line px-5 pt-5 pb-4 sm:px-6">
+            <div>
+              <p className="eyebrow">Live-Coaching per Video</p>
+              <h2 id="slot-title" className="heading mt-2 text-3xl sm:text-4xl">
+                {date ? longDate(date) : ""}
+              </h2>
+            </div>
+            <button type="button" onClick={closeDay} className="btn btn-ghost btn-sm btn-icon shrink-0" aria-label="Schliessen">
+              <X size={20} strokeWidth={2.5} />
+            </button>
           </div>
-          {error ? <p role="alert" className="mt-4 text-sm text-accent-ink">{error}</p> : null}
-          <button
-            type="button"
-            onClick={book}
-            disabled={!user || !duration || !date || !time || busy}
-            className="btn btn-primary mt-5 w-full"
-          >
-            {busy ? <Loader2 size={18} className="animate-spin" /> : null}
-            {online ? "Weiter zur Zahlung" : "Termin anfragen"}
-            {!busy ? <ArrowRight size={18} /> : null}
-          </button>
-          <p className="mt-3 text-xs leading-relaxed text-fg-dim">
-            {online
-              ? "Bezahlen mit TWINT oder Karte. Der Termin ist für 30 Minuten für dich reserviert."
-              : "Dein Termin wird reserviert. Die Zahlungsangaben bekommst du per E-Mail."}
-          </p>
+
+          <div className="flex-1 space-y-6 overflow-y-auto px-5 py-5 sm:px-6">
+            <div className="grid grid-cols-2 gap-2.5" role="group" aria-label="Dauer">
+              {([30, 60] as const).map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  aria-pressed={duration === d}
+                  onClick={() => pickDuration(d)}
+                  className="tile flex flex-col items-start px-4 py-3 text-left sm:flex-row sm:items-baseline sm:justify-between"
+                >
+                  <span className="whitespace-nowrap">
+                    <span className="heading text-3xl">{d}</span> <span className="text-sm font-bold">Min.</span>
+                  </span>
+                  <span className="text-sm font-black whitespace-nowrap">{chfClient(prices[d])}</span>
+                </button>
+              ))}
+            </div>
+
+            <div>
+              <p className="mb-3 text-sm font-extrabold">
+                Uhrzeit <span className="font-semibold text-fg-dim">· Schweizer Zeit</span>
+              </p>
+              {slots === null ? (
+                <p className="flex items-center gap-2 py-4 text-fg-muted">
+                  <Loader2 size={16} className="animate-spin" /> Lade freie Zeiten …
+                </p>
+              ) : slots.length === 0 ? (
+                <div className="rounded-lg bg-sand p-4">
+                  <p className="font-semibold">An diesem Tag ist für {duration} Minuten nichts mehr frei.</p>
+                  <button type="button" onClick={closeDay} className="btn btn-ghost btn-sm mt-3">
+                    Anderen Tag wählen
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                  {slots.map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setTime(t)}
+                      aria-pressed={time === t}
+                      className="tile min-h-12 text-base font-black tabular-nums"
+                    >
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {time && !user ? (
+              <div className="rounded-lg border-2 border-line p-4">
+                <p className="mb-4 text-sm font-semibold text-fg-muted">
+                  Letzter Schritt: kurz anmelden oder ein Konto erstellen, damit dir der Termin gehört.
+                </p>
+                <AuthForm initialMode="register" compact onSuccess={() => undefined} />
+              </div>
+            ) : null}
+
+            {time && user ? (
+              <details className="group">
+                <summary className="cursor-pointer list-none text-sm font-extrabold text-fg-muted hover:text-fg [&::-webkit-details-marker]:hidden">
+                  <span className="group-open:hidden">+ </span>Notiz an Zajshoo (optional)
+                </summary>
+                <textarea
+                  id="note"
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  maxLength={1000}
+                  rows={3}
+                  className="field mt-3"
+                  placeholder="z. B. Technik beim Schrägbankdrücken, Fragen zum Plan …"
+                  aria-label="Notiz an Zajshoo"
+                />
+              </details>
+            ) : null}
+          </div>
+
+          <div className="border-t-2 border-line bg-bg px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
+            <div className="flex items-baseline justify-between gap-4">
+              <p className="text-sm font-bold text-fg-muted">
+                {duration} Min.{time ? ` · ${time} Uhr` : " · Zeit wählen"}
+              </p>
+              <p className="heading text-3xl">{chfClient(price)}</p>
+            </div>
+            {error ? (
+              <p role="alert" className="mt-2 text-sm font-semibold text-accent-ink">
+                {error}
+              </p>
+            ) : null}
+            <button type="button" onClick={book} disabled={!user || !time || busy} className="btn btn-primary mt-3 w-full">
+              {busy ? <Loader2 size={18} className="animate-spin" /> : null}
+              {!time ? "Uhrzeit wählen" : !user ? "Erst anmelden" : online ? "Weiter zur Zahlung" : "Termin anfragen"}
+              {!busy && time && user ? <ArrowRight size={18} strokeWidth={2.5} /> : null}
+            </button>
+            <p className="mt-2 text-center text-xs text-fg-dim">
+              {online ? "TWINT oder Karte. Der Termin ist 30 Minuten für dich reserviert." : "Die Zahlungsangaben bekommst du per E-Mail."}
+            </p>
+          </div>
         </div>
-      </aside>
-    </div>
-  );
-}
-
-function StepTitle({ n, id, children }: { n: number; id: string; children: React.ReactNode }) {
-  return (
-    <h2 id={id} className="flex items-center gap-3">
-      <span className="grid size-9 shrink-0 -rotate-6 place-items-center rounded-xl bg-volt text-base font-extrabold text-fg shadow-[0_2px_0_var(--color-volt-deep)]">{n}</span>
-      <span className="heading text-2xl sm:text-3xl">{children}</span>
-    </h2>
-  );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex justify-between gap-4">
-      <dt className="text-fg-muted">{label}</dt>
-      <dd className="text-right font-semibold">{value}</dd>
-    </div>
+      </dialog>
+    </>
   );
 }

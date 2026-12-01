@@ -30,7 +30,7 @@ export default async function PlanPage() {
       </div>
       <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="sticker">Let&apos;s go 💪</span>
+          <span className="sticker">Let&apos;s go</span>
           <h1 className="heading mt-5 text-[clamp(2.4rem,6vw,4rem)]">Dein Trainingsplan</h1>
         </div>
         {pdf ? (

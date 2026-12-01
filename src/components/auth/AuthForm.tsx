@@ -59,7 +59,7 @@ export function AuthForm({
   return (
     <div className={compact ? "" : "card p-6 sm:p-8"}>
       {mode !== "forgot" ? (
-        <div role="tablist" className="mb-6 grid grid-cols-2 gap-1 rounded-full bg-sand p-1.5">
+        <div role="tablist" className="mb-6 grid grid-cols-2 gap-1 rounded-[0.7rem] bg-sand p-1.5">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -70,7 +70,7 @@ export function AuthForm({
                 setMode(t.id);
                 setError("");
               }}
-              className={`min-h-11 rounded-full text-sm font-bold transition-all ${
+              className={`min-h-11 rounded-md text-[0.8rem] font-extrabold tracking-[0.05em] uppercase transition-all ${
                 mode === t.id ? "bg-surface text-fg shadow-[0_3px_0_var(--color-line-strong)]" : "text-fg-muted hover:bg-surface/60 hover:text-fg"
               }`}
             >
