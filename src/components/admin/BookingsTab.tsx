@@ -49,7 +49,7 @@ export function BookingsTab() {
             key={id}
             type="button"
             onClick={() => setFilter(id)}
-            className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold ${filter === id ? "border-fg bg-fg text-bg" : "border-line text-fg-muted hover:text-fg"}`}
+            className={`rounded-full border-2 px-3.5 py-1.5 text-sm font-bold transition-colors ${filter === id ? "border-accent bg-accent text-white" : "border-line-strong bg-surface text-fg-muted hover:text-fg"}`}
           >
             {label}
           </button>

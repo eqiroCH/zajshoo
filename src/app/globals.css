@@ -1,29 +1,54 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
 
-/* Zajshoo – helles, warmes Grunddesign mit Rot als Akzent */
+/* Zajshoo – hell, verspielt: Rot als Hauptfarbe, Limette und Flieder als Zweitfarben.
+   Alles Klickbare hat eine «Kante» (Schatten nach unten) und sinkt beim Drücken ein. */
 @theme {
-  --color-bg: #f4f1eb;
+  --color-bg: #fbf6ee;
   --color-surface: #ffffff;
-  --color-sand: #ebe5da;
-  --color-sand-deep: #ddd5c6;
-  --color-blush: #f8e1dc;
-  --color-line: #e0d9cc;
-  --color-line-strong: #c8bfb0;
-  --color-fg: #17150f;
-  --color-fg-muted: #5c564c;
-  --color-fg-dim: #736c60;
-  --color-fg-faint: #b4ada1;
-  --color-accent: #e1251b;
-  --color-accent-hover: #c91f16;
+  --color-sand: #f4ebdd;
+  --color-sand-deep: #e9dcc8;
+  --color-line: #ebe1d1;
+  --color-line-strong: #d8cab4;
+  --color-fg: #1f1a14;
+  --color-fg-muted: #5d554a;
+  --color-fg-dim: #766d61;
+  --color-fg-faint: #b9b0a3;
+
+  --color-accent: #ee2a1e;
+  --color-accent-hover: #de2418;
+  --color-accent-deep: #b01a11;
   --color-accent-ink: #b41c14;
-  --color-dark: #1c1a15;
+  --color-blush: #ffe4df;
+
+  --color-volt: #d4f25a;
+  --color-volt-deep: #a3c12e;
+  --color-volt-soft: #f1fbcd;
+
+  --color-lilac: #ddd2ff;
+  --color-lilac-deep: #ad9bef;
+  --color-lilac-soft: #f2eeff;
+
+  --color-dark: #1f1a14;
   --color-ok: #1d7a45;
   --color-warn: #a35f00;
 
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1.25rem;
+  --radius-card: 1.5rem;
+
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-float: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(var(--tilt, 0deg));
+  }
 }
 
 :root {
@@ -46,37 +71,55 @@ body {
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: #fff;
+  background: var(--color-volt);
+  color: var(--color-fg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
 
 @layer components {
-  /* Überschriften: halbschmal, kräftig, normale Schreibweise */
+  /* Überschriften: breit, kräftig – sportlich */
   .heading {
-    font-stretch: 88%;
-    font-weight: 750;
-    letter-spacing: -0.025em;
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.035em;
     line-height: 1;
     text-wrap: balance;
   }
-  /* Wortmarke / kurze Ziffern */
   .wordmark {
-    font-stretch: 72%;
+    font-stretch: 110%;
     font-weight: 900;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    letter-spacing: -0.045em;
     line-height: 0.9;
+  }
+  /* Kleine Abschnitts-Überschrift (Pille mit Punkt) */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 2px solid var(--color-line);
+    background: var(--color-surface);
+    padding: 0.3rem 0.85rem 0.3rem 0.7rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-fg);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-accent);
   }
   .label {
     display: block;
     font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-fg-dim);
   }
@@ -85,76 +128,212 @@ body {
     line-height: 1.6;
     color: var(--color-fg-muted);
   }
+  /* Textmarker hinter einem Wort */
+  .marker {
+    background: linear-gradient(transparent 55%, var(--color-volt) 55%, var(--color-volt) 92%, transparent 92%);
+    padding: 0 0.06em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  /* Aufkleber */
+  .sticker {
+    --tilt: -2.5deg;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    background: var(--color-volt);
+    padding: 0.4rem 0.95rem;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--color-fg);
+    box-shadow: 0 3px 0 var(--color-volt-deep);
+    transform: rotate(var(--tilt));
+  }
+
+  /* Knöpfe mit Kante */
   .btn {
+    --lip: rgb(31 26 20 / 0.22);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0 1.4rem;
+    min-height: 3.25rem;
+    padding: 0 1.6rem;
     border-radius: 999px;
-    font-weight: 600;
-    font-size: 0.975rem;
+    border: 2px solid transparent;
+    font-weight: 750;
+    font-size: 1rem;
     white-space: nowrap;
-    transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+    box-shadow: 0 4px 0 var(--lip);
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease,
+      background-color 0.15s,
+      color 0.15s,
+      border-color 0.15s;
     cursor: pointer;
     user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
-  .btn:active {
-    transform: translateY(1px);
+  .btn svg {
+    transition: transform 0.15s ease;
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--lip);
+  }
+  .btn:hover:not(:disabled) .lucide-arrow-right,
+  .group:hover .btn .lucide-arrow-right {
+    transform: translateX(3px);
+  }
+  .btn:hover:not(:disabled) .lucide-arrow-up-right,
+  .group:hover .btn .lucide-arrow-up-right {
+    transform: translate(2px, -2px);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--lip);
   }
   .btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
   .btn-primary {
+    --lip: var(--color-accent-deep);
     background: var(--color-accent);
     color: #fff;
   }
-  .btn-primary:hover:not(:disabled) {
-    background: var(--color-accent-hover);
+  .btn-volt {
+    --lip: var(--color-volt-deep);
+    background: var(--color-volt);
+    color: var(--color-fg);
+  }
+  .btn-lilac {
+    --lip: var(--color-lilac-deep);
+    background: var(--color-lilac);
+    color: var(--color-fg);
   }
   .btn-dark {
+    --lip: #000;
     background: var(--color-fg);
-    color: var(--color-bg);
-  }
-  .btn-dark:hover:not(:disabled) {
-    background: #000;
+    color: #fff;
   }
   .btn-ghost {
-    border: 1px solid var(--color-line-strong);
+    --lip: var(--color-line-strong);
+    background: var(--color-surface);
+    border-color: var(--color-line-strong);
     color: var(--color-fg);
-    background: transparent;
   }
   .btn-ghost:hover:not(:disabled) {
-    border-color: var(--color-fg);
+    border-color: var(--color-fg-dim);
+    --lip: var(--color-fg-dim);
   }
   .btn-light {
+    --lip: rgb(31 26 20 / 0.28);
     background: #fff;
     color: var(--color-fg);
   }
-  .btn-light:hover:not(:disabled) {
-    background: var(--color-bg);
-  }
   .btn-sm {
-    min-height: 2.5rem;
-    padding: 0 1rem;
-    font-size: 0.875rem;
+    min-height: 2.6rem;
+    padding: 0 1.1rem;
+    font-size: 0.9rem;
+    box-shadow: 0 3px 0 var(--lip);
   }
+  .btn-sm:hover:not(:disabled) {
+    box-shadow: 0 5px 0 var(--lip);
+  }
+  .btn-sm:active:not(:disabled) {
+    transform: translateY(3px);
+  }
+  .btn-icon {
+    padding: 0;
+    width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  /* Ganze Karte ist ein Link: hebt sich beim Hover, sinkt beim Klick */
+  .pop {
+    --lip: var(--color-line-strong);
+    box-shadow: 0 6px 0 var(--lip);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease,
+      border-color 0.15s;
+  }
+  .pop:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 0 var(--lip);
+  }
+  .pop:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 var(--lip);
+  }
+  /* Runder Pfeil-Knopf in Karten */
+  .arrow-dot {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-fg);
+    box-shadow: 0 3px 0 rgb(31 26 20 / 0.2);
+    transition: transform 0.15s ease;
+  }
+  .group:hover .arrow-dot {
+    transform: rotate(-45deg);
+  }
+
+  /* Auswahl-Kacheln (Dauer, Uhrzeit …) */
+  .tile {
+    --lip: var(--color-line-strong);
+    border-radius: 1.1rem;
+    border: 2px solid var(--color-line-strong);
+    background: var(--color-surface);
+    box-shadow: 0 3px 0 var(--lip);
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease,
+      background-color 0.15s,
+      border-color 0.15s;
+    cursor: pointer;
+  }
+  .tile:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--lip);
+  }
+  .tile:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--lip);
+  }
+  .tile[aria-pressed="true"] {
+    --lip: var(--color-accent-deep);
+    border-color: var(--color-accent);
+    background: var(--color-blush);
+  }
+
   .field {
     width: 100%;
-    min-height: 3rem;
-    padding: 0.7rem 0.95rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
     background: var(--color-surface);
-    border: 1px solid var(--color-line-strong);
-    border-radius: 0.75rem;
+    border: 2px solid var(--color-line-strong);
+    border-radius: 1rem;
     color: var(--color-fg);
     font-size: 1rem;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .field:hover {
+    border-color: var(--color-fg-faint);
   }
   .field:focus {
     outline: none;
-    border-color: var(--color-fg);
-    box-shadow: 0 0 0 3px rgb(23 21 15 / 0.08);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px var(--color-blush);
   }
   .field::placeholder {
     color: var(--color-fg-faint);
@@ -162,13 +341,13 @@ body {
   .field-label {
     display: block;
     margin-bottom: 0.4rem;
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-size: 0.9rem;
+    font-weight: 700;
     color: var(--color-fg);
   }
   .card {
     background: var(--color-surface);
-    border: 1px solid var(--color-line);
+    border: 2px solid var(--color-line);
     border-radius: var(--radius-card);
   }
   .chip {
@@ -176,17 +355,31 @@ body {
     align-items: center;
     gap: 0.35rem;
     border-radius: 999px;
-    padding: 0.2rem 0.65rem;
+    padding: 0.25rem 0.7rem;
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 700;
     background: var(--color-sand);
     color: var(--color-fg);
+  }
+  /* Textlink mit Marker beim Hover */
+  .link {
+    font-weight: 650;
+    color: var(--color-fg);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: background-color 0.15s;
+    border-radius: 0.2em;
+  }
+  .link:hover {
+    background: var(--color-volt);
   }
   .prose-legal h2 {
     margin-top: 2.2rem;
     margin-bottom: 0.6rem;
-    font-weight: 700;
-    font-size: 1.15rem;
+    font-weight: 750;
+    font-size: 1.2rem;
   }
   .prose-legal p,
   .prose-legal li {
@@ -200,12 +393,25 @@ body {
   .prose-legal a {
     color: var(--color-fg);
     text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 3px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .btn,
+  .pop,
+  .tile,
+  .arrow-dot {
+    transition: none;
+  }
+  .btn:hover:not(:disabled),
+  .pop:hover,
+  .tile:hover:not(:disabled) {
+    transform: none;
   }
 }
 

@@ -26,8 +26,8 @@ export default async function SuccessPage(props: PageProps<"/checkout/erfolg">) 
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28">
-      <p className="label">{result ? "Zahlung erhalten" : "Fast fertig"}</p>
-      <h1 className="heading mt-3 text-[clamp(3.4rem,11vw,7rem)]">
+      <span className="sticker">{result ? "Zahlung erhalten 🎉" : "Fast fertig"}</span>
+      <h1 className="heading mt-6 text-[clamp(3rem,10vw,6rem)]">
         {result ? "Danke!" : processing ? "Wird verarbeitet." : "Hm."}
       </h1>
       <div className="mt-6 max-w-xl text-lg text-fg-muted">

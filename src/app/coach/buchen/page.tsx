@@ -18,8 +18,8 @@ export default async function CoachingPage(props: PageProps<"/coach/buchen">) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <p className="label">Live-Coaching</p>
-      <h1 className="heading mt-4 text-[clamp(2.6rem,6.5vw,4.8rem)]">Termin buchen</h1>
+      <span className="sticker">Live per Video</span>
+      <h1 className="heading mt-6 text-[clamp(2.5rem,6vw,4.4rem)]">Termin buchen</h1>
       <p className="lead mt-5 max-w-2xl">
         1:1 mit Zajshoo per Video-Call. 30 Minuten für {chf(settings.coaching.price30)} oder 60 Minuten für{" "}
         {chf(settings.coaching.price60)}. Freie Zeiten siehst du direkt im Kalender.

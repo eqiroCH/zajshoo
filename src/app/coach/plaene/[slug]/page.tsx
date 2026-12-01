@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check, ChevronLeft } from "lucide-react";
 import { BuyButton } from "@/components/BuyButton";
 import { Notice } from "@/components/Notice";
 import { WeekSplit } from "@/components/WeekSplit";
@@ -38,25 +38,29 @@ export default async function ProductPage(props: PageProps<"/coach/plaene/[slug]
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <nav aria-label="Pfad" className="text-sm text-fg-dim">
-        <Link href={await href("coach", "/")} className="hover:text-fg">Coach</Link>
-        <span className="mx-1.5">/</span>
-        {slug === "trainingsplan" ? "Trainingsplan" : "Ernährungsplan"}
+      <nav aria-label="Pfad">
+        <Link href={await href("coach", "/")} className="btn btn-ghost btn-sm">
+          <ChevronLeft size={16} /> Coach
+        </Link>
       </nav>
       <div className="mt-8 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
         <div>
-          <h1 className="heading text-[clamp(2.6rem,6.5vw,4.8rem)]">{product.name}</h1>
+          <span className="sticker">{slug === "trainingsplan" ? "Montag bis Freitag" : "Ernährung"}</span>
+          <h1 className="heading mt-6 text-[clamp(2.5rem,6vw,4.4rem)]">{product.name}</h1>
           <p className="lead mt-5 max-w-xl">{product.tagline}</p>
 
-          <h2 className="label mt-12">Das bekommst du</h2>
+          <h2 className="mt-12 text-xl font-extrabold">Das bekommst du</h2>
           <ul className="mt-4 space-y-3">
             {info.includes.map((i) => (
-              <li key={i} className="flex gap-3">
-                <Check size={20} className="mt-0.5 shrink-0 text-accent" /> {i}
+              <li key={i} className="flex items-start gap-3 font-medium">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-volt">
+                  <Check size={13} strokeWidth={3} />
+                </span>
+                {i}
               </li>
             ))}
           </ul>
-          <h2 className="label mt-10">Lieferung</h2>
+          <h2 className="mt-10 text-xl font-extrabold">Lieferung</h2>
           <p className="mt-3 max-w-xl text-fg-muted">{info.delivery}</p>
 
           {slug === "trainingsplan" ? (
@@ -68,14 +72,14 @@ export default async function ProductPage(props: PageProps<"/coach/plaene/[slug]
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="card p-6 sm:p-8">
+          <div className="card p-6 shadow-[0_24px_50px_-30px_rgb(31_26_20/0.35)] sm:p-8">
             {search.abgebrochen ? (
               <div className="mb-6">
                 <Notice tone="warn">Zahlung abgebrochen, es wurde nichts belastet.</Notice>
               </div>
             ) : null}
-            <p className="text-sm text-fg-dim">Preis</p>
-            <p className="heading mt-2 text-5xl">{available ? chf(product.price) : "Bald"}</p>
+            <span className="chip bg-volt">Einmalig</span>
+            <p className="heading mt-4 text-5xl">{available ? chf(product.price) : "Bald"}</p>
             <p className="mt-2 text-sm text-fg-dim">Einmalig. Dauerhafter Zugriff im Kundenbereich.</p>
             <div className="mt-7">
               {owned ? (
@@ -87,7 +91,7 @@ export default async function ProductPage(props: PageProps<"/coach/plaene/[slug]
               ) : (
                 <p className="text-fg-muted">
                   Dieser Plan ist bald verfügbar. Bis dahin:{" "}
-                  <Link href={await href("coach", "/buchen")} className="font-medium text-fg underline underline-offset-4">
+                  <Link href={await href("coach", "/buchen")} className="link">
                     Live-Coaching buchen
                   </Link>
                   .

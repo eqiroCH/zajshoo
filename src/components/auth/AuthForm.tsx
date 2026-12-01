@@ -59,7 +59,7 @@ export function AuthForm({
   return (
     <div className={compact ? "" : "card p-6 sm:p-8"}>
       {mode !== "forgot" ? (
-        <div role="tablist" className="mb-6 grid grid-cols-2 rounded-full bg-sand p-1">
+        <div role="tablist" className="mb-6 grid grid-cols-2 gap-1 rounded-full bg-sand p-1.5">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -70,8 +70,8 @@ export function AuthForm({
                 setMode(t.id);
                 setError("");
               }}
-              className={`min-h-10 rounded-full text-sm font-semibold transition-colors ${
-                mode === t.id ? "bg-surface text-fg shadow-sm" : "text-fg-muted hover:text-fg"
+              className={`min-h-11 rounded-full text-sm font-bold transition-all ${
+                mode === t.id ? "bg-surface text-fg shadow-[0_3px_0_var(--color-line-strong)]" : "text-fg-muted hover:bg-surface/60 hover:text-fg"
               }`}
             >
               {t.label}
@@ -134,11 +134,11 @@ export function AuthForm({
 
       <div className="mt-5 text-center text-sm">
         {mode === "login" ? (
-          <button type="button" className="text-fg-muted underline hover:text-fg" onClick={() => { setMode("forgot"); setError(""); }}>
+          <button type="button" className="link text-fg-muted" onClick={() => { setMode("forgot"); setError(""); }}>
             Passwort vergessen?
           </button>
         ) : mode === "forgot" ? (
-          <button type="button" className="text-fg-muted underline hover:text-fg" onClick={() => { setMode("login"); setSent(false); setError(""); }}>
+          <button type="button" className="link text-fg-muted" onClick={() => { setMode("login"); setSent(false); setError(""); }}>
             Zurück zur Anmeldung
           </button>
         ) : null}

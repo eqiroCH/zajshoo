@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Download } from "lucide-react";
+import { Download, ChevronLeft } from "lucide-react";
 import { PlanView } from "@/components/plan/PlanView";
 import { getCurrentUser } from "@/lib/auth";
 import { productFile } from "@/lib/files";
@@ -23,13 +23,15 @@ export default async function PlanPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-      <div className="no-print text-sm text-fg-dim">
-        <Link href="/konto" className="hover:text-fg">Kundenbereich</Link> <span className="mx-1">/</span> Trainingsplan
+      <div className="no-print">
+        <Link href="/konto" className="btn btn-ghost btn-sm">
+          <ChevronLeft size={16} /> Kundenbereich
+        </Link>
       </div>
-      <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+      <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="label">Coach Zajshoo</p>
-          <h1 className="heading mt-3 text-[clamp(2.6rem,6.5vw,4.4rem)]">Dein Trainingsplan</h1>
+          <span className="sticker">Let&apos;s go 💪</span>
+          <h1 className="heading mt-5 text-[clamp(2.4rem,6vw,4rem)]">Dein Trainingsplan</h1>
         </div>
         {pdf ? (
           // eslint-disable-next-line @next/next/no-html-link-for-pages -- Datei-Download, keine Seite

@@ -54,14 +54,14 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
 
   return (
     <div>
-      <div className="no-print sticky top-16 z-30 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-bg/95 px-4 py-3 backdrop-blur sm:mx-0 sm:px-0">
+      <div className="no-print sticky top-[4.75rem] z-30 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-bg/95 px-4 py-3 backdrop-blur sm:mx-0 sm:px-0">
         {plan.map((d) => (
           <a
             key={d.key}
             href={`#tag-${d.key}`}
             onClick={() => setActive(d.key)}
-            className={`min-w-11 shrink-0 rounded-full px-3 py-1.5 text-center text-[0.95rem] font-semibold transition-colors ${
-              active === d.key ? "bg-fg text-bg" : d.rest ? "text-fg-faint hover:bg-sand" : "text-fg-muted hover:bg-sand hover:text-fg"
+            className={`min-w-11 shrink-0 rounded-full px-3 py-1.5 text-center text-[0.95rem] font-bold transition-colors ${
+              active === d.key ? "bg-accent text-white shadow-[0_3px_0_var(--color-accent-deep)]" : d.rest ? "text-fg-faint hover:bg-sand" : "text-fg-muted hover:bg-volt hover:text-fg"
             }`}
           >
             {d.short}
@@ -87,7 +87,14 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
                 </div>
                 {!d.rest ? (
                   <div className="no-print flex items-center gap-4">
-                    <span className="text-sm text-fg-muted tabular-nums">{done}/{ids.length} erledigt</span>
+                    <span className="flex items-center gap-2.5">
+                      <span aria-hidden className="h-2.5 w-20 overflow-hidden rounded-full bg-sand sm:w-28">
+                        <span className="block h-full rounded-full bg-volt-deep transition-[width] duration-300" style={{ width: `${(done / ids.length) * 100}%` }} />
+                      </span>
+                      <span className="text-sm font-semibold text-fg-muted tabular-nums">
+                        {done === ids.length ? "Geschafft! 💪" : `${done}/${ids.length} erledigt`}
+                      </span>
+                    </span>
                     {done ? (
                       <button type="button" onClick={() => resetDay(d.key)} className="inline-flex items-center gap-1 text-xs text-fg-dim hover:text-fg">
                         <RotateCcw size={14} /> zurücksetzen
@@ -113,12 +120,12 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
                           const checked = !!checks[id];
                           return (
                             <li key={id}>
-                              <label className={`flex cursor-pointer items-start gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-sand ${checked ? "opacity-55" : ""}`}>
+                              <label className={`flex cursor-pointer items-start gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-volt-soft ${checked ? "opacity-55" : ""}`}>
                                 <input
                                   type="checkbox"
                                   checked={checked}
                                   onChange={() => toggle(id)}
-                                  className="mt-0.5 size-5 shrink-0 accent-[#e1251b]"
+                                  className="mt-0.5 size-5 shrink-0 accent-[#ee2a1e]"
                                 />
                                 <span className="w-5 shrink-0 text-right text-sm font-bold text-fg-dim tabular-nums">{n}</span>
                                 <span className="text-sm">

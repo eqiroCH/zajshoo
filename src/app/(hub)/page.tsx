@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarDays, Dumbbell, ShoppingBag, Sparkles, UserRound } from "lucide-react";
 import { href } from "@/lib/site-server";
 import { ROOT_DOMAIN } from "@/lib/sites";
 import { site } from "@/lib/site";
@@ -11,9 +11,9 @@ export default async function HubHome() {
   const settings = await getSettings();
   const coachHome = await href("coach", "/");
   const quick = [
-    { t: "Trainingsplan", d: "5-Tage-Split zum Abhaken", href: await href("coach", "/plaene/trainingsplan") },
-    { t: "Live-Coaching", d: "30 oder 60 Minuten per Video", href: await href("coach", "/buchen") },
-    { t: "Kundenbereich", d: "Pläne und Termine", href: "/konto" },
+    { t: "Trainingsplan", d: "5-Tage-Split zum Abhaken", href: await href("coach", "/plaene/trainingsplan"), icon: Dumbbell, c: "bg-volt" },
+    { t: "Live-Coaching", d: "30 oder 60 Minuten per Video", href: await href("coach", "/buchen"), icon: CalendarDays, c: "bg-lilac" },
+    { t: "Kundenbereich", d: "Pläne und Termine", href: "/konto", icon: UserRound, c: "bg-blush" },
   ];
   const socials = [
     { label: "TikTok", href: site.socials.tiktok },
@@ -21,43 +21,57 @@ export default async function HubHome() {
   ].filter((s) => s.href);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-16 pb-24 sm:px-6 md:pt-24">
-      <p className="label">Zajshoo</p>
-      <h1 className="heading mt-5 max-w-4xl text-[clamp(3rem,8vw,6.2rem)]">
-        Training, Coaching <span className="text-fg-dim">– und bald mehr.</span>
+    <div className="mx-auto max-w-6xl px-4 pt-12 pb-24 sm:px-6 md:pt-16">
+      <span className="sticker">
+        <Sparkles size={16} /> Training · Coaching · bald Shop
+      </span>
+      <h1 className="heading mt-7 max-w-4xl text-[clamp(2.6rem,6.6vw,5.2rem)]">
+        Training, <span className="marker">Coaching</span>
+        <br />
+        <span className="text-accent">und bald mehr.</span>
       </h1>
       <p className="lead mt-6 max-w-xl">
         Alles von Zajshoo an einem Ort: der eigene Trainingsplan, Live-Coaching per Video und demnächst der Shop.
       </p>
 
-      <div className="mt-14 grid gap-5 md:grid-cols-[1.35fr_1fr]">
+      <div className="mt-12 grid gap-5 md:grid-cols-[1.35fr_1fr]">
         <Link
           href={coachHome}
-          className="group relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[calc(var(--radius-card)*1.4)] bg-accent p-7 text-white transition-colors hover:bg-accent-hover sm:p-10"
+          className="pop group relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[2rem] bg-accent p-7 text-white [--lip:var(--color-accent-deep)] sm:p-10"
         >
-          <div className="flex items-start justify-between gap-4">
-            <span className="rounded-full bg-white/15 px-3 py-1 text-sm font-medium">{ROOT_DOMAIN ? `coach.${ROOT_DOMAIN}` : "Coach"}</span>
-            <span className="grid size-12 place-items-center rounded-full bg-white text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-              <ArrowUpRight size={22} />
+          <span aria-hidden className="absolute -right-20 -bottom-28 size-80 rounded-full bg-white/10 transition-transform duration-500 group-hover:scale-110" />
+          <div className="relative flex items-start justify-between gap-4">
+            <span className="rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-bold">{ROOT_DOMAIN ? `coach.${ROOT_DOMAIN}` : "Coach"}</span>
+            <span className="arrow-dot size-14 text-accent">
+              <ArrowUpRight size={26} />
             </span>
           </div>
-          <div>
+          <div className="relative">
             <h2 className="heading text-[clamp(2.8rem,6vw,4.6rem)]">Coach</h2>
-            <p className="mt-3 max-w-md text-lg leading-relaxed text-white/85">
+            <p className="mt-3 max-w-md text-lg leading-relaxed text-white/90">
               Trainingsplan, Ernährungsplan und Live-Coaching per Video. Ab {chf(settings.coaching.price30)} für 30 Minuten.
             </p>
+            <span className="btn btn-light mt-7">
+              Zum Coaching <ArrowRight size={18} />
+            </span>
           </div>
         </Link>
 
-        <div id="shop" className="flex min-h-[22rem] flex-col justify-between rounded-[calc(var(--radius-card)*1.4)] bg-sand p-7 sm:p-10">
+        <div
+          id="shop"
+          className="relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[2rem] border-2 border-dashed border-lilac-deep bg-lilac-soft p-7 sm:p-10"
+        >
           <div className="flex items-start justify-between gap-4">
-            <span className="rounded-full bg-surface px-3 py-1 text-sm font-medium text-fg-muted">
+            <span className="rounded-full bg-surface px-3.5 py-1.5 text-sm font-bold text-fg-muted">
               {ROOT_DOMAIN ? `shop.${ROOT_DOMAIN}` : "Shop"}
             </span>
-            <span className="rounded-full border border-line-strong px-3 py-1 text-sm font-medium text-fg-muted">Bald</span>
+            <span className="sticker [--tilt:4deg]">Bald!</span>
           </div>
           <div>
-            <h2 className="heading text-[clamp(2.8rem,6vw,4.6rem)] text-fg">Shop</h2>
+            <span className="grid size-14 place-items-center rounded-2xl bg-lilac">
+              <ShoppingBag size={24} />
+            </span>
+            <h2 className="heading mt-5 text-[clamp(2.8rem,6vw,4.6rem)] text-fg">Shop</h2>
             <p className="mt-3 max-w-sm text-lg leading-relaxed text-fg-muted">
               Hier kommt bald mehr. {socials.length ? "Folg Zajshoo, damit du nichts verpasst." : ""}
             </p>
@@ -74,18 +88,17 @@ export default async function HubHome() {
         </div>
       </div>
 
-      <div className="mt-5 grid gap-5 sm:grid-cols-3">
+      <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {quick.map((i) => (
-          <Link
-            key={i.t}
-            href={i.href}
-            className="card group flex items-center justify-between gap-4 p-5 transition-colors hover:border-line-strong"
-          >
-            <span>
-              <span className="block font-semibold">{i.t}</span>
-              <span className="text-sm text-fg-dim">{i.d}</span>
+          <Link key={i.t} href={i.href} className="card pop group flex items-center gap-4 p-4 sm:p-5">
+            <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${i.c}`}>
+              <i.icon size={22} />
             </span>
-            <ArrowUpRight size={18} className="shrink-0 text-fg-dim transition-colors group-hover:text-accent" />
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold">{i.t}</span>
+              <span className="block text-sm text-fg-dim">{i.d}</span>
+            </span>
+            <ArrowRight size={20} className="shrink-0 text-fg-dim transition-all group-hover:translate-x-1 group-hover:text-accent" />
           </Link>
         ))}
       </div>

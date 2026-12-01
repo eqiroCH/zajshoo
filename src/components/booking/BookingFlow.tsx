@@ -131,13 +131,13 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
                 aria-pressed={duration === d}
                 aria-label={`${d} Minuten, ${chfClient(prices[d])}`}
                 onClick={() => pickDuration(d)}
-                className={`flex flex-col items-start rounded-2xl border p-5 text-left transition-colors sm:p-6 ${
-                  duration === d ? "border-accent bg-blush ring-1 ring-accent" : "border-line bg-surface hover:border-line-strong"
-                }`}
+                className="tile flex flex-col items-start p-5 text-left sm:p-6"
               >
                 <span className="heading text-5xl">{d}</span>
-                <span className="text-sm text-fg-muted">Minuten</span>
-                <span className="mt-4 text-lg font-semibold">{chfClient(prices[d])}</span>
+                <span className="text-sm font-semibold text-fg-muted">Minuten</span>
+                <span className={`mt-4 rounded-full px-3 py-1 text-base font-extrabold ${duration === d ? "bg-accent text-white" : "bg-volt"}`}>
+                  {chfClient(prices[d])}
+                </span>
               </button>
             ))}
           </div>
@@ -152,25 +152,25 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
                 type="button"
                 onClick={() => setMonth(shiftMonth(month, -1))}
                 disabled={month <= minMonth}
-                className="grid size-10 place-items-center rounded-full text-fg-muted hover:bg-sand hover:text-fg disabled:opacity-25"
+                className="btn btn-ghost btn-sm btn-icon disabled:opacity-25"
                 aria-label="Vorheriger Monat"
               >
                 <ChevronLeft />
               </button>
-              <p className="text-lg font-semibold" aria-live="polite">
+              <p className="text-lg font-extrabold" aria-live="polite">
                 {MONTHS[Number(month.slice(5)) - 1]} {month.slice(0, 4)}
               </p>
               <button
                 type="button"
                 onClick={() => setMonth(shiftMonth(month, 1))}
                 disabled={month >= maxMonth}
-                className="grid size-10 place-items-center rounded-full text-fg-muted hover:bg-sand hover:text-fg disabled:opacity-25"
+                className="btn btn-ghost btn-sm btn-icon disabled:opacity-25"
                 aria-label="Nächster Monat"
               >
                 <ChevronRight />
               </button>
             </div>
-            <div className="grid grid-cols-7 gap-1 text-center">
+            <div className="grid grid-cols-7 gap-1.5 text-center sm:gap-2">
               {WD.map((w) => (
                 <div key={w} className="pb-2 text-xs font-semibold text-fg-dim">{w}</div>
               ))}
@@ -186,13 +186,13 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
                     onClick={() => pickDate(d)}
                     aria-pressed={selected}
                     aria-label={longDate(d)}
-                    className={`aspect-square rounded-full text-base font-semibold tabular-nums transition-colors ${
+                    className={`h-11 rounded-xl text-base font-bold sm:h-12 tabular-nums transition-all ${
                       selected
-                        ? "bg-accent text-white"
+                        ? "bg-accent text-white shadow-[0_3px_0_var(--color-accent-deep)]"
                         : open
-                          ? "bg-sand text-fg hover:bg-sand-deep"
+                          ? "bg-volt-soft text-fg shadow-[0_3px_0_var(--color-volt-deep)] hover:-translate-y-0.5 hover:bg-volt active:translate-y-0.5 active:shadow-none"
                           : "text-fg-faint"
-                    } ${d === today && !selected ? "ring-1 ring-fg ring-inset" : ""}`}
+                    } ${d === today && !selected ? "ring-2 ring-fg/70 ring-inset" : ""}`}
                   >
                     {Number(d.slice(8))}
                   </button>
@@ -220,9 +220,7 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
                     type="button"
                     onClick={() => setTime(t)}
                     aria-pressed={time === t}
-                    className={`min-h-12 rounded-full border text-base font-semibold tabular-nums transition-colors ${
-                      time === t ? "border-accent bg-accent text-white" : "border-line bg-surface hover:border-line-strong"
-                    }`}
+                    className="tile min-h-12 rounded-full text-base font-bold tabular-nums"
                   >
                     {t}
                   </button>
@@ -266,8 +264,8 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
 
       {/* Zusammenfassung */}
       <aside className="lg:sticky lg:top-24">
-        <div className="card p-6">
-          <p className="font-semibold">Deine Buchung</p>
+        <div className="card p-6 shadow-[0_24px_50px_-30px_rgb(31_26_20/0.35)]">
+          <p className="text-lg font-extrabold">Deine Buchung</p>
           <dl className="mt-4 space-y-3 text-sm">
             <Row label="Dauer" value={duration ? `${duration} Minuten` : "–"} />
             <Row label="Tag" value={date ? longDate(date) : "–"} />
@@ -303,7 +301,7 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
 function StepTitle({ n, id, children }: { n: number; id: string; children: React.ReactNode }) {
   return (
     <h2 id={id} className="flex items-center gap-3">
-      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-fg text-sm font-bold text-bg">{n}</span>
+      <span className="grid size-9 shrink-0 -rotate-6 place-items-center rounded-xl bg-volt text-base font-extrabold text-fg shadow-[0_2px_0_var(--color-volt-deep)]">{n}</span>
       <span className="heading text-2xl sm:text-3xl">{children}</span>
     </h2>
   );

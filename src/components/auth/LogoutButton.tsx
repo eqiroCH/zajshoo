@@ -8,7 +8,7 @@ export function LogoutButton({ url = "/api/auth/logout", to = "/" }: { url?: str
   return (
     <button
       type="button"
-      className="inline-flex items-center gap-2 text-sm text-fg-muted hover:text-fg"
+      className="btn btn-ghost btn-sm"
       onClick={async () => {
         await fetch(url, { method: "POST" });
         router.push(to);

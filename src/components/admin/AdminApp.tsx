@@ -27,16 +27,14 @@ export function AdminApp() {
         <h1 className="heading text-4xl">Admin</h1>
         <LogoutButton url="/api/admin/logout" to="/admin" />
       </div>
-      <nav className="-mx-4 mt-6 flex gap-1 overflow-x-auto border-b border-line px-4 sm:mx-0 sm:px-0" role="tablist">
+      <nav className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0" role="tablist">
         {TABS.map((t) => (
           <button
             key={t.id}
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm font-semibold transition-colors ${
-              tab === t.id ? "border-fg text-fg" : "border-transparent text-fg-muted hover:text-fg"
-            }`}
+            className={`btn btn-sm shrink-0 ${tab === t.id ? "btn-primary" : "btn-ghost"}`}
           >
             <t.icon size={16} /> {t.label}
           </button>

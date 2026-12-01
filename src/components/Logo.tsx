@@ -1,19 +1,24 @@
 import Link from "next/link";
 
-/** Wortmarke «Zajshoo» mit rotem Punkt; optional mit Bereich («Coach», «Shop»). */
+/** Wortmarke «zajshoo.» mit rotem Punkt; optional mit Bereich («Coach», «Admin»). */
 export function Logo({ href, area, className = "" }: { href: string; area?: string; className?: string }) {
   return (
     <Link
       href={href}
       aria-label={area ? `Zajshoo ${area} – Startseite` : "Zajshoo – Startseite"}
-      className={`inline-flex items-center gap-2.5 ${className}`}
+      className={`group inline-flex items-center gap-2 ${className}`}
     >
-      <span className="wordmark flex items-end text-[1.6rem] text-fg">
-        Zajshoo
-        <span aria-hidden className="mb-[0.12em] ml-[0.08em] inline-block size-[0.22em] rounded-full bg-accent" />
+      <span className="wordmark flex items-end text-[1.55rem] text-fg lowercase">
+        zajshoo
+        <span
+          aria-hidden
+          className="mb-[0.1em] ml-[0.06em] inline-block size-[0.24em] rounded-full bg-accent transition-transform group-hover:scale-125"
+        />
       </span>
       {area ? (
-        <span className="rounded-full bg-fg px-2.5 py-0.5 text-[0.68rem] font-semibold tracking-wider text-bg uppercase">{area}</span>
+        <span className="-rotate-3 rounded-full bg-volt px-2 py-0.5 text-[0.7rem] font-extrabold tracking-wide text-fg uppercase shadow-[0_2px_0_var(--color-volt-deep)]">
+          {area}
+        </span>
       ) : null}
     </Link>
   );

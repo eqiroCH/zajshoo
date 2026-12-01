@@ -23,8 +23,8 @@ export default async function KontoPage(props: PageProps<"/konto">) {
     return (
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-6 sm:py-20 lg:grid-cols-[1fr_28rem] lg:items-start">
         <div>
-          <p className="label">Kundenbereich</p>
-          <h1 className="heading mt-4 text-[clamp(2.6rem,6.5vw,4.8rem)]">Dein Konto</h1>
+          <span className="eyebrow">Kundenbereich</span>
+          <h1 className="heading mt-5 text-[clamp(2.5rem,6vw,4.4rem)]">Dein Konto</h1>
           <p className="lead mt-5 max-w-md">
             Hier findest du deine gekauften Pläne und deine Coaching-Termine. Ein Konto brauchst du für jeden Kauf und jede Buchung.
           </p>
@@ -57,8 +57,8 @@ export default async function KontoPage(props: PageProps<"/konto">) {
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="label">Kundenbereich</p>
-          <h1 className="heading mt-4 text-[clamp(2.6rem,6.5vw,4.4rem)]">Hey {user.name.split(" ")[0]}</h1>
+          <span className="eyebrow">Kundenbereich</span>
+          <h1 className="heading mt-5 text-[clamp(2.5rem,6vw,4.2rem)]">Hey {user.name.split(" ")[0]} 👋</h1>
         </div>
         <LogoutButton />
       </div>
@@ -73,7 +73,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
       </div>
 
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">Meine Pläne</h2>
+        <h2 className="text-xl font-extrabold">Meine Pläne</h2>
         {paid.length === 0 && pending.length === 0 ? (
           <div className="card mt-4 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-fg-muted">Du hast noch keinen Plan gekauft.</p>
@@ -110,8 +110,8 @@ export default async function KontoPage(props: PageProps<"/konto">) {
 
       <section className="mt-14">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-lg font-semibold">Meine Termine</h2>
-          <Link href={bookHref} className="text-sm font-semibold text-accent-ink hover:underline">Neuen Termin buchen</Link>
+          <h2 className="text-xl font-extrabold">Meine Termine</h2>
+          <Link href={bookHref} className="btn btn-ghost btn-sm">+ Neuer Termin</Link>
         </div>
         {upcoming.length === 0 ? (
           <div className="card mt-4 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
@@ -144,7 +144,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
         )}
         {past.length ? (
           <details className="mt-6">
-            <summary className="cursor-pointer text-sm text-fg-muted hover:text-fg">Vergangene Termine ({past.length})</summary>
+            <summary className="cursor-pointer text-sm font-semibold text-fg-muted hover:text-fg">Vergangene Termine ({past.length})</summary>
             <ul className="mt-3 space-y-1 text-sm text-fg-dim">
               {past.map((b) => (
                 <li key={b.id}>{formatDateLong(b.date)}, {b.time} Uhr · {b.duration} Min.</li>
@@ -155,9 +155,9 @@ export default async function KontoPage(props: PageProps<"/konto">) {
       </section>
 
       {!ownsPlan ? (
-        <section className="mt-14 rounded-[var(--radius-card)] bg-sand p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
-          <p className="text-lg font-semibold">{settings.products.trainingsplan.name} für {chf(settings.products.trainingsplan.price)}</p>
-          <Link href={planHref} className="btn btn-dark mt-4 sm:mt-0">Ansehen</Link>
+        <section className="mt-14 rounded-[var(--radius-card)] bg-volt p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <p className="text-lg font-bold">{settings.products.trainingsplan.name} für {chf(settings.products.trainingsplan.price)}</p>
+          <Link href={planHref} className="btn btn-light mt-4 sm:mt-0">Ansehen <ArrowRight size={18} /></Link>
         </section>
       ) : null}
     </div>
