@@ -53,7 +53,7 @@ export default async function ProductPage(props: PageProps<"/coach/plaene/[slug]
           <ul className="mt-4 space-y-3">
             {info.includes.map((i) => (
               <li key={i} className="flex items-start gap-3 font-medium">
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded bg-coal text-volt">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded bg-navy text-white">
                   <Check size={13} strokeWidth={3} />
                 </span>
                 {i}
@@ -78,7 +78,7 @@ export default async function ProductPage(props: PageProps<"/coach/plaene/[slug]
                 <Notice tone="warn">Zahlung abgebrochen, es wurde nichts belastet.</Notice>
               </div>
             ) : null}
-            <span className="chip bg-coal text-volt">Einmalig</span>
+            <span className="chip bg-navy text-white">Einmalig</span>
             <p className="heading mt-4 text-5xl">{available ? chf(product.price) : "Bald"}</p>
             <p className="mt-2 text-sm text-fg-dim">Einmalig. Dauerhafter Zugriff im Kundenbereich.</p>
             <div className="mt-7">

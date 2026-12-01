@@ -2,38 +2,36 @@
 @import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/archivo/wdth-italic.css";
 
-/* Zajshoo – sportlich und kantig: Rot als Hauptfarbe, Volt (Neon-Gelbgrün) und Stahlgrau dazu,
-   dunkle Akzente nur in kleinen Flächen. Alles Klickbare hat eine «Kante» (Schatten nach unten)
+/* Zajshoo – sportlich und kantig: Rot als Signalfarbe, Navy für Text und dunkle Flächen,
+   dazu helles Eisblau und Knochen-Weiss. Alles Klickbare hat eine «Kante» (Schatten nach unten)
    und sinkt beim Drücken ein. */
 @theme {
-  --color-bg: #f2f0ec;
+  --color-bg: #f2efe9;
   --color-surface: #ffffff;
   --color-sand: #e7e4de;
   --color-sand-deep: #d8d4cc;
   --color-line: #e0dcd4;
-  --color-line-strong: #c6c1b7;
-  --color-fg: #151412;
-  --color-fg-muted: #55514a;
-  --color-fg-dim: #6f6a62;
-  --color-fg-faint: #aeaaa2;
+  --color-line-strong: #c7c2b8;
+  --color-fg: #0f1b2d;
+  --color-fg-muted: #4a5466;
+  --color-fg-dim: #687183;
+  --color-fg-faint: #a8aeb8;
 
-  --color-accent: #e5251a;
-  --color-accent-hover: #d22017;
-  --color-accent-deep: #a2170f;
+  --color-accent: #e1251b;
+  --color-accent-hover: #cc1f16;
+  --color-accent-deep: #9e150e;
   --color-accent-ink: #b01b12;
-  --color-blush: #fde4e1;
+  --color-blush: #fbe3e0;
 
-  --color-volt: #d2f53c;
-  --color-volt-deep: #9cbb1d;
-  --color-volt-soft: #f0fbc4;
+  --color-navy: #0f1b2d;
+  --color-navy-soft: #1c2b42;
+  --color-navy-deep: #050a12;
 
-  --color-steel: #cdd6de;
-  --color-steel-deep: #93a2b0;
-  --color-steel-soft: #edf1f4;
+  --color-ice: #dce3ea;
+  --color-ice-deep: #a7b6c7;
+  --color-ice-soft: #eef2f6;
 
-  --color-coal: #1b1a17;
-  --color-coal-soft: #2a2925;
-  --color-dark: #1b1a17;
+  --color-dark: #0f1b2d;
   --color-ok: #1d7a45;
   --color-warn: #a35f00;
 
@@ -81,8 +79,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-volt);
-  color: var(--color-fg);
+  background: var(--color-accent);
+  color: #fff;
 }
 
 :focus-visible {
@@ -145,8 +143,9 @@ body {
   }
   /* Textmarker hinter einem Wort */
   .marker {
-    background: linear-gradient(transparent 8%, var(--color-volt) 8%, var(--color-volt) 92%, transparent 92%);
-    padding: 0 0.08em;
+    background: linear-gradient(transparent 6%, var(--color-navy) 6%, var(--color-navy) 94%, transparent 94%);
+    color: #fff;
+    padding: 0 0.1em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
@@ -157,14 +156,14 @@ body {
     align-items: center;
     gap: 0.45rem;
     border-radius: 0.3rem;
-    background: var(--color-volt);
+    background: var(--color-navy);
     padding: 0.35rem 0.8rem;
     font-size: 0.8rem;
     font-weight: 900;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-fg);
-    box-shadow: 0 3px 0 var(--color-volt-deep);
+    color: #fff;
+    box-shadow: 0 3px 0 var(--color-accent);
     transform: rotate(var(--tilt));
   }
 
@@ -223,14 +222,9 @@ body {
     background: var(--color-accent);
     color: #fff;
   }
-  .btn-volt {
-    --lip: var(--color-volt-deep);
-    background: var(--color-volt);
-    color: var(--color-fg);
-  }
   .btn-dark {
-    --lip: #000;
-    background: var(--color-coal);
+    --lip: var(--color-navy-deep);
+    background: var(--color-navy);
     color: #fff;
   }
   .btn-ghost {
@@ -389,7 +383,7 @@ body {
     border-radius: 0.2em;
   }
   .link:hover {
-    background: var(--color-volt);
+    background: var(--color-ice);
   }
   .prose-legal h2 {
     margin-top: 2.2rem;

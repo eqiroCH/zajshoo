@@ -11,9 +11,9 @@ export default async function HubHome() {
   const settings = await getSettings();
   const coachHome = await href("coach", "/");
   const quick = [
-    { t: "Trainingsplan", d: "5-Tage-Split zum Abhaken", href: await href("coach", "/plaene/trainingsplan"), icon: Dumbbell, c: "bg-coal text-volt" },
-    { t: "Live-Coaching", d: "30 oder 60 Minuten per Video", href: await href("coach", "/buchen"), icon: CalendarDays, c: "bg-coal text-volt" },
-    { t: "Kundenbereich", d: "Pläne und Termine", href: "/konto", icon: UserRound, c: "bg-coal text-volt" },
+    { t: "Trainingsplan", d: "5-Tage-Split zum Abhaken", href: await href("coach", "/plaene/trainingsplan"), icon: Dumbbell, c: "bg-navy text-white" },
+    { t: "Live-Coaching", d: "30 oder 60 Minuten per Video", href: await href("coach", "/buchen"), icon: CalendarDays, c: "bg-navy text-white" },
+    { t: "Kundenbereich", d: "Pläne und Termine", href: "/konto", icon: UserRound, c: "bg-navy text-white" },
   ];
   const socials = [
     { label: "TikTok", href: site.socials.tiktok },
@@ -40,7 +40,7 @@ export default async function HubHome() {
           className="pop group relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[1.25rem] bg-accent p-7 text-white [--lip:var(--color-accent-deep)] sm:p-10"
         >
           <span aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(-55deg,transparent_0_22px,rgb(0_0_0/0.07)_22px_44px)]" />
-          <span aria-hidden className="absolute -right-8 bottom-10 h-9 w-56 -skew-x-[20deg] bg-volt transition-transform duration-300 group-hover:-translate-x-4" />
+          <span aria-hidden className="absolute -right-8 bottom-10 h-9 w-56 -skew-x-[20deg] bg-navy transition-transform duration-300 group-hover:-translate-x-4" />
           <div className="relative flex items-start justify-between gap-4">
             <span className="rounded-md bg-black/20 px-3 py-1.5 text-xs font-black tracking-[0.1em] uppercase">{ROOT_DOMAIN ? `coach.${ROOT_DOMAIN}` : "Coach"}</span>
             <span className="arrow-dot size-14 text-accent">
@@ -60,7 +60,7 @@ export default async function HubHome() {
 
         <div
           id="shop"
-          className="relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[1.25rem] border-2 border-dashed border-steel-deep bg-steel-soft p-7 sm:p-10"
+          className="relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[1.25rem] border-2 border-dashed border-ice-deep bg-ice-soft p-7 sm:p-10"
         >
           <div className="flex items-start justify-between gap-4">
             <span className="rounded-md bg-surface px-3 py-1.5 text-xs font-black tracking-[0.1em] text-fg-muted uppercase">
@@ -69,7 +69,7 @@ export default async function HubHome() {
             <span className="sticker [--tilt:4deg]">Bald!</span>
           </div>
           <div>
-            <span className="grid size-14 place-items-center rounded-lg bg-coal text-white">
+            <span className="grid size-14 place-items-center rounded-lg bg-navy text-white">
               <ShoppingBag size={24} />
             </span>
             <h2 className="heading mt-5 text-[clamp(3.4rem,7vw,5.6rem)] text-fg">Shop</h2>

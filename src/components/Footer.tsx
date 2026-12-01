@@ -10,7 +10,7 @@ export async function Footer() {
     { label: "TikTok", href: site.socials.tiktok },
     { label: "Instagram", href: site.socials.instagram },
   ].filter((s) => s.href);
-  const link = "-mx-2 rounded px-2 py-0.5 font-semibold text-fg-muted transition-colors hover:bg-volt hover:text-fg";
+  const link = "-mx-2 rounded px-2 py-0.5 font-semibold text-fg-muted transition-colors hover:bg-ice hover:text-fg";
 
   return (
     <footer className="mt-auto rounded-t-[1.25rem] bg-sand">

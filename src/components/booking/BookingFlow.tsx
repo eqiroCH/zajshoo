@@ -176,9 +176,9 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
                   selected
                     ? "bg-accent text-white shadow-[0_3px_0_var(--color-accent-deep)]"
                     : open
-                      ? "cursor-pointer bg-volt text-fg shadow-[0_3px_0_var(--color-volt-deep)] hover:-translate-y-0.5 hover:shadow-[0_5px_0_var(--color-volt-deep)] active:translate-y-0.5 active:shadow-none"
+                      ? "cursor-pointer bg-ice text-fg shadow-[0_3px_0_var(--color-ice-deep)] hover:-translate-y-0.5 hover:shadow-[0_5px_0_var(--color-ice-deep)] active:translate-y-0.5 active:shadow-none"
                       : "text-fg-faint line-through decoration-2"
-                } ${d === today && !selected ? "ring-2 ring-coal ring-offset-2 ring-offset-surface" : ""}`}
+                } ${d === today && !selected ? "ring-2 ring-navy ring-offset-2 ring-offset-surface" : ""}`}
               >
                 {Number(d.slice(8))}
               </button>
@@ -193,7 +193,7 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
           ) : (
             <>
               <span className="flex items-center gap-2">
-                <span className="size-3.5 rounded-sm bg-volt shadow-[0_2px_0_var(--color-volt-deep)]" /> Frei, antippen
+                <span className="size-3.5 rounded-sm bg-ice shadow-[0_2px_0_var(--color-ice-deep)]" /> Frei, antippen
               </span>
               <span className="flex items-center gap-2">
                 <span className="text-fg-faint line-through decoration-2">12</span> Nicht buchbar
@@ -211,7 +211,7 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
           if (e.target === e.currentTarget) closeDay();
         }}
         aria-labelledby="slot-title"
-        className="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-[1.25rem] bg-surface p-0 text-fg backdrop:bg-coal/60 backdrop:backdrop-blur-sm open:animate-sheet sm:m-auto sm:max-w-lg sm:rounded-[1.25rem]"
+        className="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-[1.25rem] bg-surface p-0 text-fg backdrop:bg-navy/60 backdrop:backdrop-blur-sm open:animate-sheet sm:m-auto sm:max-w-lg sm:rounded-[1.25rem]"
       >
         <div className="flex max-h-[92dvh] flex-col">
           <div className="flex items-start justify-between gap-4 border-b-2 border-line px-5 pt-5 pb-4 sm:px-6">

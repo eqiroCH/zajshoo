@@ -155,7 +155,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
       </section>
 
       {!ownsPlan ? (
-        <section className="mt-14 rounded-[var(--radius-card)] bg-volt p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <section className="mt-14 rounded-[var(--radius-card)] bg-ice p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
           <p className="text-lg font-bold">{settings.products.trainingsplan.name} für {chf(settings.products.trainingsplan.price)}</p>
           <Link href={planHref} className="btn btn-light mt-4 sm:mt-0">Ansehen <ArrowRight size={18} /></Link>
         </section>

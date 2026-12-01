@@ -15,12 +15,12 @@ export default async function OgImage() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#f2f0ec",
+          background: "#f2efe9",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          color: "#151412",
+          color: "#0f1b2d",
           fontFamily: "Archivo",
           fontWeight: 800,
         }}
@@ -28,22 +28,22 @@ export default async function OgImage() {
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div style={{ display: "flex", alignItems: "flex-end", fontSize: 60, fontWeight: 900, letterSpacing: -2 }}>
             ZAJSHOO
-            <div style={{ width: 13, height: 13, background: "#e5251a", marginLeft: 4, marginBottom: 9 }} />
+            <div style={{ width: 13, height: 13, background: "#e1251b", marginLeft: 4, marginBottom: 9 }} />
           </div>
-          <div style={{ display: "flex", background: "#1b1a17", color: "#d2f53c", borderRadius: 4, padding: "6px 14px", fontSize: 24, fontWeight: 900, letterSpacing: 3 }}>
+          <div style={{ display: "flex", background: "#0f1b2d", color: "#ffffff", borderRadius: 4, padding: "6px 14px", fontSize: 24, fontWeight: 900, letterSpacing: 3 }}>
             COACH
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 92, fontWeight: 900, lineHeight: 1, letterSpacing: -3 }}>
-            TRAINIERE MIT&nbsp;<span style={{ background: "#d2f53c", padding: "0 10px" }}>PLAN.</span>
+            TRAINIERE MIT&nbsp;<span style={{ background: "#0f1b2d", color: "#ffffff", padding: "0 10px" }}>PLAN.</span>
           </div>
-          <div style={{ fontSize: 92, fontWeight: 900, lineHeight: 1.08, letterSpacing: -3, color: "#e5251a" }}>UND MIT COACH.</div>
+          <div style={{ fontSize: 92, fontWeight: 900, lineHeight: 1.08, letterSpacing: -3, color: "#e1251b" }}>UND MIT COACH.</div>
         </div>
         <div style={{ display: "flex", gap: 14, fontSize: 28, fontWeight: 700 }}>
-          <div style={{ display: "flex", background: "#d2f53c", borderRadius: 6, padding: "10px 22px" }}>Trainingsplan</div>
-          <div style={{ display: "flex", background: "#cdd6de", borderRadius: 6, padding: "10px 22px" }}>Ernährungsplan</div>
-          <div style={{ display: "flex", background: "#1b1a17", color: "#fff", borderRadius: 6, padding: "10px 22px" }}>Live-Coaching</div>
+          <div style={{ display: "flex", background: "#0f1b2d", color: "#fff", borderRadius: 6, padding: "10px 22px" }}>Trainingsplan</div>
+          <div style={{ display: "flex", background: "#dce3ea", borderRadius: 6, padding: "10px 22px" }}>Ernährungsplan</div>
+          <div style={{ display: "flex", background: "#e1251b", color: "#fff", borderRadius: 6, padding: "10px 22px" }}>Live-Coaching</div>
         </div>
       </div>
     ),

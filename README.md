@@ -2,7 +2,7 @@
 
 Eine App für alle Zajshoo-Seiten: Dachseite (`zajshoo.ch`), Coaching (`coach.zajshoo.ch`) mit
 Trainingsplan-/Ernährungsplan-Shop, Live-Coaching-Buchung (30/60 Min.), Kundenbereich und privatem
-Admin-Kalender. Sportliches Design (Rot, Volt, Stahlgrau, Grossbuchstaben-Headlines), mobil optimiert, Preise in CHF.
+Admin-Kalender. Sportliches Design (Navy und Rot, Grossbuchstaben-Headlines), mobil optimiert, Preise in CHF.
 
 ## Aufbau (Bereiche & Domains)
 

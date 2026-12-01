@@ -104,7 +104,7 @@ export default async function CoachHome() {
               aria-label={`Trainingsplan für ${chf(tp.price)}`}
               className="absolute -right-2 -bottom-12 transition-transform hover:scale-110 sm:-right-8"
             >
-              <Burst tone="volt">
+              <Burst>
                 Plan
                 <br />
                 {chf(tp.price)}
@@ -116,7 +116,7 @@ export default async function CoachHome() {
 
       {/* DER PLAN */}
       <section id="plan" className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-10 rounded-[1.25rem] bg-steel-soft p-5 py-10 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:gap-12 lg:p-12">
+        <div className="grid gap-10 rounded-[1.25rem] bg-ice-soft p-5 py-10 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:gap-12 lg:p-12">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <span className="eyebrow">Der Trainingsplan</span>
             <h2 className="heading mt-5 text-[clamp(2.6rem,5vw,3.9rem)]">
@@ -131,7 +131,7 @@ export default async function CoachHome() {
             <ul className="mt-7 space-y-2.5">
               {productInfo.trainingsplan.includes.map((i) => (
                 <li key={i} className="flex items-start gap-3 text-[0.95rem] font-semibold">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded bg-coal text-volt">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded bg-navy text-white">
                     <Check size={13} strokeWidth={3.5} />
                   </span>
                   {i}
@@ -159,7 +159,7 @@ export default async function CoachHome() {
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
           <Offer
             href={link.plan}
-            tone="volt"
+            tone="navy"
             icon={<Dumbbell size={24} strokeWidth={2.25} />}
             title={tp.name}
             text={tp.tagline}
@@ -168,7 +168,7 @@ export default async function CoachHome() {
           />
           <Offer
             href={link.nutrition}
-            tone="steel"
+            tone="ice"
             icon={<Salad size={24} strokeWidth={2.25} />}
             title={ep.name}
             text={ep.tagline}
@@ -222,7 +222,7 @@ export default async function CoachHome() {
             ].map((s, i) => (
               <li key={s.t} className="card relative overflow-hidden p-6">
                 <span aria-hidden className="heading absolute -top-2 right-3 text-7xl text-sand-deep">0{i + 1}</span>
-                <span className="relative grid size-12 place-items-center rounded-lg bg-coal text-volt">
+                <span className="relative grid size-12 place-items-center rounded-lg bg-navy text-white">
                   <s.icon size={22} strokeWidth={2.25} />
                 </span>
                 <h3 className="heading relative mt-5 text-2xl">{s.t}</h3>
@@ -267,7 +267,7 @@ export default async function CoachHome() {
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <div className="relative overflow-hidden rounded-[1.25rem] bg-accent px-6 py-12 text-white sm:px-12 sm:py-16">
           <span aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(-55deg,transparent_0_22px,rgb(0_0_0/0.07)_22px_44px)]" />
-          <span aria-hidden className="absolute -right-10 bottom-8 hidden h-10 w-[24rem] -skew-x-[20deg] bg-volt md:block" />
+          <span aria-hidden className="absolute -right-10 bottom-8 hidden h-10 w-[24rem] -skew-x-[20deg] bg-navy md:block" />
           <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="heading text-[clamp(2.8rem,6vw,4.6rem)]">
@@ -291,9 +291,10 @@ export default async function CoachHome() {
 }
 
 const TONES = {
-  volt: "bg-volt [--lip:var(--color-volt-deep)]",
-  steel: "bg-steel [--lip:var(--color-steel-deep)]",
+  navy: "bg-navy text-white [--lip:var(--color-navy-deep)]",
+  ice: "bg-ice text-fg [--lip:var(--color-ice-deep)]",
 };
+const ICON_BOX = { navy: "bg-white/12 text-white", ice: "bg-navy text-white" };
 
 function Offer(props: {
   href: string;
@@ -306,20 +307,20 @@ function Offer(props: {
   soon?: boolean;
 }) {
   return (
-    <Link href={props.href} className={`pop group flex min-w-0 flex-col rounded-[var(--radius-card)] p-6 text-fg sm:p-7 ${TONES[props.tone]}`}>
+    <Link href={props.href} className={`pop group flex min-w-0 flex-col rounded-[var(--radius-card)] p-6 sm:p-7 ${TONES[props.tone]}`}>
       <div className="flex items-start justify-between gap-4">
-        <span className="grid size-14 place-items-center rounded-lg bg-coal text-white">{props.icon}</span>
+        <span className={`grid size-14 place-items-center rounded-lg ${ICON_BOX[props.tone]}`}>{props.icon}</span>
         {props.soon ? (
-          <span className="sticker bg-white shadow-[0_3px_0_rgb(21_20_18/0.18)]">Bald</span>
+          <span className="sticker bg-accent shadow-[0_3px_0_var(--color-accent-deep)]">Bald</span>
         ) : (
           <span className="arrow-dot">
             <ArrowUpRight size={22} strokeWidth={2.5} />
           </span>
         )}
       </div>
-      <p className="mt-7 text-xs font-extrabold tracking-[0.12em] text-fg/60 uppercase">Plan</p>
+      <p className="mt-7 text-xs font-extrabold tracking-[0.12em] uppercase opacity-65">Plan</p>
       <h3 className="heading mt-2 text-4xl">{props.title}</h3>
-      <p className="mt-3 text-[0.95rem] leading-relaxed text-fg/75">{props.text}</p>
+      <p className="mt-3 text-[0.95rem] leading-relaxed opacity-80">{props.text}</p>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-7">
         <span className="text-2xl font-black whitespace-nowrap">{props.price}</span>
         <span className="inline-flex items-center gap-1.5 text-sm font-extrabold tracking-wide whitespace-nowrap uppercase">

@@ -30,7 +30,7 @@ export async function Header({ variant = "coach" }: { variant?: "coach" | "hub" 
             <Link
               key={item.label}
               href={item.href}
-              className="rounded-md px-3.5 py-2 text-[0.82rem] font-extrabold tracking-[0.06em] text-fg-muted uppercase transition-colors hover:bg-volt hover:text-fg"
+              className="rounded-md px-3.5 py-2 text-[0.82rem] font-extrabold tracking-[0.06em] text-fg-muted uppercase transition-colors hover:bg-ice hover:text-fg"
             >
               {item.label}
             </Link>

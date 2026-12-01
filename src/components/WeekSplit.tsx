@@ -8,12 +8,12 @@ export function WeekSplit({ highlight, title = "Deine Woche", dark = false }: { 
   return (
     <div
       className={`rounded-[var(--radius-card)] p-4 sm:p-5 ${
-        dark ? "bg-coal text-white shadow-[0_30px_60px_-30px_rgb(21_20_18/0.6)]" : "card"
+        dark ? "bg-navy text-white shadow-[0_30px_60px_-30px_rgb(15_27_45/0.6)]" : "card"
       }`}
     >
       <div className="flex items-center justify-between gap-3 px-1 pb-3">
         <p className="heading text-2xl">{title}</p>
-        <span className={`chip ${dark ? "bg-volt text-fg" : ""}`}>{days} Trainingstage</span>
+        <span className={`chip ${dark ? "bg-accent text-white" : ""}`}>{days} Trainingstage</span>
       </div>
       <ol className="space-y-1.5">
         {plan.map((d) => {
@@ -22,11 +22,11 @@ export function WeekSplit({ highlight, title = "Deine Woche", dark = false }: { 
             ? "bg-accent text-white"
             : d.rest
               ? dark
-                ? "bg-coal-soft text-white/35"
+                ? "bg-navy-soft text-white/35"
                 : "bg-sand text-fg-faint"
               : dark
-                ? "bg-white/10 text-volt"
-                : "bg-coal text-volt";
+                ? "bg-white/10 text-white"
+                : "bg-navy text-white";
           return (
             <li
               key={d.key}

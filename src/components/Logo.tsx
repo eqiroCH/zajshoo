@@ -16,7 +16,7 @@ export function Logo({ href, area, className = "" }: { href: string; area?: stri
         />
       </span>
       {area ? (
-        <span className="-skew-x-12 rounded-[0.2rem] bg-coal px-2 py-0.5 text-[0.68rem] font-black tracking-[0.12em] text-volt uppercase">
+        <span className="-skew-x-12 rounded-[0.2rem] bg-navy px-2 py-0.5 text-[0.68rem] font-black tracking-[0.12em] text-white uppercase">
           {area}
         </span>
       ) : null}

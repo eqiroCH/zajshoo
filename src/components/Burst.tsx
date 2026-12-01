@@ -9,9 +9,9 @@ const STAR = Array.from({ length: POINTS * 2 }, (_, i) => {
 }).join(" ");
 
 /** Runder Zacken-Aufkleber, z. B. für einen Preis. Der Rand dreht sich langsam. */
-export function Burst({ children, className = "", tone = "accent" }: { children: ReactNode; className?: string; tone?: "accent" | "volt" }) {
-  const fill = tone === "accent" ? "text-accent" : "text-volt";
-  const ink = tone === "accent" ? "text-white" : "text-fg";
+export function Burst({ children, className = "", tone = "accent" }: { children: ReactNode; className?: string; tone?: "accent" | "navy" }) {
+  const fill = tone === "accent" ? "text-accent" : "text-navy";
+  const ink = "text-white";
   return (
     <div className={`grid size-28 place-items-center ${className}`}>
       <svg viewBox="0 0 100 100" aria-hidden className={`col-start-1 row-start-1 size-full animate-spin-slow motion-reduce:animate-none ${fill}`}>

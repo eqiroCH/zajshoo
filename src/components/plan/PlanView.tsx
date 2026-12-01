@@ -61,7 +61,7 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
             href={`#tag-${d.key}`}
             onClick={() => setActive(d.key)}
             className={`min-w-11 shrink-0 rounded-md px-3 py-1.5 text-center text-[0.85rem] font-black uppercase transition-colors ${
-              active === d.key ? "bg-accent text-white shadow-[0_3px_0_var(--color-accent-deep)]" : d.rest ? "text-fg-faint hover:bg-sand" : "text-fg-muted hover:bg-volt hover:text-fg"
+              active === d.key ? "bg-accent text-white shadow-[0_3px_0_var(--color-accent-deep)]" : d.rest ? "text-fg-faint hover:bg-sand" : "text-fg-muted hover:bg-ice hover:text-fg"
             }`}
           >
             {d.short}
@@ -89,7 +89,7 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
                   <div className="no-print flex items-center gap-4">
                     <span className="flex items-center gap-2.5">
                       <span aria-hidden className="h-2.5 w-20 overflow-hidden rounded-sm bg-sand sm:w-28">
-                        <span className="block h-full bg-volt-deep transition-[width] duration-300" style={{ width: `${(done / ids.length) * 100}%` }} />
+                        <span className="block h-full bg-accent transition-[width] duration-300" style={{ width: `${(done / ids.length) * 100}%` }} />
                       </span>
                       <span className="text-sm font-semibold text-fg-muted tabular-nums">
                         {done === ids.length ? "Geschafft! 💪" : `${done}/${ids.length} erledigt`}
@@ -120,7 +120,7 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
                           const checked = !!checks[id];
                           return (
                             <li key={id}>
-                              <label className={`flex cursor-pointer items-start gap-3 rounded-md px-2 py-2 transition-colors hover:bg-volt-soft ${checked ? "opacity-55" : ""}`}>
+                              <label className={`flex cursor-pointer items-start gap-3 rounded-md px-2 py-2 transition-colors hover:bg-ice-soft ${checked ? "opacity-55" : ""}`}>
                                 <input
                                   type="checkbox"
                                   checked={checked}
