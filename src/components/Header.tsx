@@ -23,7 +23,7 @@ export async function Header({ variant = "coach" }: { variant?: "coach" | "hub" 
 
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5">
-      <div className="mx-auto flex h-[3.75rem] max-w-6xl items-center justify-between gap-4 rounded-[0.9rem] border-2 border-line bg-surface/90 pr-2 pl-5 shadow-[0_10px_30px_-18px_rgb(31_26_20/0.35)] backdrop-blur-md">
+      <div className="mx-auto flex h-[3.75rem] max-w-6xl items-center justify-between gap-4 rounded-[0.9rem] border-2 border-line bg-surface/90 pr-2 pl-5 shadow-float backdrop-blur-md">
         <Logo href={home} area={variant === "coach" ? "Coach" : undefined} />
         <nav aria-label="Hauptnavigation" className="hidden items-center gap-1 md:flex">
           {nav.map((item) => (

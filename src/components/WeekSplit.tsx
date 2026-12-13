@@ -3,17 +3,28 @@ import { plan } from "@/lib/plan";
 const count = (d: (typeof plan)[number]) => d.blocks.reduce((n, b) => n + b.exercises.filter((e) => !e.optional).length, 0);
 
 /** Wochenübersicht Mo–So. `highlight` markiert z. B. den heutigen Tag, `dark` für die Tafel-Optik. */
-export function WeekSplit({ highlight, title = "Deine Woche", dark = false }: { highlight?: string; title?: string; dark?: boolean }) {
+/** `showCount={false}` blendet die Zahl der Trainingstage aus (z. B. wenn sie daneben schon steht). */
+export function WeekSplit({
+  highlight,
+  title = "Deine Woche",
+  dark = false,
+  showCount = true,
+}: {
+  highlight?: string;
+  title?: string;
+  dark?: boolean;
+  showCount?: boolean;
+}) {
   const days = plan.filter((d) => !d.rest).length;
   return (
     <div
       className={`rounded-[var(--radius-card)] p-4 sm:p-5 ${
-        dark ? "bg-navy text-white shadow-[0_30px_60px_-30px_rgb(15_27_45/0.6)]" : "card"
+        dark ? "bg-navy text-white shadow-deep" : "card"
       }`}
     >
       <div className="flex items-center justify-between gap-3 px-1 pb-3">
         <p className="heading text-2xl">{title}</p>
-        <span className={`chip ${dark ? "bg-accent text-white" : ""}`}>{days} Trainingstage</span>
+        {showCount ? <span className={`chip ${dark ? "bg-accent text-white" : ""}`}>{days} Trainingstage</span> : null}
       </div>
       <ol className="space-y-1.5">
         {plan.map((d) => {

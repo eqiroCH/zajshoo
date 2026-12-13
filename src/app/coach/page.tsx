@@ -73,8 +73,7 @@ export default async function CoachHome() {
             <em className="text-accent">Und mit Coach.</em>
           </h1>
           <p className="lead mt-6 max-w-xl">
-            Jede Übung in der richtigen Reihenfolge, Montag bis Freitag. Und wenn du Feedback willst: Live-Coaching per Video,
-            30 oder 60 Minuten.
+            Jede Übung in der richtigen Reihenfolge, Montag bis Freitag. Dazu Feedback live per Video.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href={link.plan} className="btn btn-primary">
@@ -89,20 +88,20 @@ export default async function CoachHome() {
               <div key={s.l} className="min-w-0 flex-1 px-3 py-3 first:pl-0 sm:px-4">
                 <dt className="sr-only">{s.l}</dt>
                 <dd>
-                  <span className="heading block text-[2.1rem] sm:text-5xl">{s.v}</span>
-                  <span className="mt-1 block text-[0.66rem] font-extrabold tracking-[0.06em] text-fg-dim uppercase sm:text-[0.72rem] sm:tracking-[0.1em]">{s.l}</span>
+                  <span className="heading block text-[2.1rem] tabular-nums sm:text-5xl">{s.v}</span>
+                  <span className="mt-1 block text-[0.7rem] font-extrabold tracking-[0.02em] text-fg-dim uppercase sm:text-xs sm:tracking-[0.08em]">{s.l}</span>
                 </dd>
               </div>
             ))}
           </dl>
         </div>
         <div className="relative">
-          <WeekSplit highlight={DAY_KEYS[weekdayOf(todayZurich())]} dark />
+          <WeekSplit highlight={DAY_KEYS[weekdayOf(todayZurich())]} dark showCount={false} />
           {tp.active ? (
             <Link
               href={link.plan}
               aria-label={`Trainingsplan für ${chf(tp.price)}`}
-              className="absolute -right-2 -bottom-12 transition-transform hover:scale-110 sm:-right-8"
+              className="absolute -top-14 -right-2 transition-transform hover:-rotate-6 sm:-right-8"
             >
               <Burst>
                 Plan
@@ -147,7 +146,7 @@ export default async function CoachHome() {
           </div>
           <div>
             <p className="eyebrow mb-4">Vorschau: Montag</p>
-            <PlanDayPreview day={plan[0]} />
+            <PlanDayPreview day={plan[0]} mobileBlocks={2} />
           </div>
         </div>
       </section>
@@ -253,7 +252,7 @@ export default async function CoachHome() {
             <details key={f.q} className="group card overflow-hidden transition-colors open:border-line-strong">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[1.05rem] font-extrabold transition-colors hover:bg-bg sm:px-6 [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-sand transition-all group-open:rotate-45 group-open:bg-accent group-open:text-white">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-sand transition-[transform,background-color,color] group-open:rotate-45 group-open:bg-accent group-open:text-white">
                   <Plus aria-hidden size={18} strokeWidth={3} />
                 </span>
               </summary>
@@ -266,7 +265,7 @@ export default async function CoachHome() {
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <div className="relative overflow-hidden rounded-[1.25rem] bg-accent px-6 py-12 text-white sm:px-12 sm:py-16">
-          <span aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(-55deg,transparent_0_22px,rgb(0_0_0/0.07)_22px_44px)]" />
+          <span aria-hidden className="stripes absolute inset-0" />
           <span aria-hidden className="absolute -right-10 bottom-8 hidden h-10 w-[24rem] -skew-x-[20deg] bg-navy md:block" />
           <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             <div>

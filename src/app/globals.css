@@ -32,8 +32,26 @@
   --color-ice-soft: #eef2f6;
 
   --color-dark: #0f1b2d;
+  --color-white: #ffffff;
   --color-ok: #1d7a45;
+  --color-ok-soft: #eef6f1;
+  --color-ok-tint: #e4f1e9;
+  --color-ok-line: #cfe5d7;
   --color-warn: #a35f00;
+  --color-warn-soft: #fbf3e4;
+  --color-warn-tint: #f8ecd5;
+  --color-warn-line: #efdcb9;
+
+  /* Kanten und Schatten in Navy getönt (vorher Braun aus der alten Palette) */
+  --color-lip: rgb(15 27 45 / 0.2);
+  --color-lip-strong: rgb(15 27 45 / 0.28);
+  --color-stripe: rgb(15 27 45 / 0.08);
+  --shadow-float: 0 10px 30px -18px rgb(15 27 45 / 0.35);
+  --shadow-lift: 0 24px 50px -30px rgb(15 27 45 / 0.35);
+  --shadow-deep: 0 30px 60px -30px rgb(15 27 45 / 0.6);
+
+  /* Eine Kurve für alle Bewegungen */
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
 
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 
@@ -80,7 +98,7 @@ body {
 
 ::selection {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-white);
 }
 
 :focus-visible {
@@ -144,7 +162,7 @@ body {
   /* Textmarker hinter einem Wort */
   .marker {
     background: linear-gradient(transparent 6%, var(--color-navy) 6%, var(--color-navy) 94%, transparent 94%);
-    color: #fff;
+    color: var(--color-white);
     padding: 0 0.1em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
@@ -162,14 +180,14 @@ body {
     font-weight: 900;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--color-white);
     box-shadow: 0 3px 0 var(--color-accent);
     transform: rotate(var(--tilt));
   }
 
   /* Knöpfe mit Kante */
   .btn {
-    --lip: rgb(31 26 20 / 0.22);
+    --lip: var(--color-lip);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -185,17 +203,17 @@ body {
     white-space: nowrap;
     box-shadow: 0 4px 0 var(--lip);
     transition:
-      transform 0.12s ease,
-      box-shadow 0.12s ease,
-      background-color 0.15s,
-      color 0.15s,
-      border-color 0.15s;
+      transform 0.14s var(--ease-snap),
+      box-shadow 0.14s var(--ease-snap),
+      background-color 0.15s var(--ease-snap),
+      color 0.15s var(--ease-snap),
+      border-color 0.15s var(--ease-snap);
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
   .btn svg {
-    transition: transform 0.15s ease;
+    transition: transform 0.15s var(--ease-snap);
   }
   .btn:hover:not(:disabled) {
     transform: translateY(-2px);
@@ -220,12 +238,12 @@ body {
   .btn-primary {
     --lip: var(--color-accent-deep);
     background: var(--color-accent);
-    color: #fff;
+    color: var(--color-white);
   }
   .btn-dark {
     --lip: var(--color-navy-deep);
     background: var(--color-navy);
-    color: #fff;
+    color: var(--color-white);
   }
   .btn-ghost {
     --lip: var(--color-line-strong);
@@ -238,8 +256,8 @@ body {
     --lip: var(--color-fg-dim);
   }
   .btn-light {
-    --lip: rgb(31 26 20 / 0.28);
-    background: #fff;
+    --lip: var(--color-lip-strong);
+    background: var(--color-white);
     color: var(--color-fg);
   }
   .btn-sm {
@@ -265,9 +283,9 @@ body {
     --lip: var(--color-line-strong);
     box-shadow: 0 6px 0 var(--lip);
     transition:
-      transform 0.15s ease,
-      box-shadow 0.15s ease,
-      border-color 0.15s;
+      transform 0.15s var(--ease-snap),
+      box-shadow 0.15s var(--ease-snap),
+      border-color 0.15s var(--ease-snap);
   }
   .pop:hover {
     transform: translateY(-4px);
@@ -285,10 +303,10 @@ body {
     width: 3rem;
     height: 3rem;
     border-radius: 0.6rem;
-    background: #fff;
+    background: var(--color-white);
     color: var(--color-fg);
-    box-shadow: 0 3px 0 rgb(31 26 20 / 0.2);
-    transition: transform 0.15s ease;
+    box-shadow: 0 3px 0 var(--color-lip);
+    transition: transform 0.15s var(--ease-snap);
   }
   .group:hover .arrow-dot {
     transform: rotate(-45deg);
@@ -302,10 +320,10 @@ body {
     background: var(--color-surface);
     box-shadow: 0 3px 0 var(--lip);
     transition:
-      transform 0.12s ease,
-      box-shadow 0.12s ease,
-      background-color 0.15s,
-      border-color 0.15s;
+      transform 0.14s var(--ease-snap),
+      box-shadow 0.14s var(--ease-snap),
+      background-color 0.15s var(--ease-snap),
+      border-color 0.15s var(--ease-snap);
     cursor: pointer;
   }
   .tile:hover:not(:disabled) {
@@ -352,6 +370,10 @@ body {
     font-size: 0.9rem;
     font-weight: 800;
     color: var(--color-fg);
+  }
+  /* Schräge Streifen auf roten Flächen */
+  .stripes {
+    background-image: repeating-linear-gradient(-55deg, transparent 0 22px, var(--color-stripe) 22px 44px);
   }
   .card {
     background: var(--color-surface);
@@ -420,6 +442,9 @@ body {
   .arrow-dot {
     transition: none;
   }
+  dialog[open] {
+    animation: none;
+  }
   .btn:hover:not(:disabled),
   .pop:hover,
   .tile:hover:not(:disabled) {
@@ -433,7 +458,7 @@ body {
   }
   html,
   body {
-    background: #fff !important;
+    background: var(--color-white) !important;
   }
   .no-print {
     display: none !important;

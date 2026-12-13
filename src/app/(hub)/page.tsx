@@ -39,7 +39,7 @@ export default async function HubHome() {
           href={coachHome}
           className="pop group relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[1.25rem] bg-accent p-7 text-white [--lip:var(--color-accent-deep)] sm:p-10"
         >
-          <span aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(-55deg,transparent_0_22px,rgb(0_0_0/0.07)_22px_44px)]" />
+          <span aria-hidden className="stripes absolute inset-0" />
           <span aria-hidden className="absolute -right-8 bottom-10 h-9 w-56 -skew-x-[20deg] bg-navy transition-transform duration-300 group-hover:-translate-x-4" />
           <div className="relative flex items-start justify-between gap-4">
             <span className="rounded-md bg-black/20 px-3 py-1.5 text-xs font-black tracking-[0.1em] uppercase">{ROOT_DOMAIN ? `coach.${ROOT_DOMAIN}` : "Coach"}</span>
@@ -66,7 +66,7 @@ export default async function HubHome() {
             <span className="rounded-md bg-surface px-3 py-1.5 text-xs font-black tracking-[0.1em] text-fg-muted uppercase">
               {ROOT_DOMAIN ? `shop.${ROOT_DOMAIN}` : "Shop"}
             </span>
-            <span className="sticker [--tilt:4deg]">Bald!</span>
+            <span className="sticker [--tilt:4deg]">Bald</span>
           </div>
           <div>
             <span className="grid size-14 place-items-center rounded-lg bg-navy text-white">
@@ -99,7 +99,7 @@ export default async function HubHome() {
               <span className="heading block text-xl">{i.t}</span>
               <span className="block text-sm text-fg-dim">{i.d}</span>
             </span>
-            <ArrowRight size={20} className="shrink-0 text-fg-dim transition-all group-hover:translate-x-1 group-hover:text-accent" />
+            <ArrowRight size={20} className="shrink-0 text-fg-dim transition-[transform,color] group-hover:translate-x-1 group-hover:text-accent" />
           </Link>
         ))}
       </div>

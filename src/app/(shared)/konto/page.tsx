@@ -83,7 +83,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
           <ul className="mt-4 grid gap-4 md:grid-cols-2">
             {paid.map((o) => (
               <li key={o.id} className="card flex flex-col p-6">
-                <span className="chip self-start bg-[#e4f1e9] text-ok">Freigeschaltet</span>
+                <span className="chip self-start bg-ok-tint text-ok">Freigeschaltet</span>
                 <h3 className="heading mt-4 text-2xl">{o.productName}</h3>
                 <div className="mt-6 flex flex-wrap gap-3">
                   {o.slug === "trainingsplan" ? (
@@ -99,7 +99,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
             ))}
             {pending.map((o) => (
               <li key={o.id} className="card flex flex-col p-6">
-                <span className="chip self-start bg-[#f8ecd5] text-warn">Zahlung offen</span>
+                <span className="chip self-start bg-warn-tint text-warn">Zahlung offen</span>
                 <h3 className="heading mt-4 text-2xl">{o.productName}</h3>
                 <p className="mt-3 text-sm text-fg-muted">{chf(o.price)} · wird nach Zahlungseingang freigeschaltet.</p>
               </li>
@@ -123,7 +123,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
             {upcoming.map((b) => (
               <li key={b.id} className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                 <div>
-                  <span className={`chip ${b.status === "confirmed" ? "bg-[#e4f1e9] text-ok" : "bg-[#f8ecd5] text-warn"}`}>
+                  <span className={`chip ${b.status === "confirmed" ? "bg-ok-tint text-ok" : "bg-warn-tint text-warn"}`}>
                     {bookingLabel(b)}
                   </span>
                   <p className="mt-2 text-lg font-semibold">

@@ -70,7 +70,7 @@ export function AuthForm({
                 setMode(t.id);
                 setError("");
               }}
-              className={`min-h-11 rounded-md text-[0.8rem] font-extrabold tracking-[0.05em] uppercase transition-all ${
+              className={`min-h-11 rounded-md text-[0.8rem] font-extrabold tracking-[0.05em] uppercase transition-[background-color,color,box-shadow] ${
                 mode === t.id ? "bg-surface text-fg shadow-[0_3px_0_var(--color-line-strong)]" : "text-fg-muted hover:bg-surface/60 hover:text-fg"
               }`}
             >
