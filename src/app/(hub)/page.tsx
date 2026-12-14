@@ -42,7 +42,7 @@ export default async function HubHome() {
           <span aria-hidden className="stripes absolute inset-0" />
           <span aria-hidden className="absolute -right-8 bottom-10 h-9 w-56 -skew-x-[20deg] bg-navy transition-transform duration-300 group-hover:-translate-x-4" />
           <div className="relative flex items-start justify-between gap-4">
-            <span className="rounded-md bg-black/20 px-3 py-1.5 text-xs font-black tracking-[0.1em] uppercase">{ROOT_DOMAIN ? `coach.${ROOT_DOMAIN}` : "Coach"}</span>
+            <span className="rounded-md bg-black/20 px-3 py-1.5 text-sm font-extrabold">{ROOT_DOMAIN ? `coach.${ROOT_DOMAIN}` : "Coach"}</span>
             <span className="arrow-dot size-14 text-accent">
               <ArrowUpRight size={26} />
             </span>
@@ -63,7 +63,7 @@ export default async function HubHome() {
           className="relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[1.25rem] border-2 border-dashed border-ice-deep bg-ice-soft p-7 sm:p-10"
         >
           <div className="flex items-start justify-between gap-4">
-            <span className="rounded-md bg-surface px-3 py-1.5 text-xs font-black tracking-[0.1em] text-fg-muted uppercase">
+            <span className="rounded-md bg-surface px-3 py-1.5 text-sm font-extrabold text-fg-muted">
               {ROOT_DOMAIN ? `shop.${ROOT_DOMAIN}` : "Shop"}
             </span>
             <span className="sticker [--tilt:4deg]">Bald</span>

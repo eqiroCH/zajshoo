@@ -157,7 +157,7 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
         </div>
         <div className="grid grid-cols-7 gap-1.5 text-center sm:gap-2.5">
           {WD.map((w) => (
-            <div key={w} className="pb-1 text-[0.7rem] font-black tracking-[0.1em] text-fg-dim uppercase">
+            <div key={w} className="pb-1 text-xs font-extrabold text-fg-dim">
               {w}
             </div>
           ))}

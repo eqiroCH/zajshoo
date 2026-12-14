@@ -45,7 +45,7 @@ export function WeekSplit({
                 active ? (dark ? "bg-white/10 ring-2 ring-accent" : "bg-blush ring-2 ring-accent") : ""
               }`}
             >
-              <span className={`grid size-10 shrink-0 place-items-center rounded-md text-sm font-black uppercase ${badge}`}>{d.short}</span>
+              <span className={`grid size-10 shrink-0 place-items-center rounded-md text-sm font-black ${badge}`}>{d.short}</span>
               <span
                 className={`min-w-0 flex-1 text-[0.95rem] ${
                   d.rest ? (dark ? "text-white/45" : "text-fg-dim") : "font-bold"
@@ -54,7 +54,7 @@ export function WeekSplit({
                 {d.rest ? "Ruhetag" : d.groups.join(" · ")}
               </span>
               {active ? (
-                <span className="shrink-0 rounded bg-accent px-2 py-0.5 text-[0.7rem] font-black tracking-wider text-white uppercase">Heute</span>
+                <span className="shrink-0 rounded bg-accent px-2 py-0.5 text-xs font-extrabold text-white">Heute</span>
               ) : !d.rest ? (
                 <span className={`shrink-0 text-xs font-semibold tabular-nums ${dark ? "text-white/55" : "text-fg-dim"}`}>{count(d)} Übungen</span>
               ) : null}
