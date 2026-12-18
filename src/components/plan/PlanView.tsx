@@ -125,7 +125,7 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
                                   type="checkbox"
                                   checked={checked}
                                   onChange={() => toggle(id)}
-                                  className="mt-0.5 size-5 shrink-0 accent-[#ee2a1e]"
+                                  className="mt-0.5 size-5 shrink-0 accent-accent"
                                 />
                                 <span className="w-5 shrink-0 text-right text-sm font-bold text-fg-dim tabular-nums">{n}</span>
                                 <span className="text-sm">

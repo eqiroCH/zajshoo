@@ -131,7 +131,7 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
   return (
     <>
       {/* KALENDER */}
-      <div className="card p-4 shadow-[0_24px_50px_-30px_rgb(21_20_18/0.35)] sm:p-7">
+      <div className="card p-4 shadow-lift sm:p-7">
         <div className="mb-5 flex items-center justify-between gap-3">
           <button
             type="button"
@@ -157,13 +157,14 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
         </div>
         <div className="grid grid-cols-7 gap-1.5 text-center sm:gap-2.5">
           {WD.map((w) => (
-            <div key={w} className="pb-1 text-[0.7rem] font-black tracking-[0.1em] text-fg-dim uppercase">
+            <div key={w} className="pb-1 text-xs font-extrabold text-fg-dim">
               {w}
             </div>
           ))}
           {grid.map((d, i) => {
             if (!d) return <div key={i} />;
             const open = days[d] === "open";
+            const past = d < today;
             const selected = d === date;
             return (
               <button
@@ -172,12 +173,14 @@ export function BookingFlow({ prices, user, online, today, horizonDays }: Props)
                 disabled={!open || loadingDays}
                 onClick={() => openDay(d)}
                 aria-label={`${longDate(d)}${open ? ", freie Zeiten ansehen" : ", nicht buchbar"}`}
-                className={`h-12 rounded-lg text-lg font-black tabular-nums transition-all sm:h-16 sm:text-xl ${
+                className={`h-12 rounded-lg text-lg font-black tabular-nums transition-[transform,box-shadow,background-color,color] duration-150 ease-snap sm:h-16 sm:text-xl ${
                   selected
                     ? "bg-accent text-white shadow-[0_3px_0_var(--color-accent-deep)]"
                     : open
                       ? "cursor-pointer bg-ice text-fg shadow-[0_3px_0_var(--color-ice-deep)] hover:-translate-y-0.5 hover:shadow-[0_5px_0_var(--color-ice-deep)] active:translate-y-0.5 active:shadow-none"
-                      : "text-fg-faint line-through decoration-2"
+                      : past
+                        ? "text-fg-faint/60"
+                        : "text-fg-faint line-through decoration-2"
                 } ${d === today && !selected ? "ring-2 ring-navy ring-offset-2 ring-offset-surface" : ""}`}
               >
                 {Number(d.slice(8))}

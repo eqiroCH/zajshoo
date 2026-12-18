@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CalendarDays, Check, CreditCard, Dumbbell, Plus, Salad, Video, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Plus, Video, Zap } from "lucide-react";
 import { Burst } from "@/components/Burst";
 import { WeekSplit } from "@/components/WeekSplit";
 import { PlanDayPreview } from "@/components/PlanDay";
@@ -53,6 +53,50 @@ export default async function CoachHome() {
     },
   ];
 
+  const offers = [
+    {
+      name: tp.name,
+      text: tp.tagline,
+      price: tp.active ? chf(tp.price) : "Nicht verfügbar",
+      unit: tp.active ? "einmalig" : "",
+      points: ["Sofort im Kundenbereich freigeschaltet", "Als Plan zum Abhaken und als PDF", "Dauerhafter Zugriff"],
+      href: link.plan,
+      cta: "Zum Plan",
+      btn: "btn-primary",
+    },
+    {
+      name: ep.name,
+      text: ep.tagline,
+      price: nutritionReady ? chf(ep.price) : "Demnächst",
+      unit: nutritionReady ? "einmalig" : "",
+      points: productInfo.ernaehrungsplan.includes,
+      href: link.nutrition,
+      cta: nutritionReady ? "Zum Plan" : "Mehr erfahren",
+      btn: "btn-ghost",
+    },
+    {
+      name: "Live-Coaching",
+      text: "1:1 mit Zajshoo per Video. Technik, Plan, Fragen: Wir gehen durch, was dich weiterbringt.",
+      price: chf(settings.coaching.price30),
+      unit: "30 Min.",
+      points: [`60 Min. für ${chf(settings.coaching.price60)}`, "Termin selbst im Kalender wählen", "Link zum Video-Call im Kundenbereich"],
+      href: link.book,
+      cta: "Termin wählen",
+      btn: "btn-dark",
+    },
+  ];
+
+  const steps = [
+    { t: "Tag anklicken", d: "Im Kalender auf einen freien Tag tippen. Alles, was frei ist, kannst du buchen." },
+    {
+      t: "Zeit wählen",
+      d: online
+        ? "30 oder 60 Minuten, Uhrzeit, mit TWINT oder Karte bezahlen. Danach ist der Termin fix."
+        : "30 oder 60 Minuten und Uhrzeit wählen. Die Zahlungsangaben bekommst du per E-Mail.",
+    },
+    { t: "Video-Call", d: "Den Link findest du vor dem Termin im Kundenbereich. Bring deine Fragen mit." },
+  ];
+
   const stats = [
     { v: String(trainingDays), l: "Trainingstage" },
     { v: String(distinctExercises), l: "Übungen" },
@@ -73,8 +117,7 @@ export default async function CoachHome() {
             <em className="text-accent">Und mit Coach.</em>
           </h1>
           <p className="lead mt-6 max-w-xl">
-            Jede Übung in der richtigen Reihenfolge, Montag bis Freitag. Und wenn du Feedback willst: Live-Coaching per Video,
-            30 oder 60 Minuten.
+            Jede Übung in der richtigen Reihenfolge, Montag bis Freitag. Dazu Feedback live per Video.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href={link.plan} className="btn btn-primary">
@@ -89,20 +132,20 @@ export default async function CoachHome() {
               <div key={s.l} className="min-w-0 flex-1 px-3 py-3 first:pl-0 sm:px-4">
                 <dt className="sr-only">{s.l}</dt>
                 <dd>
-                  <span className="heading block text-[2.1rem] sm:text-5xl">{s.v}</span>
-                  <span className="mt-1 block text-[0.66rem] font-extrabold tracking-[0.06em] text-fg-dim uppercase sm:text-[0.72rem] sm:tracking-[0.1em]">{s.l}</span>
+                  <span className="heading block text-[2.1rem] tabular-nums sm:text-5xl">{s.v}</span>
+                  <span className="mt-1 block text-[0.8rem] font-bold text-fg-dim sm:text-sm">{s.l}</span>
                 </dd>
               </div>
             ))}
           </dl>
         </div>
         <div className="relative">
-          <WeekSplit highlight={DAY_KEYS[weekdayOf(todayZurich())]} dark />
+          <WeekSplit highlight={DAY_KEYS[weekdayOf(todayZurich())]} dark showCount={false} />
           {tp.active ? (
             <Link
               href={link.plan}
               aria-label={`Trainingsplan für ${chf(tp.price)}`}
-              className="absolute -right-2 -bottom-12 transition-transform hover:scale-110 sm:-right-8"
+              className="absolute -top-14 -right-2 transition-transform hover:-rotate-6 sm:-right-8"
             >
               <Burst>
                 Plan
@@ -147,100 +190,75 @@ export default async function CoachHome() {
           </div>
           <div>
             <p className="eyebrow mb-4">Vorschau: Montag</p>
-            <PlanDayPreview day={plan[0]} />
+            <PlanDayPreview day={plan[0]} mobileBlocks={2} />
           </div>
         </div>
       </section>
 
-      {/* ANGEBOT */}
+      {/* ANGEBOT: drei ruhige Karten, Farbe nur im Knopf */}
       <section id="angebot" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-        <span className="eyebrow">Angebot</span>
-        <h2 className="heading mt-5 text-[clamp(2.6rem,5vw,3.9rem)]">Such dir aus, was du brauchst.</h2>
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          <Offer
-            href={link.plan}
-            tone="navy"
-            icon={<Dumbbell size={24} strokeWidth={2.25} />}
-            title={tp.name}
-            text={tp.tagline}
-            price={tp.active ? chf(tp.price) : "Nicht verfügbar"}
-            cta="Zum Plan"
-          />
-          <Offer
-            href={link.nutrition}
-            tone="ice"
-            icon={<Salad size={24} strokeWidth={2.25} />}
-            title={ep.name}
-            text={ep.tagline}
-            price={nutritionReady ? chf(ep.price) : "Demnächst"}
-            cta={nutritionReady ? "Zum Plan" : "Mehr erfahren"}
-            soon={!nutritionReady}
-          />
-          <Link
-            href={link.book}
-            className="pop group flex min-w-0 flex-col rounded-[var(--radius-card)] bg-accent p-6 text-white [--lip:var(--color-accent-deep)] sm:p-7"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <span className="grid size-14 place-items-center rounded-lg bg-white/15">
-                <Video size={24} strokeWidth={2.25} />
-              </span>
-              <span className="arrow-dot text-accent">
-                <ArrowUpRight size={22} strokeWidth={2.5} />
-              </span>
-            </div>
-            <p className="mt-7 text-xs font-extrabold tracking-[0.12em] text-white/75 uppercase">Live per Video</p>
-            <h3 className="heading mt-2 text-4xl">1:1 mit Zajshoo</h3>
-            <p className="mt-3 text-[0.95rem] leading-relaxed text-white/85">Technik, Plan, Fragen: Wir gehen durch, was dich weiterbringt.</p>
-            <div className="mt-auto grid grid-cols-2 gap-2 pt-7">
-              {([30, 60] as const).map((m) => (
-                <span key={m} className="rounded-lg bg-black/15 px-4 py-3">
-                  <span className="block text-xs font-bold tracking-wider text-white/80 uppercase">{m} Min.</span>
-                  <span className="block text-lg font-black">{chf(m === 30 ? settings.coaching.price30 : settings.coaching.price60)}</span>
-                </span>
-              ))}
-            </div>
-          </Link>
-        </div>
+        <h2 className="heading text-[clamp(2.6rem,5vw,3.9rem)]">Such dir aus, was du brauchst.</h2>
+        <ul className="mt-10 grid gap-5 lg:grid-cols-3">
+          {offers.map((o) => (
+            <li key={o.name} className="card flex min-w-0 flex-col p-6 sm:p-7">
+              <h3 className="heading text-[2rem]">{o.name}</h3>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-fg-muted">{o.text}</p>
+              <p className="mt-7 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <span className={`heading tabular-nums ${o.unit ? "text-5xl" : "text-4xl"}`}>{o.price}</span>
+                {o.unit ? <span className="text-sm font-bold text-fg-dim">{o.unit}</span> : null}
+              </p>
+              <ul className="mt-6 space-y-2.5 border-t-2 border-line pt-6">
+                {o.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-3 text-[0.95rem] font-semibold">
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded bg-navy text-white">
+                      <Check size={13} strokeWidth={3.5} />
+                    </span>
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto pt-8">
+                <Link href={o.href} className={`btn ${o.btn} w-full`}>
+                  {o.cta} <ArrowRight size={18} strokeWidth={2.5} />
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* SO LÄUFT COACHING */}
+      {/* SO LÄUFT COACHING: grosse Ziffern als Liste */}
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-24">
-        <div className="rounded-[1.25rem] bg-sand p-5 py-10 sm:p-12">
-          <span className="eyebrow">Live-Coaching</span>
-          <h2 className="heading mt-5 max-w-xl text-[clamp(2.4rem,4.6vw,3.6rem)]">Buchen dauert eine Minute.</h2>
-          <ol className="mt-10 grid gap-4 md:grid-cols-3">
-            {[
-              { t: "Tag anklicken", d: "Im Kalender auf einen freien Tag tippen. Alles, was frei ist, kannst du buchen.", icon: CalendarDays },
-              {
-                t: "Zeit wählen",
-                d: online
-                  ? "30 oder 60 Minuten, Uhrzeit, mit TWINT oder Karte bezahlen. Danach ist der Termin fix."
-                  : "30 oder 60 Minuten und Uhrzeit wählen. Die Zahlungsangaben bekommst du per E-Mail.",
-                icon: CreditCard,
-              },
-              { t: "Video-Call", d: "Den Link findest du vor dem Termin im Kundenbereich. Bring deine Fragen mit.", icon: Video },
-            ].map((s, i) => (
-              <li key={s.t} className="card relative overflow-hidden p-6">
-                <span aria-hidden className="heading absolute -top-2 right-3 text-7xl text-sand-deep">0{i + 1}</span>
-                <span className="relative grid size-12 place-items-center rounded-lg bg-navy text-white">
-                  <s.icon size={22} strokeWidth={2.25} />
+        <div className="grid gap-x-16 gap-y-10 rounded-[1.25rem] bg-sand p-5 py-10 sm:p-12 lg:grid-cols-[1fr_1.35fr] lg:grid-rows-[auto_1fr]">
+          <div>
+            <span className="eyebrow">Live-Coaching</span>
+            <h2 className="heading mt-5 max-w-md text-[clamp(2.4rem,4.6vw,3.6rem)]">Buchen dauert eine Minute.</h2>
+          </div>
+          <ol className="border-t-2 border-sand-deep lg:row-span-2">
+            {steps.map((st, i) => (
+              <li key={st.t} className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-b-2 border-sand-deep py-6 sm:grid-cols-[5.5rem_1fr] sm:gap-x-6 sm:py-8">
+                <span aria-hidden className="heading text-[4rem] leading-[0.82] text-accent tabular-nums sm:text-[5.5rem]">
+                  {i + 1}
                 </span>
-                <h3 className="heading relative mt-5 text-2xl">{s.t}</h3>
-                <p className="relative mt-2 leading-relaxed text-fg-muted">{s.d}</p>
+                <div>
+                  <h3 className="heading text-2xl sm:text-3xl">{st.t}</h3>
+                  <p className="mt-2 leading-relaxed text-fg-muted">{st.d}</p>
+                </div>
               </li>
             ))}
           </ol>
-          <Link href={link.book} className="btn btn-primary mt-9">
-            Freie Termine ansehen <ArrowRight size={18} strokeWidth={2.5} />
-          </Link>
+          <div className="lg:col-start-1 lg:row-start-2">
+            <Link href={link.book} className="btn btn-primary">
+              Freie Termine ansehen <ArrowRight size={18} strokeWidth={2.5} />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* FAQ: Trennlinien statt Kästen */}
       <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-20 sm:px-6 sm:pb-24 lg:grid-cols-[1fr_1.6fr]">
         <div>
-          <span className="eyebrow">Fragen</span>
-          <h2 className="heading mt-5 text-[clamp(2.4rem,4.6vw,3.6rem)]">Kurz erklärt.</h2>
+          <h2 className="heading text-[clamp(2.4rem,4.6vw,3.6rem)]">Kurz erklärt.</h2>
           <p className="mt-4 text-fg-muted">
             Noch etwas offen?{" "}
             <a className="link" href={`mailto:${site.contact.email}`}>
@@ -248,16 +266,14 @@ export default async function CoachHome() {
             </a>
           </p>
         </div>
-        <div className="space-y-3">
+        <div className="border-t-2 border-line-strong">
           {faqs.map((f) => (
-            <details key={f.q} className="group card overflow-hidden transition-colors open:border-line-strong">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[1.05rem] font-extrabold transition-colors hover:bg-bg sm:px-6 [&::-webkit-details-marker]:hidden">
+            <details key={f.q} className="group border-b-2 border-line">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[1.1rem] font-extrabold transition-colors hover:text-accent-ink [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-sand transition-all group-open:rotate-45 group-open:bg-accent group-open:text-white">
-                  <Plus aria-hidden size={18} strokeWidth={3} />
-                </span>
+                <Plus aria-hidden size={22} strokeWidth={2.75} className="shrink-0 text-accent transition-transform duration-200 ease-snap group-open:rotate-45" />
               </summary>
-              <p className="px-5 pb-5 leading-relaxed text-fg-muted sm:px-6">{f.a}</p>
+              <p className="max-w-[60ch] pb-6 leading-relaxed text-fg-muted">{f.a}</p>
             </details>
           ))}
         </div>
@@ -266,7 +282,7 @@ export default async function CoachHome() {
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <div className="relative overflow-hidden rounded-[1.25rem] bg-accent px-6 py-12 text-white sm:px-12 sm:py-16">
-          <span aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(-55deg,transparent_0_22px,rgb(0_0_0/0.07)_22px_44px)]" />
+          <span aria-hidden className="stripes absolute inset-0" />
           <span aria-hidden className="absolute -right-10 bottom-8 hidden h-10 w-[24rem] -skew-x-[20deg] bg-navy md:block" />
           <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             <div>
@@ -287,46 +303,5 @@ export default async function CoachHome() {
         </div>
       </section>
     </>
-  );
-}
-
-const TONES = {
-  navy: "bg-navy text-white [--lip:var(--color-navy-deep)]",
-  ice: "bg-ice text-fg [--lip:var(--color-ice-deep)]",
-};
-const ICON_BOX = { navy: "bg-white/12 text-white", ice: "bg-navy text-white" };
-
-function Offer(props: {
-  href: string;
-  tone: keyof typeof TONES;
-  icon: React.ReactNode;
-  title: string;
-  text: string;
-  price: string;
-  cta: string;
-  soon?: boolean;
-}) {
-  return (
-    <Link href={props.href} className={`pop group flex min-w-0 flex-col rounded-[var(--radius-card)] p-6 sm:p-7 ${TONES[props.tone]}`}>
-      <div className="flex items-start justify-between gap-4">
-        <span className={`grid size-14 place-items-center rounded-lg ${ICON_BOX[props.tone]}`}>{props.icon}</span>
-        {props.soon ? (
-          <span className="sticker bg-accent shadow-[0_3px_0_var(--color-accent-deep)]">Bald</span>
-        ) : (
-          <span className="arrow-dot">
-            <ArrowUpRight size={22} strokeWidth={2.5} />
-          </span>
-        )}
-      </div>
-      <p className="mt-7 text-xs font-extrabold tracking-[0.12em] uppercase opacity-65">Plan</p>
-      <h3 className="heading mt-2 text-4xl">{props.title}</h3>
-      <p className="mt-3 text-[0.95rem] leading-relaxed opacity-80">{props.text}</p>
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-7">
-        <span className="text-2xl font-black whitespace-nowrap">{props.price}</span>
-        <span className="inline-flex items-center gap-1.5 text-sm font-extrabold tracking-wide whitespace-nowrap uppercase">
-          {props.cta} <ArrowRight size={16} strokeWidth={2.5} className="transition-transform group-hover:translate-x-1" />
-        </span>
-      </div>
-    </Link>
   );
 }
