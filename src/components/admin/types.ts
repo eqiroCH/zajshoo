@@ -15,6 +15,7 @@ export type Booking = {
   email: string;
   name: string;
   duration: 30 | 60;
+  topic?: string;
   date: string;
   time: string;
   start: string;

@@ -19,8 +19,8 @@ export async function GET(req: Request) {
     blocks,
     bookings: bookings
       .filter((b) => b.date.startsWith(month) && b.status !== "cancelled")
-      .map(({ id, name, email, date, time, duration, status, paid, method }) => ({
-        id, name, email, date, time, duration, status, paid, method,
+      .map(({ id, name, email, date, time, duration, topic, status, paid, method }) => ({
+        id, name, email, date, time, duration, topic, status, paid, method,
       })),
   });
 }

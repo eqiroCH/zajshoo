@@ -6,6 +6,7 @@ import { layout, notifyAdmin, sendEmail } from "./email";
 import { site } from "./site";
 import { chf } from "./settings";
 import { formatDateLong } from "./time";
+import { topicLabel } from "./topics";
 
 export async function markOrderPaid(order: Order) {
   if (order.status !== "paid") {
@@ -46,7 +47,7 @@ export async function confirmBooking(b: Booking, paid: boolean) {
       layout(
         "Dein Coaching ist gebucht",
         [
-          `Hey ${b.name}, dein ${b.duration}-Minuten-Coaching ist bestätigt.`,
+          `Hey ${b.name}, dein Coaching ist bestätigt: ${topicLabel(b.topic)}, ${b.duration} Minuten per Video.`,
           `Termin: ${formatDateLong(b.date)}, ${b.time} Uhr (Schweizer Zeit).`,
           "Den Link zum Video-Call findest du vor dem Termin in deinem Kundenbereich – du bekommst ihn auch per E-Mail.",
         ],
@@ -54,7 +55,7 @@ export async function confirmBooking(b: Booking, paid: boolean) {
       ),
     );
     await notifyAdmin(`Neue Buchung: ${formatDateLong(b.date)}, ${b.time}`, [
-      `${b.name} (${b.email}) – ${b.duration} Minuten, ${chf(b.price)}, ${b.paid ? "bezahlt" : "Zahlung offen"}.`,
+      `${b.name} (${b.email}) – ${topicLabel(b.topic)}, ${b.duration} Minuten, ${chf(b.price)}, ${b.paid ? "bezahlt" : "Zahlung offen"}.`,
       b.note ? `Notiz: ${b.note}` : "",
     ].filter(Boolean));
   }

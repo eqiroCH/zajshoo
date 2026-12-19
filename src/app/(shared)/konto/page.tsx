@@ -9,6 +9,7 @@ import { productFile } from "@/lib/files";
 import { bookingLabel, bookingsOf, ordersOf, splitByTime } from "@/lib/records";
 import { chf, getSettings, PRODUCT_SLUGS } from "@/lib/settings";
 import { formatDateLong } from "@/lib/time";
+import { topicLabel } from "@/lib/topics";
 import { href } from "@/lib/site-server";
 
 export const dynamic = "force-dynamic";
@@ -129,7 +130,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
                   <p className="mt-2 text-lg font-semibold">
                     {formatDateLong(b.date)}, {b.time} Uhr
                   </p>
-                  <p className="text-sm text-fg-muted">{b.duration} Minuten Live-Coaching · {chf(b.price)}</p>
+                  <p className="text-sm text-fg-muted">{topicLabel(b.topic)} · {b.duration} Minuten per Video · {chf(b.price)}</p>
                 </div>
                 {b.status === "confirmed" && b.meetingLink ? (
                   <a href={b.meetingLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
@@ -147,7 +148,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
             <summary className="cursor-pointer text-sm font-semibold text-fg-muted hover:text-fg">Vergangene Termine ({past.length})</summary>
             <ul className="mt-3 space-y-1 text-sm text-fg-dim">
               {past.map((b) => (
-                <li key={b.id}>{formatDateLong(b.date)}, {b.time} Uhr · {b.duration} Min.</li>
+                <li key={b.id}>{formatDateLong(b.date)}, {b.time} Uhr · {topicLabel(b.topic)}, {b.duration} Min.</li>
               ))}
             </ul>
           </details>
@@ -155,7 +156,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
       </section>
 
       {!ownsPlan ? (
-        <section className="mt-14 rounded-[var(--radius-card)] bg-ice p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <section className="mt-14 rounded-[var(--radius-card)] bg-glow p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
           <p className="text-lg font-bold">{settings.products.trainingsplan.name} für {chf(settings.products.trainingsplan.price)}</p>
           <Link href={planHref} className="btn btn-light mt-4 sm:mt-0">Ansehen <ArrowRight size={18} /></Link>
         </section>

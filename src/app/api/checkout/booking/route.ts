@@ -9,6 +9,7 @@ import { site } from "@/lib/site";
 import { getStripe } from "@/lib/stripe";
 import { requestOrigin } from "@/lib/site-server";
 import { formatDateLong, isDate, isTime, zurichToDate } from "@/lib/time";
+import { isTopic, topicLabel } from "@/lib/topics";
 
 // Stripe verlangt mind. 30 Min. bis zum Ablauf der Checkout-Session → etwas Puffer
 const HOLD_MINUTES = 31;
@@ -22,6 +23,7 @@ export async function POST(req: Request) {
   const { date, time } = body;
   if ((duration !== 30 && duration !== 60) || !isDate(date) || !isTime(time)) return fail("Ungültige Auswahl.");
   const note = str(body.note, 1000);
+  const topic = isTopic(body.topic) ? body.topic : "training";
 
   const settings = await getSettings();
   if (!settings.coaching.active) return fail("Coaching ist gerade nicht buchbar.");
@@ -39,6 +41,7 @@ export async function POST(req: Request) {
     email: user.email,
     name: user.name,
     duration,
+    topic,
     date,
     time,
     start: zurichToDate(date, time).toISOString(),
@@ -58,7 +61,7 @@ export async function POST(req: Request) {
   });
   if (!locked) return fail("Dieser Termin wurde gerade vergeben. Bitte wähl eine andere Zeit.", 409);
 
-  const label = `${duration} Min. Live-Coaching – ${formatDateLong(date)}, ${time} Uhr`;
+  const label = `${duration} Min. ${topicLabel(topic)} per Video – ${formatDateLong(date)}, ${time} Uhr`;
 
   if (stripe) {
     try {
@@ -103,7 +106,7 @@ export async function POST(req: Request) {
     ], { label: "Zum Kundenbereich", href: `${site.url}/konto` }),
   );
   await notifyAdmin(`Neue Terminanfrage: ${formatDateLong(date)}, ${time}`, [
-    `${user.name} (${user.email}) – ${duration} Minuten, ${chf(booking.price)}.`,
+    `${user.name} (${user.email}) – ${topicLabel(topic)}, ${duration} Minuten, ${chf(booking.price)}.`,
     note ? `Notiz: ${note}` : "",
     "Im Admin unter «Buchungen» bestätigen und bei Zahlungseingang als bezahlt markieren.",
   ].filter(Boolean));
