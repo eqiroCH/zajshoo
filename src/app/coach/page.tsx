@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Plus, Video, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus, Video, Zap } from "lucide-react";
 import { Burst } from "@/components/Burst";
+import { Crown } from "@/components/Crown";
 import { WeekSplit } from "@/components/WeekSplit";
 import { PlanDayPreview } from "@/components/PlanDay";
 import { chf, getSettings, productInfo } from "@/lib/settings";
@@ -35,7 +36,11 @@ export default async function CoachHome() {
     },
     {
       q: "Wie läuft das Live-Coaching ab?",
-      a: "Du klickst im Kalender auf einen freien Tag, wählst 30 oder 60 Minuten und eine Uhrzeit. Das Coaching findet per Video-Call statt. Den Link findest du vor dem Termin in deinem Kundenbereich und per E-Mail.",
+      a: "Du tippst im Kalender auf einen freien Tag und wählst, worum es gehen soll: Training, Trainingsplan, Lifecoaching oder etwas anderes. Dann 30 oder 60 Minuten und eine Uhrzeit. Das Coaching läuft per Video-Call, den Link findest du vor dem Termin im Kundenbereich und per E-Mail.",
+    },
+    {
+      q: "Was heisst Lifecoaching?",
+      a: "Ein 1:1-Gespräch über das, was dich ausserhalb vom Gym beschäftigt: Ziele, Mindset, Alltag. Du bringst das Thema mit.",
     },
     {
       q: "Wie kann ich bezahlen?",
@@ -62,7 +67,7 @@ export default async function CoachHome() {
       points: ["Sofort im Kundenbereich freigeschaltet", "Als Plan zum Abhaken und als PDF", "Dauerhafter Zugriff"],
       href: link.plan,
       cta: "Zum Plan",
-      btn: "btn-primary",
+      btn: "btn-dark",
     },
     {
       name: ep.name,
@@ -76,23 +81,24 @@ export default async function CoachHome() {
     },
     {
       name: "Live-Coaching",
-      text: "1:1 mit Zajshoo per Video. Technik, Plan, Fragen: Wir gehen durch, was dich weiterbringt.",
+      text: "1:1 mit Zajshoo per Video. Beim Buchen wählst du, worum es gehen soll.",
       price: chf(settings.coaching.price30),
       unit: "30 Min.",
-      points: [`60 Min. für ${chf(settings.coaching.price60)}`, "Termin selbst im Kalender wählen", "Link zum Video-Call im Kundenbereich"],
+      points: ["Training, Trainingsplan oder Lifecoaching", `60 Min. für ${chf(settings.coaching.price60)}`, "Termin selbst im Kalender wählen"],
       href: link.book,
       cta: "Termin wählen",
-      btn: "btn-dark",
+      btn: "btn-primary",
+      dark: true,
     },
   ];
 
   const steps = [
-    { t: "Tag anklicken", d: "Im Kalender auf einen freien Tag tippen. Alles, was frei ist, kannst du buchen." },
+    { t: "Tag antippen", d: "Im Kalender auf einen freien Tag tippen. Alles, was frei ist, kannst du buchen." },
     {
-      t: "Zeit wählen",
+      t: "Thema und Zeit",
       d: online
-        ? "30 oder 60 Minuten, Uhrzeit, mit TWINT oder Karte bezahlen. Danach ist der Termin fix."
-        : "30 oder 60 Minuten und Uhrzeit wählen. Die Zahlungsangaben bekommst du per E-Mail.",
+        ? "Training, Trainingsplan oder Lifecoaching, dazu 30 oder 60 Minuten und die Uhrzeit. Mit TWINT oder Karte bezahlen, dann ist der Termin fix."
+        : "Training, Trainingsplan oder Lifecoaching, dazu 30 oder 60 Minuten und die Uhrzeit. Die Zahlungsangaben bekommst du per E-Mail.",
     },
     { t: "Video-Call", d: "Den Link findest du vor dem Termin im Kundenbereich. Bring deine Fragen mit." },
   ];
@@ -105,61 +111,72 @@ export default async function CoachHome() {
 
   return (
     <>
-      {/* HERO */}
-      <section className="mx-auto grid max-w-6xl gap-14 px-4 pt-12 pb-20 sm:px-6 md:pt-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-12">
-        <div className="min-w-0">
-          <span className="sticker">
-            <Zap size={14} strokeWidth={3} /> Zajshoos eigener 5-Tage-Split
-          </span>
-          <h1 className="heading mt-7 text-[clamp(3.3rem,8.6vw,6.6rem)]">
-            Trainiere mit <span className="marker">Plan.</span>
-            <br />
-            <em className="text-accent">Und mit Coach.</em>
-          </h1>
-          <p className="lead mt-6 max-w-xl">
-            Jede Übung in der richtigen Reihenfolge, Montag bis Freitag. Dazu Feedback live per Video.
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href={link.plan} className="btn btn-primary">
-              Trainingsplan holen <ArrowRight size={18} strokeWidth={2.5} />
-            </Link>
-            <Link href={link.book} className="btn btn-ghost">
-              <Video size={18} strokeWidth={2.5} /> Coaching buchen
-            </Link>
-          </div>
-          <dl className="mt-11 flex max-w-md divide-x-2 divide-line-strong border-y-2 border-line-strong">
-            {stats.map((s) => (
-              <div key={s.l} className="min-w-0 flex-1 px-3 py-3 first:pl-0 sm:px-4">
-                <dt className="sr-only">{s.l}</dt>
-                <dd>
-                  <span className="heading block text-[2.1rem] tabular-nums sm:text-5xl">{s.v}</span>
-                  <span className="mt-1 block text-[0.8rem] font-bold text-fg-dim sm:text-sm">{s.l}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div className="relative">
-          <WeekSplit highlight={DAY_KEYS[weekdayOf(todayZurich())]} dark showCount={false} />
-          {tp.active ? (
-            <Link
-              href={link.plan}
-              aria-label={`Trainingsplan für ${chf(tp.price)}`}
-              className="absolute -top-14 -right-2 transition-transform hover:-rotate-6 sm:-right-8"
-            >
-              <Burst>
-                Plan
+      {/* HERO: Tinte wie die Wand mit der Kreide-Krone, dazu die Aura aus dem Sonnenuntergang */}
+      <section className="px-3 pt-4 sm:px-5">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-ink text-chalk">
+          <span aria-hidden className="aura absolute -right-48 -bottom-[26rem] size-[56rem]" />
+          <div className="relative grid gap-14 px-5 pt-12 pb-14 sm:px-10 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-10 lg:px-14 lg:pb-16">
+            <div className="min-w-0">
+              <span className="sticker">
+                <Zap size={14} strokeWidth={3} /> Zajshoos eigener 5-Tage-Split
+              </span>
+              <h1 className="heading mt-9 text-[clamp(3.4rem,8.2vw,6.8rem)]">
+                Trainiere mit Plan.
                 <br />
-                {chf(tp.price)}
-              </Burst>
-            </Link>
-          ) : null}
+                <em>
+                  Und mit{" "}
+                  <span className="relative inline-block">
+                    <Crown className="absolute -top-[0.5em] left-[0.02em] w-[0.8em] -rotate-[10deg] text-accent" />
+                    Coach.
+                  </span>
+                </em>
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-chalk/70">
+                Jede Übung in der richtigen Reihenfolge, Montag bis Freitag. Dazu 1:1 per Video: Training, Plan oder Lifecoaching.
+              </p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link href={link.plan} className="btn btn-primary">
+                  Trainingsplan holen <ArrowRight size={18} strokeWidth={2.5} />
+                </Link>
+                <Link href={link.book} className="btn btn-outline">
+                  <Video size={18} strokeWidth={2.25} /> Coaching buchen
+                </Link>
+              </div>
+              <dl className="mt-11 flex max-w-md divide-x divide-chalk/15 border-y border-chalk/15">
+                {stats.map((s) => (
+                  <div key={s.l} className="min-w-0 flex-1 px-3 py-3.5 first:pl-0 sm:px-4">
+                    <dt className="sr-only">{s.l}</dt>
+                    <dd>
+                      <span className="heading block text-[2.2rem] tabular-nums sm:text-5xl">{s.v}</span>
+                      <span className="mt-1.5 block text-[0.85rem] font-medium text-chalk/55 sm:text-sm">{s.l}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="relative">
+              <WeekSplit highlight={DAY_KEYS[weekdayOf(todayZurich())]} showCount={false} />
+              {tp.active ? (
+                <Link
+                  href={link.plan}
+                  aria-label={`Trainingsplan für ${chf(tp.price)}`}
+                  className="absolute -top-14 -right-2 transition-transform hover:-rotate-6 sm:-right-6"
+                >
+                  <Burst>
+                    Plan
+                    <br />
+                    {chf(tp.price)}
+                  </Burst>
+                </Link>
+              ) : null}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* DER PLAN */}
-      <section id="plan" className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-10 rounded-[1.25rem] bg-ice-soft p-5 py-10 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:gap-12 lg:p-12">
+      <section id="plan" className="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-24">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <span className="eyebrow">Der Trainingsplan</span>
             <h2 className="heading mt-5 text-[clamp(2.6rem,5vw,3.9rem)]">
@@ -171,12 +188,9 @@ export default async function CoachHome() {
               Jeder Tag hat seinen Fokus, jede Übung ihren Platz. Montag bis Freitag Gym, am Wochenende Pause. Optional hängst du
               30 Minuten Cardio dran.
             </p>
-            <ul className="mt-7 space-y-2.5">
+            <ul className="crown-list mt-7 space-y-2.5">
               {productInfo.trainingsplan.includes.map((i) => (
-                <li key={i} className="flex items-start gap-3 text-[0.95rem] font-semibold">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded bg-navy text-white">
-                    <Check size={13} strokeWidth={3.5} />
-                  </span>
+                <li key={i} className="text-[1rem] font-semibold">
                   {i}
                 </li>
               ))}
@@ -200,24 +214,27 @@ export default async function CoachHome() {
         <h2 className="heading text-[clamp(2.6rem,5vw,3.9rem)]">Such dir aus, was du brauchst.</h2>
         <ul className="mt-10 grid gap-5 lg:grid-cols-3">
           {offers.map((o) => (
-            <li key={o.name} className="card flex min-w-0 flex-col p-6 sm:p-7">
-              <h3 className="heading text-[2rem]">{o.name}</h3>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-fg-muted">{o.text}</p>
-              <p className="mt-7 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+            <li
+              key={o.name}
+              className={`relative flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-card)] p-6 sm:p-7 ${
+                o.dark ? "bg-ink text-chalk shadow-deep" : "card"
+              }`}
+            >
+              {o.dark ? <span aria-hidden className="aura absolute -top-40 -right-40 size-[24rem]" /> : null}
+              <h3 className="heading relative text-[2.1rem]">{o.name}</h3>
+              <p className={`relative mt-3 text-[0.98rem] leading-relaxed ${o.dark ? "text-chalk/70" : "text-fg-muted"}`}>{o.text}</p>
+              <p className="relative mt-7 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                 <span className={`heading tabular-nums ${o.unit ? "text-5xl" : "text-4xl"}`}>{o.price}</span>
-                {o.unit ? <span className="text-sm font-bold text-fg-dim">{o.unit}</span> : null}
+                {o.unit ? <span className={`text-sm font-semibold ${o.dark ? "text-chalk/55" : "text-fg-dim"}`}>{o.unit}</span> : null}
               </p>
-              <ul className="mt-6 space-y-2.5 border-t-2 border-line pt-6">
+              <ul className={`crown-list relative mt-6 space-y-2.5 border-t pt-6 ${o.dark ? "border-chalk/15" : "border-line"}`}>
                 {o.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-3 text-[0.95rem] font-semibold">
-                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded bg-navy text-white">
-                      <Check size={13} strokeWidth={3.5} />
-                    </span>
+                  <li key={pt} className="text-[0.98rem] font-semibold">
                     {pt}
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto pt-8">
+              <div className="relative mt-auto pt-8">
                 <Link href={o.href} className={`btn ${o.btn} w-full`}>
                   {o.cta} <ArrowRight size={18} strokeWidth={2.5} />
                 </Link>
@@ -229,15 +246,15 @@ export default async function CoachHome() {
 
       {/* SO LÄUFT COACHING: grosse Ziffern als Liste */}
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-24">
-        <div className="grid gap-x-16 gap-y-10 rounded-[1.25rem] bg-sand p-5 py-10 sm:p-12 lg:grid-cols-[1fr_1.35fr] lg:grid-rows-[auto_1fr]">
+        <div className="grid gap-x-16 gap-y-10 rounded-[2rem] bg-glow p-5 py-10 sm:p-12 lg:grid-cols-[1fr_1.35fr] lg:grid-rows-[auto_1fr]">
           <div>
             <span className="eyebrow">Live-Coaching</span>
             <h2 className="heading mt-5 max-w-md text-[clamp(2.4rem,4.6vw,3.6rem)]">Buchen dauert eine Minute.</h2>
           </div>
-          <ol className="border-t-2 border-sand-deep lg:row-span-2">
+          <ol className="border-t-2 border-glow-deep lg:row-span-2">
             {steps.map((st, i) => (
-              <li key={st.t} className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-b-2 border-sand-deep py-6 sm:grid-cols-[5.5rem_1fr] sm:gap-x-6 sm:py-8">
-                <span aria-hidden className="heading text-[4rem] leading-[0.82] text-accent tabular-nums sm:text-[5.5rem]">
+              <li key={st.t} className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-b-2 border-glow-deep py-6 sm:grid-cols-[5.5rem_1fr] sm:gap-x-6 sm:py-8">
+                <span aria-hidden className="heading text-[4rem] leading-[0.82] text-accent-ink tabular-nums sm:text-[5.5rem]">
                   {i + 1}
                 </span>
                 <div>
@@ -248,7 +265,7 @@ export default async function CoachHome() {
             ))}
           </ol>
           <div className="lg:col-start-1 lg:row-start-2">
-            <Link href={link.book} className="btn btn-primary">
+            <Link href={link.book} className="btn btn-dark">
               Freie Termine ansehen <ArrowRight size={18} strokeWidth={2.5} />
             </Link>
           </div>
@@ -281,21 +298,19 @@ export default async function CoachHome() {
 
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-        <div className="relative overflow-hidden rounded-[1.25rem] bg-accent px-6 py-12 text-white sm:px-12 sm:py-16">
+        <div className="relative overflow-hidden rounded-[2rem] bg-accent px-6 py-12 text-ink sm:px-12 sm:py-16">
           <span aria-hidden className="stripes absolute inset-0" />
-          <span aria-hidden className="absolute -right-10 bottom-8 hidden h-10 w-[24rem] -skew-x-[20deg] bg-navy md:block" />
+          <Crown className="absolute -right-6 -bottom-10 hidden w-[22rem] rotate-[-10deg] text-ink/12 md:block" />
           <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             <div>
-              <h2 className="heading text-[clamp(2.8rem,6vw,4.6rem)]">
-                Bereit für <em>Montag?</em>
-              </h2>
-              <p className="mt-3 max-w-md text-lg font-medium text-white/90">Plan holen, Termin buchen, loslegen.</p>
+              <h2 className="heading text-[clamp(2.8rem,6vw,4.8rem)]">Bereit für Montag?</h2>
+              <p className="mt-3 max-w-md text-lg font-medium text-ink/80">Plan holen, Termin buchen, loslegen.</p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row md:mb-14">
-              <Link href={link.plan} className="btn btn-light">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link href={link.plan} className="btn btn-dark">
                 Plan holen <ArrowRight size={18} strokeWidth={2.5} />
               </Link>
-              <Link href={link.book} className="btn btn-dark">
+              <Link href={link.book} className="btn btn-light">
                 Coaching buchen <ArrowUpRight size={18} strokeWidth={2.5} />
               </Link>
             </div>

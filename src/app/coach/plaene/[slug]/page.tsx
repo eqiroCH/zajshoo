@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Check, ChevronLeft } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { BuyButton } from "@/components/BuyButton";
 import { Notice } from "@/components/Notice";
 import { WeekSplit } from "@/components/WeekSplit";
@@ -50,12 +50,9 @@ export default async function ProductPage(props: PageProps<"/coach/plaene/[slug]
           <p className="lead mt-5 max-w-xl">{product.tagline}</p>
 
           <h2 className="heading mt-12 text-3xl">Das bekommst du</h2>
-          <ul className="mt-4 space-y-3">
+          <ul className="crown-list mt-4 space-y-3">
             {info.includes.map((i) => (
-              <li key={i} className="flex items-start gap-3 font-medium">
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded bg-navy text-white">
-                  <Check size={13} strokeWidth={3} />
-                </span>
+              <li key={i} className="font-medium">
                 {i}
               </li>
             ))}
@@ -78,7 +75,7 @@ export default async function ProductPage(props: PageProps<"/coach/plaene/[slug]
                 <Notice tone="warn">Zahlung abgebrochen, es wurde nichts belastet.</Notice>
               </div>
             ) : null}
-            <span className="chip bg-navy text-white">Einmalig</span>
+            <span className="chip bg-ink text-chalk">Einmalig</span>
             <p className="heading mt-4 text-5xl">{available ? chf(product.price) : "Bald"}</p>
             <p className="mt-2 text-sm text-fg-dim">Dauerhafter Zugriff im Kundenbereich</p>
             <div className="mt-7">
