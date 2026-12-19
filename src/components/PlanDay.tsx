@@ -53,7 +53,7 @@ export function PlanDayPreview({ day, mobileBlocks }: Props) {
           <div className="mt-6 grid gap-y-7 sm:hidden">
             {all.slice(0, fold)}
             <details className="group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg bg-ice-soft px-4 py-3 text-sm font-extrabold [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg bg-glow-soft px-4 py-3 text-sm font-extrabold [&::-webkit-details-marker]:hidden">
                 <span>
                   {rest.map((b) => b.title).join(", ")}
                   <span className="font-semibold text-fg-dim"> ({restCount} Übungen)</span>

@@ -23,8 +23,8 @@ export const site = {
   },
   socials: {
     // Profil-Links eintragen, leere Einträge werden nicht angezeigt
-    tiktok: "",
-    instagram: "",
+    tiktok: "https://www.tiktok.com/@zajshoo",
+    instagram: "https://www.instagram.com/zajshoo/",
   },
   legal: {
     name: "TODO Vorname Nachname",

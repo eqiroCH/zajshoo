@@ -38,10 +38,10 @@ export function MobileMenu({ items, cta }: { items: { href: string; label: strin
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="card pop group flex items-center justify-between gap-4 px-5 py-4"
+                    className="card pop group flex items-center justify-between gap-4 rounded-[1.4rem] px-5 py-4"
                   >
                     <span className="flex items-center gap-3">
-                      <span aria-hidden className="w-6 text-sm font-black text-accent tabular-nums">0{i + 1}</span>
+                      <span aria-hidden className="w-6 text-sm font-bold text-accent-ink tabular-nums">0{i + 1}</span>
                       <span className="heading text-3xl">{item.label}</span>
                     </span>
                     <ArrowRight size={20} className="text-fg-dim" />
