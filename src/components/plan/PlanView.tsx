@@ -60,8 +60,8 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
             key={d.key}
             href={`#tag-${d.key}`}
             onClick={() => setActive(d.key)}
-            className={`min-w-11 shrink-0 rounded-md px-3 py-1.5 text-center text-[0.85rem] font-black uppercase transition-colors ${
-              active === d.key ? "bg-accent text-white shadow-[0_3px_0_var(--color-accent-deep)]" : d.rest ? "text-fg-faint hover:bg-sand" : "text-fg-muted hover:bg-ice hover:text-fg"
+            className={`min-w-11 shrink-0 rounded-full px-3 py-1.5 text-center text-[0.9rem] font-bold transition-colors ${
+              active === d.key ? "bg-accent text-ink shadow-[0_3px_0_var(--color-accent-deep)]" : d.rest ? "text-fg-faint hover:bg-sand" : "text-fg-muted hover:bg-glow hover:text-fg"
             }`}
           >
             {d.short}
@@ -120,12 +120,12 @@ export function PlanView({ plan, cardioNote, todayKey }: { plan: PlanDay[]; card
                           const checked = !!checks[id];
                           return (
                             <li key={id}>
-                              <label className={`flex cursor-pointer items-start gap-3 rounded-md px-2 py-2 transition-colors hover:bg-ice-soft ${checked ? "opacity-55" : ""}`}>
+                              <label className={`flex cursor-pointer items-start gap-3 rounded-md px-2 py-2 transition-colors hover:bg-glow-soft ${checked ? "opacity-55" : ""}`}>
                                 <input
                                   type="checkbox"
                                   checked={checked}
                                   onChange={() => toggle(id)}
-                                  className="mt-0.5 size-5 shrink-0 accent-[#ee2a1e]"
+                                  className="mt-0.5 size-5 shrink-0 accent-accent"
                                 />
                                 <span className="w-5 shrink-0 text-right text-sm font-bold text-fg-dim tabular-nums">{n}</span>
                                 <span className="text-sm">

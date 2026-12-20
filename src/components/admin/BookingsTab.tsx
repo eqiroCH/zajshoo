@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Loader2, Mail, Video } from "lucide-react";
 import { api } from "@/lib/client";
 import { type Booking, bookingLabel, chf, niceDate } from "./types";
+import { topicLabel } from "@/lib/topics";
 
 type Filter = "upcoming" | "past" | "cancelled";
 
@@ -49,7 +50,7 @@ export function BookingsTab() {
             key={id}
             type="button"
             onClick={() => setFilter(id)}
-            className={`rounded-full border-2 px-3.5 py-1.5 text-sm font-bold transition-colors ${filter === id ? "border-accent bg-accent text-white" : "border-line-strong bg-surface text-fg-muted hover:text-fg"}`}
+            className={`rounded-full border-2 px-3.5 py-1.5 text-sm font-bold transition-colors ${filter === id ? "border-accent bg-accent text-ink" : "border-line-strong bg-surface text-fg-muted hover:text-fg"}`}
           >
             {label}
           </button>
@@ -93,7 +94,7 @@ function BookingRow({ b, act }: { b: Booking; act: (id: string, action: string, 
             {niceDate(b.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}, {b.time} Uhr
           </p>
           <p className="text-sm text-fg-muted">
-            {b.duration} Min. · {chf(b.price)} · {b.method === "stripe" ? "Stripe" : "Rechnung/TWINT"}
+            {topicLabel(b.topic)} · {b.duration} Min. · {chf(b.price)} · {b.method === "stripe" ? "Stripe" : "Rechnung/TWINT"}
           </p>
         </div>
         <div className="text-sm sm:text-right">

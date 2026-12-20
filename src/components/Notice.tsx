@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 export function Notice({ tone = "info", children }: { tone?: "info" | "ok" | "warn"; children: ReactNode }) {
   const styles = {
     info: "border-line bg-surface",
-    ok: "border-[#cfe5d7] bg-[#eef6f1]",
-    warn: "border-[#efdcb9] bg-[#fbf3e4]",
+    ok: "border-ok-line bg-ok-soft",
+    warn: "border-warn-line bg-warn-soft",
   }[tone];
   const dot = { info: "bg-fg-dim", ok: "bg-ok", warn: "bg-warn" }[tone];
   return (

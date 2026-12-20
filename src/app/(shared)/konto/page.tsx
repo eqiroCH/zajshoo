@@ -9,6 +9,7 @@ import { productFile } from "@/lib/files";
 import { bookingLabel, bookingsOf, ordersOf, splitByTime } from "@/lib/records";
 import { chf, getSettings, PRODUCT_SLUGS } from "@/lib/settings";
 import { formatDateLong } from "@/lib/time";
+import { topicLabel } from "@/lib/topics";
 import { href } from "@/lib/site-server";
 
 export const dynamic = "force-dynamic";
@@ -83,7 +84,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
           <ul className="mt-4 grid gap-4 md:grid-cols-2">
             {paid.map((o) => (
               <li key={o.id} className="card flex flex-col p-6">
-                <span className="chip self-start bg-[#e4f1e9] text-ok">Freigeschaltet</span>
+                <span className="chip self-start bg-ok-tint text-ok">Freigeschaltet</span>
                 <h3 className="heading mt-4 text-2xl">{o.productName}</h3>
                 <div className="mt-6 flex flex-wrap gap-3">
                   {o.slug === "trainingsplan" ? (
@@ -99,7 +100,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
             ))}
             {pending.map((o) => (
               <li key={o.id} className="card flex flex-col p-6">
-                <span className="chip self-start bg-[#f8ecd5] text-warn">Zahlung offen</span>
+                <span className="chip self-start bg-warn-tint text-warn">Zahlung offen</span>
                 <h3 className="heading mt-4 text-2xl">{o.productName}</h3>
                 <p className="mt-3 text-sm text-fg-muted">{chf(o.price)} · wird nach Zahlungseingang freigeschaltet.</p>
               </li>
@@ -123,13 +124,13 @@ export default async function KontoPage(props: PageProps<"/konto">) {
             {upcoming.map((b) => (
               <li key={b.id} className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                 <div>
-                  <span className={`chip ${b.status === "confirmed" ? "bg-[#e4f1e9] text-ok" : "bg-[#f8ecd5] text-warn"}`}>
+                  <span className={`chip ${b.status === "confirmed" ? "bg-ok-tint text-ok" : "bg-warn-tint text-warn"}`}>
                     {bookingLabel(b)}
                   </span>
                   <p className="mt-2 text-lg font-semibold">
                     {formatDateLong(b.date)}, {b.time} Uhr
                   </p>
-                  <p className="text-sm text-fg-muted">{b.duration} Minuten Live-Coaching · {chf(b.price)}</p>
+                  <p className="text-sm text-fg-muted">{topicLabel(b.topic)} · {b.duration} Minuten per Video · {chf(b.price)}</p>
                 </div>
                 {b.status === "confirmed" && b.meetingLink ? (
                   <a href={b.meetingLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
@@ -147,7 +148,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
             <summary className="cursor-pointer text-sm font-semibold text-fg-muted hover:text-fg">Vergangene Termine ({past.length})</summary>
             <ul className="mt-3 space-y-1 text-sm text-fg-dim">
               {past.map((b) => (
-                <li key={b.id}>{formatDateLong(b.date)}, {b.time} Uhr · {b.duration} Min.</li>
+                <li key={b.id}>{formatDateLong(b.date)}, {b.time} Uhr · {topicLabel(b.topic)}, {b.duration} Min.</li>
               ))}
             </ul>
           </details>
@@ -155,7 +156,7 @@ export default async function KontoPage(props: PageProps<"/konto">) {
       </section>
 
       {!ownsPlan ? (
-        <section className="mt-14 rounded-[var(--radius-card)] bg-ice p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <section className="mt-14 rounded-[var(--radius-card)] bg-glow p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
           <p className="text-lg font-bold">{settings.products.trainingsplan.name} für {chf(settings.products.trainingsplan.price)}</p>
           <Link href={planHref} className="btn btn-light mt-4 sm:mt-0">Ansehen <ArrowRight size={18} /></Link>
         </section>

@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { api } from "@/lib/client";
+import { topicLabel } from "@/lib/topics";
 import { type Booking, type DayBlock, type DayHours, niceDate, slotList, toMin, fromMin, todayZurich, weekday } from "./types";
 
-type CalBooking = Pick<Booking, "id" | "name" | "email" | "date" | "time" | "duration" | "status" | "paid" | "method">;
+type CalBooking = Pick<Booking, "id" | "name" | "email" | "date" | "time" | "duration" | "topic" | "status" | "paid" | "method">;
 type Data = { hours: DayHours[]; blocks: Record<string, DayBlock>; bookings: CalBooking[] };
 
 const WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -198,7 +199,7 @@ export function CalendarTab() {
                   {sel.bookings.map((b) => (
                     <li key={b.id} className="flex justify-between gap-3">
                       <span><span className="font-bold tabular-nums">{b.time}</span> · {b.name}</span>
-                      <span className="text-fg-muted">{b.duration} Min. · {b.paid ? "bezahlt" : "offen"}</span>
+                      <span className="text-fg-muted">{topicLabel(b.topic)} · {b.duration} Min. · {b.paid ? "bezahlt" : "offen"}</span>
                     </li>
                   ))}
                 </ul>

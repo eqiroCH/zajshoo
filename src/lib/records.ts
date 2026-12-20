@@ -3,6 +3,7 @@ import { kv } from "./store";
 import { normalizeEmail } from "./auth";
 import type { ProductSlug } from "./settings";
 import { releaseSlots } from "./availability";
+import type { TopicId } from "./topics";
 
 export type PaymentMethod = "stripe" | "manual";
 
@@ -25,6 +26,8 @@ export type Booking = {
   email: string;
   name: string;
   duration: 30 | 60;
+  /** Thema (Training, Trainingsplan, Lifecoaching …); fehlt bei alten Buchungen */
+  topic?: TopicId;
   date: string;
   time: string;
   start: string; // ISO (UTC)
